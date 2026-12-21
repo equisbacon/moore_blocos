@@ -16,6 +16,9 @@ import '../blocos/texto/alternante.dart';
 import '../blocos/texto/checklist.dart';
 import '../blocos/texto/lista.dart';
 import '../blocos/texto/paragrafo.dart';
+import '../blocos/quadrinhos/animacao.dart';
+import '../blocos/quadrinhos/personagem.dart';
+import '../blocos/quadrinhos/tirinha.dart';
 import '../blocos/texto/titulo.dart';
 import 'definicao.dart';
 import 'registro.dart';
@@ -41,6 +44,9 @@ const blocosPadrao = <DefinicaoDeBloco>[
   DefDivisor(),
   DefInterativo(),
   DefPergunta(),
+  DefTirinha(),
+  DefPersonagem(),
+  DefAnimacao(),
 ];
 
 /// Registro com todos os blocos prontos.

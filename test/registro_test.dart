@@ -6,13 +6,13 @@ import 'ajuda.dart';
 void main() {
   final r = registroDeBlocosPadrao();
 
-  test('registro padrão tem os 19 blocos da 0.3', () {
+  test('registro padrão tem os 22 blocos da 0.4', () {
     expect(r.todos.map((d) => d.tipo), [
       'paragrafo', 'titulo', 'lista', 'checklist', 'alternante', 'latex', 'anotacao', 'citacao', 'biografia', 'clique', 'acordeao', 'abas', 'flashcard',
-      'imagem', 'linha', 'container', 'divisor', 'interativo', 'pergunta',
+      'imagem', 'linha', 'container', 'divisor', 'interativo', 'pergunta', 'tirinha', 'personagem', 'animacao',
     ]);
     expect(r.definicao('simulacao')!.tipo, 'interativo');
-    expect(r.conhece('tirinha'), isFalse);
+    expect(r.conhece('tabela'), isFalse);
   });
 
   test('cada parâmetro do catálogo existe na definição do bloco', () {
@@ -24,6 +24,7 @@ void main() {
       for (final p in (b['parametros'] as List).cast<Map>()) {
         for (final nome in (p['nome'] as String).split(RegExp(r'\s*[,|]\s*'))) {
           if (nome == 'svg' && d.tipo == 'imagem') continue;
+          if (nome.contains('(balão)')) continue; // vive dentro de quadros[].baloes[]
           expect(nossos, contains(nome.trim()), reason: '${d.tipo}.$nome');
         }
       }
@@ -47,7 +48,7 @@ void main() {
         'data': {
           'preset': 'neon',
           'blocos': [
-            {'type': 'tirinha', 'data': {}},
+            {'type': 'tabela', 'data': {}},
             {'type': 'titulo', 'data': {'estilo': 'gritado'}, 'tunes': {'sombra': 'longa', 'piscar': true}},
           ],
         },
@@ -56,7 +57,7 @@ void main() {
     );
     final textos = p.map((e) => e.toString()).toList();
     expect(textos, contains(startsWith('p1.x.preset')));
-    expect(textos.any((t) => t.contains('"tirinha" ainda não existe')), isTrue);
+    expect(textos.any((t) => t.contains('"tabela" ainda não existe')), isTrue);
     expect(textos, contains(startsWith('p1.x[1].estilo')));
     expect(textos, contains(startsWith('p1.x[1].tunes.sombra')));
     expect(textos, contains(startsWith('p1.x[1].tunes.piscar')));
@@ -67,7 +68,7 @@ void main() {
     final l = Licao.deJson(lerFixture('pizza-escondida-v2.json'));
     final p = r.validarLicao(l);
     final faltam = {for (final e in p) if (e.mensagem.contains('ainda não existe')) RegExp(r'"(\w+)"').firstMatch(e.mensagem)![1]};
-    expect(faltam, {'tirinha', 'resolvido', 'formula', 'dicas'});
+    expect(faltam, {'resolvido', 'formula', 'dicas'});
     expect(p.where((e) => !e.mensagem.contains('ainda não existe')), isEmpty, reason: '$p');
   });
 }

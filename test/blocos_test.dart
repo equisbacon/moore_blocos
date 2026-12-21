@@ -37,8 +37,8 @@ void main() {
   });
 
   testWidgets('bloco desconhecido vira aviso, sem quebrar', (t) async {
-    await t.pumpWidget(montar(bloco({'type': 'tirinha', 'data': {}})));
-    expect(find.textContaining('"tirinha" ainda não existe'), findsOneWidget);
+    await t.pumpWidget(montar(bloco({'type': 'tabela', 'data': {}})));
+    expect(find.textContaining('"tabela" ainda não existe'), findsOneWidget);
   });
 
   testWidgets('tunes: giro, largura, alinhar, opacidade e fundo', (t) async {
@@ -200,5 +200,49 @@ void testesDaInteracao() {
     await t.tap(find.text('Por quê?'));
     await t.pumpAndSettle();
     expect(find.textContaining('Porque sim', findRichText: true), findsOneWidget);
+  });
+
+  testWidgets('tirinha: balões aparecem um por vez ao toque; quadro com toque acorda o Moore', (t) async {
+    await t.pumpWidget(montar(bloco({
+      'id': 'tr',
+      'type': 'tirinha',
+      'data': {
+        'quadros': [
+          {
+            'cenario': 'sala',
+            'personagens': [{'quem': 'fernanda'}, {'quem': 'matheus'}],
+            'baloes': [{'quem': 'fernanda', 'texto': 'Primeira fala'}, {'quem': 'matheus', 'texto': 'Segunda fala', 'tipo': 'grito'}],
+          },
+        ],
+      },
+    })));
+    await t.pump(const Duration(milliseconds: 400));
+    expect(find.textContaining('Primeira fala'), findsOneWidget);
+    expect(find.textContaining('Segunda fala'), findsNothing);
+    await t.tap(find.byType(QuadroDeHQ));
+    await t.pump(const Duration(milliseconds: 400));
+    expect(find.textContaining('Segunda fala'), findsOneWidget);
+    semErros(t, 'tirinha');
+  });
+
+  testWidgets('personagem: cada toque passa para a fala seguinte e volta ao início', (t) async {
+    await t.pumpWidget(montar(bloco({
+      'id': 'pe',
+      'type': 'personagem',
+      'data': {
+        'quem': 'moore',
+        'falas': [{'texto': 'Que foi?'}, {'texto': 'Chega.'}],
+      },
+    })));
+    expect(find.textContaining('Que foi?'), findsNothing);
+    await t.tap(find.byType(PersonagemInterativo));
+    await t.pump(const Duration(milliseconds: 300));
+    expect(find.textContaining('Que foi?'), findsOneWidget);
+    await t.tap(find.byType(PersonagemInterativo));
+    await t.pump(const Duration(milliseconds: 300));
+    expect(find.textContaining('Chega.'), findsOneWidget);
+    await t.tap(find.byType(PersonagemInterativo));
+    await t.pump(const Duration(milliseconds: 300));
+    expect(find.textContaining('Que foi?'), findsOneWidget);
   });
 }

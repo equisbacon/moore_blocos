@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.0 - 2026-12-21
+
+Quadrinhos e personagens: 21 dos 42 blocos do catálogo.
+
+- `tirinha`: quadros com cenário (sala, cozinha, quarto, rua, escola, laboratório, noite, almofada, foco), personagens com pose (vira a expressão dos PNGs do motor), balões em sequência ao toque, `toque` (aoTocar muda a pose), `animado: respirar`, `sairDoQuadro` e efeitos (`ono`, `zz`, `suor`, `brilho`, `exclamacao`, `interrogacao`).
+- `BalaoHQ`: fala, pensamento, grito, sussurro, eletrônico e narração, com cauda apontando para quem fala.
+- `personagem`: toque passa pelas falas e muda a pose.
+- `animacao`: quadros em loop, pausa ao toque, respeita "reduzir movimento". Lottie ainda não.
+
 ## 0.3.1 - 2026-12-21
 
 Os 10 modos de pergunta que faltavam (agora 19 de 19).
