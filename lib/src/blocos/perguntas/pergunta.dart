@@ -152,16 +152,16 @@ class _PerguntaViewState extends State<PerguntaView> {
     _feedbackBom = bom;
   }
 
-  String _montar(bool? ok, String msg) {
+  String _montar(bool? ok, String msg, {bool explicacao = false}) {
     String junta(String a, String b) => [a, b].where((x) => x.isNotEmpty).join(' ');
     if (d.semResposta) return junta(lerTexto(d['depois']) ?? '', msg);
-    if (ok == true) return junta(lerTexto(d['seAcertar']) ?? (msg.isEmpty ? 'Isso!' : ''), msg);
+    if (ok == true) return junta(lerTexto(d['seAcertar']) ?? (explicacao && msg.isNotEmpty ? '' : 'Isso!'), msg);
     return junta(lerTexto(d['seErrar']) ?? 'Ainda não.', msg);
   }
 
-  void _concluir({required bool? ok, Object? valor, String msg = '', Object? estado}) {
+  void _concluir({required bool? ok, Object? valor, String msg = '', Object? estado, bool explicacao = false}) {
     final a = AmbienteDaLicao.maybeDe(context);
-    final texto = _montar(ok, msg);
+    final texto = _montar(ok, msg, explicacao: explicacao);
     setState(() {
       _feito = true;
       _ok = ok;
@@ -231,7 +231,7 @@ class _PerguntaViewState extends State<PerguntaView> {
       return;
     }
     if (!r.ok!) c.revelar?.call();
-    _concluir(ok: r.ok, valor: r.valor, msg: r.msg, estado: r.estado);
+    _concluir(ok: r.ok, valor: r.valor, msg: r.msg, estado: r.estado, explicacao: r.explicacao);
   }
 
   void _autoavaliar(String como) {

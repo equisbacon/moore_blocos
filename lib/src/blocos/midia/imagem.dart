@@ -72,12 +72,12 @@ class Imagem extends StatelessWidget {
     final corpo = DefaultTextStyle.of(context).style.fontSize ?? 17;
     final img = imagemDe(context, arquivo ?? (svg == null ? null : 'svg:$svg'));
     Widget foto = img == null
-        ? _Reservado(nome: svg ?? arquivo ?? 'imagem', proporcao: proporcao ?? (estilo == 'circulo' ? 1 : 4 / 3))
+        ? ImagemReservada(nome: svg ?? arquivo ?? 'imagem', proporcao: proporcao ?? (estilo == 'circulo' ? 1 : 4 / 3))
         : Image(
             image: img,
             fit: estilo == 'circulo' ? BoxFit.cover : BoxFit.fitWidth,
             semanticLabel: alt ?? legenda,
-            errorBuilder: (context, e, s) => _Reservado(nome: arquivo ?? 'imagem', proporcao: proporcao ?? 4 / 3),
+            errorBuilder: (context, e, s) => ImagemReservada(nome: arquivo ?? 'imagem', proporcao: proporcao ?? 4 / 3),
           );
     if (estilo == 'circulo') foto = AspectRatio(aspectRatio: 1, child: foto);
     if (estilo == 'antiga') foto = ColorFiltered(colorFilter: filtroSepia, child: foto);
@@ -176,8 +176,9 @@ class Imagem extends StatelessWidget {
   }
 }
 
-class _Reservado extends StatelessWidget {
-  const _Reservado({required this.nome, required this.proporcao});
+/// Quadro no lugar de uma ilustração que o app ainda não resolveu.
+class ImagemReservada extends StatelessWidget {
+  const ImagemReservada({super.key, required this.nome, required this.proporcao});
   final String nome;
   final double proporcao;
 

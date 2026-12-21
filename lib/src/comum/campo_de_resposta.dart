@@ -18,6 +18,7 @@ class CampoDeResposta extends StatefulWidget {
     this.aoMudar,
     this.rotulo,
     this.semente = 1,
+    this.compacto = false,
   });
 
   final TextEditingController controlador;
@@ -31,6 +32,9 @@ class CampoDeResposta extends StatefulWidget {
   final Color? cor;
   final VoidCallback? aoMudar;
   final int semente;
+
+  /// Cabe no meio de uma frase (lacunas): menos altura e sem rascunho.
+  final bool compacto;
 
   @override
   State<CampoDeResposta> createState() => _CampoDeRespostaState();
@@ -67,9 +71,10 @@ class _CampoDeRespostaState extends State<CampoDeResposta> {
       fundo: c.cartao,
       borda: widget.cor ?? (_foco.hasFocus ? c.roxo : c.linha),
       larguraBorda: 2,
-      raio: 12,
+      raio: widget.compacto ? 8 : 12,
+      rascunho: widget.compacto ? false : null,
       semente: widget.semente,
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      padding: EdgeInsets.symmetric(horizontal: widget.compacto ? 8 : 14, vertical: widget.compacto ? 3 : 10),
       child: Stack(children: [
         if (vazio && widget.dica != null) Positioned.fill(child: IgnorePointer(child: Text(widget.dica!, style: base.copyWith(color: c.suave.withValues(alpha: .7))))),
         EditableText(

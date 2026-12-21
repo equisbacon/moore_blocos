@@ -32,11 +32,12 @@ class DadosDaPergunta {
 /// [incompleto] é "faltou responder": mostra o aviso sem gastar tentativa.
 /// [ok] nulo, sem [incompleto], é resposta sem certo e errado.
 class ResultadoDaPergunta {
-  const ResultadoDaPergunta({this.ok, this.msg = '', this.valor, this.estado, this.incompleto = false});
+  const ResultadoDaPergunta({this.ok, this.msg = '', this.valor, this.estado, this.incompleto = false, this.explicacao = false});
   const ResultadoDaPergunta.faltou(this.msg)
       : ok = null,
         valor = null,
         estado = null,
+        explicacao = false,
         incompleto = true;
 
   final bool? ok;
@@ -48,6 +49,9 @@ class ResultadoDaPergunta {
   /// O que o modo precisa para se reconstruir ao reabrir (índice escolhido...).
   final Object? estado;
   final bool incompleto;
+
+  /// [msg] é a explicação da alternativa (já serve de elogio, sem "Isso!" na frente).
+  final bool explicacao;
 }
 
 /// Ponte entre o quadro da pergunta (botões, feedback, tentativas) e o modo.

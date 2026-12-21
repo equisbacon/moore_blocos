@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:moore_blocos/moore_blocos.dart';
+import 'package:moore_blocos/src/texto/expressao.dart';
 
 import 'ajuda.dart';
 
@@ -15,6 +16,7 @@ Future<void> tocar(WidgetTester t, String texto) async {
 bool tem(String texto) => find.textContaining(texto, findRichText: true).evaluate().isNotEmpty;
 
 void main() {
+  testesDosModosAvancados();
   testWidgets('exemplos de pergunta do catálogo desenham nos modos prontos (claro e escuro)', (t) async {
     final prontos = modosDePergunta.keys.toSet();
     var n = 0;
@@ -29,7 +31,7 @@ void main() {
         n++;
       }
     }
-    expect(n, greaterThanOrEqualTo(16));
+    expect(n, greaterThanOrEqualTo(36), reason: 'um exemplo por modo, claro e escuro');
   });
 
   testWidgets('escolha única: erra com explicação, tenta de novo e acerta', (t) async {
@@ -241,10 +243,137 @@ void main() {
 
   test('validador: modo que ainda não existe e correta fora da faixa', () {
     final r = registroDeBlocosPadrao();
-    final p = r.validarBloco(Bloco.deJson(pergunta({'modo': 'ligar', 'enunciado': 'x'})), 'p1.b1');
+    final p = r.validarBloco(Bloco.deJson(pergunta({'modo': 'holograma', 'enunciado': 'x'})), 'p1.b1');
     expect(p.single.mensagem, contains('ainda não existe'));
     final q = r.validarBloco(Bloco.deJson(pergunta({'modo': 'unica', 'enunciado': 'x', 'opcoes': [{'texto': 'a'}], 'correta': 4})), 'p1.b2');
     expect(q.any((e) => e.caminho.endsWith('correta')), isTrue);
+  });
+}
+
+
+void testesDosModosAvancados() {
+  testWidgets('expressão aceita forma equivalente', (t) async {
+    await t.pumpWidget(montar(bloco(pergunta({'modo': 'expressao', 'enunciado': 'Escreva.', 'resposta': '2x+2', 'respostaTex': '2(x+1)'}))));
+    await t.enterText(find.byType(EditableText), '2(x+1)');
+    await tocar(t, 'Verificar');
+    expect(tem('Equivalente'), isTrue);
+  });
+
+  testWidgets('lacuna digitando e lacuna escolhendo', (t) async {
+    await t.pumpWidget(montar(bloco(pergunta({'modo': 'lacuna', 'enunciado': 'Complete:', 'texto': 'O raio é a [[metade]] do diâmetro, ao [[quadrado|²]].'}))));
+    final campos = find.byType(EditableText);
+    expect(campos, findsNWidgets(2));
+    await t.enterText(campos.at(0), 'Metade');
+    await t.enterText(campos.at(1), '²');
+    await tocar(t, 'Verificar');
+    expect(tem('Isso!'), isTrue);
+
+    await t.pumpWidget(montar(bloco(pergunta({'modo': 'lacunaOpcoes', 'enunciado': 'Complete:', 'texto': 'A área fica {{2|4*|8}} vezes maior.'}, id: 'lo'))));
+    await t.tap(find.text('… ▾'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('4').last);
+    await t.pumpAndSettle();
+    await tocar(t, 'Verificar');
+    expect(tem('1 de 1 certas.') || tem('Isso!'), isTrue);
+  });
+
+  testWidgets('arrastar por toque preenche as lacunas na ordem', (t) async {
+    await t.pumpWidget(montar(bloco(pergunta({
+      'modo': 'arrastar',
+      'enunciado': 'Monte:',
+      'texto': 'Toda [[0]] muda com uma [[1]].',
+      'banco': ['coisa', 'força', 'pizza'],
+      'certas': ['coisa', 'força'],
+    }))));
+    await tocar(t, 'Verificar');
+    expect(tem('Preencha todas'), isTrue);
+    await t.tap(find.text('coisa'));
+    await t.pump();
+    await t.tap(find.text('força'));
+    await t.pump();
+    await tocar(t, 'Verificar');
+    expect(tem('Isso!'), isTrue);
+  });
+
+  testWidgets('ordenar com as setas', (t) async {
+    await t.pumpWidget(montar(bloco(pergunta({'modo': 'ordenar', 'enunciado': 'Ordem:', 'itens': ['um', 'dois', 'três']}))));
+    const certa = ['um', 'dois', 'três'];
+    for (var rodada = 0; rodada < 10; rodada++) {
+      final ys = {for (final x in certa) x: t.getCenter(find.text(x)).dy};
+      final atual = [...certa]..sort((a, b) => ys[a]!.compareTo(ys[b]!));
+      final i = [for (var k = 0; k < 3; k++) k].firstWhere((k) => atual[k] != certa[k], orElse: () => -1);
+      if (i < 0) break;
+      await t.tap(find.text('↑').at(atual.indexOf(certa[i])));
+      await t.pumpAndSettle();
+    }
+    await tocar(t, 'Verificar');
+    expect(tem('3 de 3 na posição certa.') || tem('Isso!'), isTrue);
+  });
+
+  testWidgets('ligar, classificar e ponto no gráfico', (t) async {
+    await t.pumpWidget(montar(bloco(pergunta({
+      'modo': 'ligar',
+      'enunciado': 'Ligue:',
+      'pares': [['Área', 'pi r2'], ['Borda', '2 pi r']],
+    }, id: 'lg'))));
+    await tocar(t, 'Verificar');
+    expect(tem('Ligue todos os pares'), isTrue);
+    await t.tap(find.text('Área'));
+    await t.pump();
+    await t.tap(find.text('pi r2'));
+    await t.pump();
+    await t.tap(find.text('Borda'));
+    await t.pump();
+    await t.tap(find.text('2 pi r'));
+    await t.pump();
+    await tocar(t, 'Verificar');
+    expect(tem('Isso!'), isTrue);
+
+    await t.pumpWidget(montar(bloco(pergunta({
+      'modo': 'classificar',
+      'enunciado': 'Grupos:',
+      'grupos': ['como r', 'como r2'],
+      'itens': [{'t': 'borda', 'g': 0}, {'t': 'área', 'g': 1}],
+    }, id: 'cl'))));
+    await t.tap(find.text('borda'));
+    await t.pump();
+    await t.tap(find.text('como r').first);
+    await t.pump();
+    await t.tap(find.text('área'));
+    await t.pump();
+    await t.tap(find.text('como r2'));
+    await t.pump();
+    await tocar(t, 'Verificar');
+    expect(tem('Isso!'), isTrue);
+
+    await t.pumpWidget(montar(bloco(pergunta({'modo': 'pontoGrafico', 'enunciado': 'Marque (3, -2).', 'alvo': {'x': 3, 'y': -2}}, id: 'pg'))));
+    await tocar(t, 'Verificar');
+    expect(tem('Toque no plano'), isTrue);
+    final plano = find.byWidgetPredicate((w) => w is CustomPaint && w.painter.runtimeType.toString() == '_PintorDoPlano');
+    final r = t.getRect(plano);
+    final lado = r.width, margem = lado * .06, passo = (lado - 2 * margem) / 10;
+    // (-2, 3), trocado de propósito.
+    await t.tapAt(Offset(r.left + margem + (-2 + 5) * passo, r.top + margem + (5 - 3) * passo));
+    await t.pump();
+    await tocar(t, 'Verificar');
+    expect(tem('trocou x com y'), isTrue);
+    await t.tapAt(Offset(r.left + margem + (3 + 5) * passo, r.top + margem + (5 + 2) * passo));
+    await t.pump();
+    await tocar(t, 'Verificar');
+    expect(tem('Isso!'), isTrue);
+  });
+
+  test('Expressao entende multiplicação implícita, potência e equivalência', () {
+    final f = Expressao.ler('2x^2 + 3')!;
+    expect(f.valor({'x': 2}), 11);
+    expect(Expressao.ler('2(x+1)')!.valor({'x': 1}), 4);
+    expect(Expressao.ler('3,5*x')!.valor({'x': 2}), 7);
+    expect(Expressao.ler('x +'), isNull);
+    expect(Expressao.ler('y+1'), isNull);
+    expect(Expressao.equivalentes(Expressao.ler('2x+2')!, Expressao.ler('2(x+1)')!, {'x'}), isTrue);
+    expect(Expressao.equivalentes(Expressao.ler('x^2')!, Expressao.ler('2x')!, {'x'}), isFalse);
+    expect(Expressao.ler('3*(x/2)^2')!.valor({'x': 4}), 12);
+    expect(Expressao.ler('-x^2')!.valor({'x': 3}), -9);
   });
 }
 

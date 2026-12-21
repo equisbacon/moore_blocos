@@ -1,7 +1,10 @@
 import 'package:flutter/widgets.dart';
 import 'package:moore_motor/moore_motor.dart' show Efeito;
 
+import '../../comum/arquivos.dart';
+import '../../comum/moldura.dart';
 import '../../comum/personagens.dart';
+import '../midia/imagem.dart' show ImagemReservada;
 import '../../licao/ambiente.dart';
 import '../../modelo/valores.dart';
 import '../../registro/definicao.dart';
@@ -90,7 +93,7 @@ class _EscolhaUnicaState extends State<_EscolhaUnica> {
     final o = _opcoes(d)[_sel!];
     final ok = d.semResposta ? null : _sel == lerInteiro(d['correta']);
     setState(() => _okDaEscolha = ok);
-    return ResultadoDaPergunta(ok: ok, msg: explicacaoDaOpcao(o) ?? '', valor: textoDaOpcao(o), estado: _sel);
+    return ResultadoDaPergunta(ok: ok, msg: explicacaoDaOpcao(o) ?? '', valor: widget.imagem ? _rotulo(o, _sel!) : textoDaOpcao(o), estado: _sel, explicacao: true);
   }
 
   @override
@@ -106,6 +109,23 @@ class _EscolhaUnicaState extends State<_EscolhaUnica> {
         estado = _okDaEscolha == null ? EstadoDaOpcao.escolhida : (_okDaEscolha! ? EstadoDaOpcao.certa : EstadoDaOpcao.errada);
       }
       if (_certa == i && _sel != i) estado = EstadoDaOpcao.certa;
+      if (widget.imagem) {
+        return _OpcaoImagem(
+          opcao: lerMapa(opcoes[i]),
+          rotulo: _rotulo(opcoes[i], i),
+          estado: estado,
+          semente: d.semente + i,
+          aoTocar: travado
+              ? null
+              : () {
+                  AmbienteDaLicao.tocar(context, _toque);
+                  setState(() {
+                    _sel = i;
+                    _okDaEscolha = null;
+                  });
+                },
+        );
+      }
       return OpcaoDeResposta(
         texto: textoDaOpcao(opcoes[i]),
         marcador: String.fromCharCode(65 + pos),
@@ -125,6 +145,13 @@ class _EscolhaUnicaState extends State<_EscolhaUnica> {
     }
 
     final lista = [for (var p = 0; p < _ordem.length; p++) opcao(p)];
+    if (widget.imagem) {
+      return LayoutBuilder(builder: (context, k) {
+        final colunas = k.maxWidth >= 360 ? 2 : 1;
+        final w = (k.maxWidth - 10 * (colunas - 1)) / colunas;
+        return Wrap(spacing: 10, runSpacing: 10, children: [for (final o in lista) SizedBox(width: w, child: o)]);
+      });
+    }
     if (horizontal) return Wrap(spacing: 8, runSpacing: 8, children: lista);
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       for (var i = 0; i < lista.length; i++) Padding(padding: EdgeInsets.only(top: i == 0 ? 0 : 8), child: lista[i]),
@@ -133,6 +160,77 @@ class _EscolhaUnicaState extends State<_EscolhaUnica> {
 }
 
 const _toque = Efeito.alternar;
+
+String _rotulo(Object? o, int i) => (o is Map ? lerTexto(o['rotulo']) : null) ?? 'opção ${i + 1}';
+
+/// Alternativa em imagem (ilustração do catálogo, arquivo ou personagem) com rótulo.
+class _OpcaoImagem extends StatelessWidget {
+  const _OpcaoImagem({required this.opcao, required this.rotulo, required this.estado, required this.semente, this.aoTocar});
+  final Map<String, Object?> opcao;
+  final String rotulo;
+  final EstadoDaOpcao estado;
+  final int semente;
+  final VoidCallback? aoTocar;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = TemaBlocos.coresDe(context);
+    final svg = opcao['svg'];
+    final id = lerTexto(opcao['imagem']) ?? lerTexto(opcao['arquivo']) ?? (svg is List && svg.isNotEmpty ? 'svg:${svg.first}-${svg.skip(1).join('-')}' : (svg != null ? 'svg:$svg' : null));
+    final img = imagemDe(context, id);
+    final (fundo, borda) = switch (estado) {
+      EstadoDaOpcao.escolhida => (c.roxo.withValues(alpha: .12), c.roxo),
+      EstadoDaOpcao.certa => (c.ok, c.okBorda),
+      EstadoDaOpcao.errada => (c.ruim, c.vermelho),
+      EstadoDaOpcao.normal => (c.cartao, c.linha),
+    };
+    return Semantics(
+      button: aoTocar != null,
+      selected: estado == EstadoDaOpcao.escolhida,
+      label: rotulo,
+      child: GestureDetector(
+        onTap: aoTocar,
+        child: Moldura(
+          fundo: fundo,
+          borda: borda,
+          larguraBorda: estado == EstadoDaOpcao.normal ? 1.6 : 2.6,
+          raio: 14,
+          semente: semente,
+          padding: const EdgeInsets.all(8),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            AspectRatio(
+              aspectRatio: 4 / 3,
+              child: img == null
+                  ? ImagemReservada(nome: id?.replaceFirst('svg:', '') ?? 'imagem', proporcao: 4 / 3)
+                  : ClipRRect(borderRadius: BorderRadius.circular(8), child: Image(image: img, fit: BoxFit.contain)),
+            ),
+            const SizedBox(height: 6),
+            Text(rotulo, style: FonteBloco.titulo.estilo(tamanho: 14, cor: c.tinta, peso: FontWeight.w700)),
+          ]),
+        ),
+      ),
+    );
+  }
+}
+
+/// Alternativas em imagem: o mesmo comportamento da escolha única.
+class ModoImagem extends ModoDePergunta {
+  const ModoImagem();
+  @override
+  String get modo => 'imagem';
+  @override
+  String get nome => 'Alternativas em imagem';
+  @override
+  String get descricao => 'Mesmo comportamento da escolha única, com imagens.';
+  @override
+  List<ParametroDeBloco> get parametros => const [
+        ParametroDeBloco('opcoes', TipoDeCampo.lista, obrigatorio: true, nota: '{svg|imagem, rotulo?, explica?}[]'),
+        ParametroDeBloco('correta', TipoDeCampo.numero, obrigatorio: true, nota: 'índice'),
+      ];
+
+  @override
+  Widget construir(BuildContext context, DadosDaPergunta d, ControleDaPergunta c) => _EscolhaUnica(d: d, c: c, imagem: true);
+}
 
 /// Várias corretas: marca todas que valem.
 class ModoMultipla extends ModoDePergunta {

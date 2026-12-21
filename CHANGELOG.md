@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.1 - 2026-12-21
+
+Os 10 modos de pergunta que faltavam (agora 19 de 19).
+
+- Novos modos: `imagem`, `expressao`, `lacuna` (`[[a|b]]`), `lacunaOpcoes` (`{{a|b*|c}}`), `arrastar` (`[[n]]`, toque ou arraste), `ordenar` (arraste ou setas), `ligar`, `classificar`, `clicarImagem`, `pontoGrafico`.
+- `Expressao`: leitor de expressões (multiplicação implícita, `^`, pi, sqrt, sin, ln...) que compara respostas por equivalência.
+- `escala` usa o Moore em cinco expressões no lugar das carinhas.
+- `CampoDeResposta.compacto`, `mostrarBalao(construir:)` e `ImagemReservada` públicos.
+
 ## 0.3.0 - 2026-12-21
 
 Bloco `pergunta` com 9 dos 19 modos (o formato da lição da pizza v2 já funciona inteiro).

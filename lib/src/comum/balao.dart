@@ -6,7 +6,10 @@ import '../tema/tema_blocos.dart';
 
 /// Mostra um balão flutuante perto de [global] (dica de termo, wiki).
 /// Some ao tocar em qualquer lugar.
-void mostrarBalao(BuildContext context, Offset global, {String? titulo, required Widget conteudo}) {
+///
+/// Com [construir], o conteúdo recebe a função que fecha o balão (menus).
+void mostrarBalao(BuildContext context, Offset global, {String? titulo, Widget? conteudo, Widget Function(VoidCallback fechar)? construir}) {
+  assert(conteudo != null || construir != null);
   final overlay = Overlay.maybeOf(context, rootOverlay: true);
   if (overlay == null) return;
   final cores = TemaBlocos.coresDe(context);
@@ -19,7 +22,7 @@ void mostrarBalao(BuildContext context, Offset global, {String? titulo, required
       leitura: leitura,
       titulo: titulo,
       fechar: () => entrada.remove(),
-      child: conteudo,
+      child: construir != null ? Builder(builder: (_) => construir(() => entrada.remove())) : conteudo!,
     ),
   );
   overlay.insert(entrada);
