@@ -9,6 +9,7 @@ import '../../tema/cores_blocos.dart';
 import '../../tema/fontes.dart';
 import '../../tema/tema_blocos.dart';
 import '../../texto/texto_rico.dart';
+import 'carta_colecionavel.dart';
 
 class DefBiografia extends DefinicaoDeBloco {
   const DefBiografia();
@@ -149,53 +150,15 @@ class Biografia extends StatelessWidget {
           ]),
         );
       case 'carta':
-        final (cor, rotulo) = switch (raridade.toLowerCase().replaceAll('é', 'e').replaceAll('ê', 'e').replaceAll('á', 'a')) {
-          'comum' => (c.suave, 'comum'),
-          'epica' => (c.roxo, 'épica'),
-          'lendaria' => (c.amarelo, 'lendária'),
-          _ => (c.azul, 'rara'),
-        };
-        return Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 340),
-            child: Moldura(
-              fundo: c.cartao,
-              borda: cor,
-              larguraBorda: 5,
-              raio: 20,
-              semente: semente,
-              sombraDura: c.tinta.withValues(alpha: .18),
-              padding: const EdgeInsets.all(14),
-              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                Row(children: [
-                  Expanded(child: Text(nome, style: tNome.copyWith(fontSize: corpo * 1.15))),
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                    decoration: BoxDecoration(color: cor, borderRadius: BorderRadius.circular(10)),
-                    child: Text(rotulo, style: FonteBloco.titulo.estilo(tamanho: corpo * .7, cor: cor.computeLuminance() > .5 ? const Color(0xFF1B1B22) : const Color(0xFFFFFFFF), peso: FontWeight.w700)),
-                  ),
-                ]),
-                const SizedBox(height: 10),
-                LayoutBuilder(builder: (context, k) => Center(child: _foto(context, c, (k.maxWidth * .62).clamp(80, 200), redonda: false))),
-                if (datas != null) Padding(padding: const EdgeInsets.only(top: 8), child: Text(datas!, textAlign: TextAlign.center, style: suave)),
-                if (texto != null) Padding(padding: const EdgeInsets.only(top: 8), child: TextoRico(texto!, estilo: TextStyle(fontSize: corpo * .92))),
-                for (final a in atributos)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 8),
-                    child: Row(children: [
-                      SizedBox(width: 96, child: Text(a.$1, style: suave)),
-                      Expanded(
-                        child: Stack(children: [
-                          Container(height: 10, decoration: BoxDecoration(color: c.linha, borderRadius: BorderRadius.circular(5))),
-                          FractionallySizedBox(widthFactor: a.$2 / 100, child: Container(height: 10, decoration: BoxDecoration(color: cor, borderRadius: BorderRadius.circular(5)))),
-                        ]),
-                      ),
-                      SizedBox(width: 34, child: Text('${a.$2.round()}', textAlign: TextAlign.right, style: suave)),
-                    ]),
-                  ),
-              ]),
-            ),
-          ),
+        return CartaColecionavel(
+          cores: c,
+          nome: nome,
+          raridade: RaridadeDaCarta.de(raridade),
+          arte: imagemDe(context, foto),
+          inicial: nome.isEmpty ? '?' : nome.characters.first.toUpperCase(),
+          datas: datas,
+          texto: texto,
+          atributos: atributos,
         );
       default:
         return Moldura(

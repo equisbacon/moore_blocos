@@ -26,10 +26,38 @@ class _PaginaBlocosState extends State<PaginaBlocos> {
 
   List<Map<String, Object?>> get _exemplos {
     for (final b in (widget.catalogo['blocos'] as List).cast<Map>()) {
-      if (b['tipo'] == tipo) return [for (final e in (b['exemplos'] as List).cast<Map>()) e.cast<String, Object?>()];
+      if (b['tipo'] == tipo) {
+        return [
+          for (final e in (b['exemplos'] as List).cast<Map>()) e.cast<String, Object?>(),
+          ...?_exemplosAlemDoCatalogo[tipo],
+        ];
+      }
     }
     return _exemplosExtras[tipo] ?? const [];
   }
+
+  /// Exemplos a mais para a vitrine (variações que o catálogo HTML não mostrava).
+  static final _exemplosAlemDoCatalogo = <String, List<Map<String, Object?>>>{
+    'biografia': [
+      for (final (r, nome, foto) in [('comum', 'Moore', 'moore-dormindo'), ('rara', 'Fernanda', 'fernanda-feliz'), ('epica', 'Matheus', 'matheus-rindo'), ('lendaria', 'Moore, o gato', 'moore-feliz')])
+        {
+          'rotulo': 'Carta $r com foto',
+          'bloco': {
+            'id': 'carta-$r',
+            'type': 'biografia',
+            'data': {
+              'estilo': 'carta',
+              'nome': nome,
+              'foto': foto,
+              'datas': 'personagem',
+              'raridade': r,
+              'texto': 'Efeito: quando alguém erra a conta, esta carta oferece uma dica.',
+              'atributos': [['Curiosidade', 90], ['Preguiça', 60], ['Fome', 100]],
+            },
+          },
+        },
+    ],
+  };
 
   /// Exemplos que o catálogo HTML não tinha (o interativo era "simulação").
   static final _exemplosExtras = <String, List<Map<String, Object?>>>{
