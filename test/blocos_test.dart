@@ -1,0 +1,129 @@
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:moore_blocos/moore_blocos.dart';
+import 'package:moore_motor/moore_motor.dart' show CaixaRascunho;
+
+import 'ajuda.dart';
+
+void main() {
+  final r = registroDeBlocosPadrao();
+  final prontos = [for (final e in exemplosDoCatalogo()) if (r.conhece(e.$1)) e];
+
+  test('há exemplos do catálogo para todos os blocos prontos menos o interativo', () {
+    final comExemplo = {for (final e in prontos) e.$1};
+    expect(comExemplo, containsAll(r.todos.map((d) => d.tipo).where((t) => t != 'interativo')));
+  });
+
+  for (final escuro in [false, true]) {
+    for (final rascunho in [true, false]) {
+      testWidgets('exemplos do catálogo desenham (${escuro ? 'escuro' : 'claro'}, ${rascunho ? 'rascunho' : 'limpo'})', (t) async {
+        for (final (tipo, rotulo, json) in prontos) {
+          await t.pumpWidget(montar(bloco(json), escuro: escuro, rascunho: rascunho, tamanho: const Size(390, 1400)));
+          await t.pump(const Duration(milliseconds: 700));
+          semErros(t, '$tipo/$rotulo');
+          expect(find.byType(BlocoView), findsWidgets, reason: '$tipo/$rotulo');
+        }
+      });
+    }
+  }
+
+  testWidgets('largura de celular estreito não estoura', (t) async {
+    for (final (tipo, rotulo, json) in prontos) {
+      await t.pumpWidget(montar(bloco(json), tamanho: const Size(300, 1600)));
+      await t.pump(const Duration(milliseconds: 700));
+      semErros(t, '$tipo/$rotulo');
+    }
+  });
+
+  testWidgets('bloco desconhecido vira aviso, sem quebrar', (t) async {
+    await t.pumpWidget(montar(bloco({'type': 'tirinha', 'data': {}})));
+    expect(find.textContaining('"tirinha" ainda não existe'), findsOneWidget);
+  });
+
+  testWidgets('tunes: giro, largura, alinhar, opacidade e fundo', (t) async {
+    await t.pumpWidget(montar(bloco({
+      'id': 'a',
+      'type': 'paragrafo',
+      'data': {'texto': 'oi'},
+      'tunes': {'giro': 3, 'largura': '50%', 'alinhar': 'centro', 'opacidade': .5, 'fundo': '#FFE4DC', 'traco': 'limpo'},
+    })));
+    expect(find.byType(Opacity), findsOneWidget);
+    final caixa = t.getSize(find.byType(Moldura));
+    expect(caixa.width, closeTo(200, 1));
+    expect(find.byType(CaixaRascunho), findsNothing);
+    final txt = t.widget<RichText>(find.byType(RichText).first);
+    expect(txt.textAlign, TextAlign.center);
+  });
+
+  testWidgets('traço de mão é o padrão nas caixas; limpo desliga', (t) async {
+    final json = {'id': 'n', 'type': 'anotacao', 'data': {'estilo': 'dica', 'texto': 'Chute antes.'}};
+    await t.pumpWidget(montar(bloco(json)));
+    expect(find.byType(CaixaRascunho), findsOneWidget);
+    await t.pumpWidget(montar(bloco(json), rascunho: false));
+    expect(find.byType(CaixaRascunho), findsNothing);
+    await t.pumpWidget(montar(bloco({...json, 'tunes': {'traco': 'mao'}}), rascunho: false));
+    expect(find.byType(CaixaRascunho), findsOneWidget);
+  });
+
+  testWidgets('checklist marca, salva e avisa ao completar', (t) async {
+    final estado = EstadoDaLicao();
+    final eventos = <EventoDaLicao>[];
+    estado.eventos.listen(eventos.add);
+    await t.pumpWidget(montar(
+      bloco({'id': 'ck', 'type': 'checklist', 'data': {'itens': ['prato', 'barbante'], 'aoCompletar': 'pode começar!'}}),
+      estado: estado,
+    ));
+    expect(find.text('0 de 2'), findsOneWidget);
+    await t.tap(find.text('prato'));
+    await t.pump();
+    expect(find.text('1 de 2'), findsOneWidget);
+    expect(estado.salvo('ck'), {'marcados': [0]});
+    await t.tap(find.text('barbante'));
+    await t.pump();
+    expect(find.text('pode começar!'), findsOneWidget);
+    await t.pump();
+    expect(eventos.last.tipo, 'completou');
+    // Volta salvo.
+    await t.pumpWidget(const SizedBox());
+    await t.pumpWidget(montar(bloco({'id': 'ck', 'type': 'checklist', 'data': {'itens': ['prato', 'barbante']}}), estado: estado));
+    expect(find.text('2 de 2'), findsOneWidget);
+  });
+
+  testWidgets('variável da lição aparece no texto e muda junto', (t) async {
+    final estado = EstadoDaLicao(variaveis: {'palpite': 2.5});
+    await t.pumpWidget(montar(bloco({'type': 'paragrafo', 'data': {'texto': 'Você chutou {{palpite}} médias.'}}), estado: estado));
+    expect(find.textContaining('2,5', findRichText: true), findsOneWidget);
+    estado.definir('palpite', 3);
+    await t.pump();
+    expect(find.textContaining('chutou 3 médias', findRichText: true), findsOneWidget);
+  });
+
+  testWidgets('dica de termo abre balão ao tocar', (t) async {
+    await t.pumpWidget(montar(bloco({'type': 'paragrafo', 'data': {'texto': 'o <span data-tip="Metade do diâmetro.">raio</span> da pizza'}})));
+    await t.tapOnText(find.textRange.ofSubstring('raio'));
+    await t.pump();
+    expect(find.textContaining('Metade do diâmetro.', findRichText: true), findsOneWidget);
+  });
+
+  testWidgets('interativo monta um motor do moore-engine', (t) async {
+    final pizza = Licao.deJson(lerFixture('pizza-escondida-v2.json'));
+    final interativos = [for (final p in pizza.paginas) ...r.percorrer(p.blocos).where((b) => b.tipo == 'interativo')];
+    expect(interativos, hasLength(12));
+    await t.pumpWidget(montar(SingleChildScrollView(child: BlocoView(interativos.first)), tamanho: const Size(400, 1200)));
+    await t.pump(const Duration(milliseconds: 500));
+    semErros(t, interativos.first.id);
+    expect(find.byType(InterativoDoBloco), findsOneWidget);
+    expect(find.textContaining('não está registrado'), findsNothing);
+  });
+
+  testWidgets('simulacao antiga vira interativo', (t) async {
+    await t.pumpWidget(montar(SingleChildScrollView(child: BlocoView(Bloco.deJson({
+      'id': 's1',
+      'type': 'simulacao',
+      'data': {'componente': 'moore/poligonos-arquimedes', 'versao': '^1'},
+    }))), tamanho: const Size(400, 1200)));
+    await t.pump(const Duration(milliseconds: 500));
+    semErros(t, 'simulacao');
+    expect(find.byType(InterativoDoBloco), findsOneWidget);
+  });
+}

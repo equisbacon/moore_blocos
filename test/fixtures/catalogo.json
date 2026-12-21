@@ -1,0 +1,6096 @@
+{
+ "origem": "catalogo/codigo (data.js, data2.js, pagesdata.js)",
+ "blocos": [
+  {
+   "tipo": "paragrafo",
+   "nome": "Parágrafo",
+   "grupo": "Texto e estrutura",
+   "descricao": "O bloco básico. Aceita formatação em linha (veja a seção \"Formatação de texto\"), tamanhos e capitular.",
+   "parametros": [
+    {
+     "nome": "texto",
+     "tipo": "texto rico",
+     "padrao": "—",
+     "nota": "HTML restrito + $latex$ em linha"
+    },
+    {
+     "nome": "tamanho",
+     "tipo": "normal | grande | pequeno",
+     "padrao": "normal",
+     "nota": "grande para frase de efeito, pequeno para nota"
+    },
+    {
+     "nome": "capitular",
+     "tipo": "bool",
+     "padrao": "false",
+     "nota": "letra inicial grande, para abrir capítulo"
+    }
+   ],
+   "exemplos": [
+    {
+     "rotulo": "Normal",
+     "bloco": {
+      "id": "paragrafo-1",
+      "type": "paragrafo",
+      "data": {
+       "texto": "Newton tinha 23 anos quando a universidade fechou por causa da peste. Voltou para a fazenda da mãe e, <b>sem professor nem prova</b>, passou dois anos pensando em <mark>luz, cálculo e gravidade</mark>."
+      }
+     }
+    },
+    {
+     "rotulo": "Grande",
+     "bloco": {
+      "id": "paragrafo-2",
+      "type": "paragrafo",
+      "data": {
+       "texto": "E se a Lua estiver <i>caindo</i> o tempo todo?",
+       "tamanho": "grande"
+      }
+     }
+    },
+    {
+     "rotulo": "Capitular",
+     "bloco": {
+      "id": "paragrafo-3",
+      "type": "paragrafo",
+      "data": {
+       "texto": "Era uma vez uma pizza de 45 centímetros e duas de 30. Mesmo preço. O Matheus já tinha escolhido antes de alguém terminar a frase.",
+       "capitular": true
+      }
+     }
+    },
+    {
+     "rotulo": "Pequeno",
+     "bloco": {
+      "id": "paragrafo-4",
+      "type": "paragrafo",
+      "data": {
+       "texto": "Preços inventados para o exemplo.",
+       "tamanho": "pequeno"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "titulo",
+   "nome": "Título",
+   "grupo": "Texto e estrutura",
+   "descricao": "h1 a h4, com chapéu opcional (linha pequena acima). Estilos para dar cara de caderno, cartaz ou capa.",
+   "parametros": [
+    {
+     "nome": "texto",
+     "tipo": "texto rico",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "nivel",
+     "tipo": "1–4",
+     "padrao": "2",
+     "nota": ""
+    },
+    {
+     "nome": "estilo",
+     "tipo": "padrao | marca | mao | giz | selo",
+     "padrao": "padrao",
+     "nota": "mao usa rough.js para o sublinhado"
+    },
+    {
+     "nome": "chapeu",
+     "tipo": "texto",
+     "padrao": "—",
+     "nota": "ex.: \"Capítulo 3\""
+    }
+   ],
+   "exemplos": [
+    {
+     "rotulo": "h1 + chapéu",
+     "bloco": {
+      "id": "titulo-1",
+      "type": "titulo",
+      "data": {
+       "nivel": 1,
+       "texto": "A pizza escondida",
+       "chapeu": "Lição 3 · Geometria"
+      }
+     }
+    },
+    {
+     "rotulo": "h2",
+     "bloco": {
+      "id": "titulo-2",
+      "type": "titulo",
+      "data": {
+       "nivel": 2,
+       "texto": "Fatiar até virar retângulo"
+      }
+     }
+    },
+    {
+     "rotulo": "h3",
+     "bloco": {
+      "id": "titulo-3",
+      "type": "titulo",
+      "data": {
+       "nivel": 3,
+       "texto": "Por que r²?"
+      }
+     }
+    },
+    {
+     "rotulo": "Marca-texto",
+     "bloco": {
+      "id": "titulo-4",
+      "type": "titulo",
+      "data": {
+       "nivel": 2,
+       "estilo": "marca",
+       "texto": "O que muda quando dobra o raio"
+      }
+     }
+    },
+    {
+     "rotulo": "Sublinhado à mão",
+     "bloco": {
+      "id": "titulo-5",
+      "type": "titulo",
+      "data": {
+       "nivel": 2,
+       "estilo": "mao",
+       "texto": "Agora é com você"
+      }
+     }
+    },
+    {
+     "rotulo": "Giz / HQ",
+     "bloco": {
+      "id": "titulo-6",
+      "type": "titulo",
+      "data": {
+       "nivel": 2,
+       "estilo": "giz",
+       "texto": "Desafio relâmpago!"
+      }
+     }
+    },
+    {
+     "rotulo": "Selo",
+     "bloco": {
+      "id": "titulo-7",
+      "type": "titulo",
+      "data": {
+       "nivel": 3,
+       "estilo": "selo",
+       "texto": "Nível aprofundado"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "lista",
+   "nome": "Lista",
+   "grupo": "Texto e estrutura",
+   "descricao": "Lista com marcador ou numerada. Os itens aceitam formatação em linha.",
+   "parametros": [
+    {
+     "nome": "itens",
+     "tipo": "texto rico[]",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "estilo",
+     "tipo": "bolinha | numerada | circulo | letra | pata | mao",
+     "padrao": "bolinha",
+     "nota": "pata usa a patinha do Moore"
+    }
+   ],
+   "exemplos": [
+    {
+     "rotulo": "Bolinha",
+     "bloco": {
+      "id": "lista-1",
+      "type": "lista",
+      "data": {
+       "itens": [
+        "A gigante tem 45 cm de diâmetro",
+        "Cada média tem 30 cm",
+        "O preço é o mesmo"
+       ]
+      }
+     }
+    },
+    {
+     "rotulo": "Número em círculo",
+     "bloco": {
+      "id": "lista-2",
+      "type": "lista",
+      "data": {
+       "estilo": "circulo",
+       "itens": [
+        "Corte a pizza em 16 fatias",
+        "Encaixe as fatias de ponta-cabeça",
+        "Olhe para o formato que apareceu"
+       ]
+      }
+     }
+    },
+    {
+     "rotulo": "Letras",
+     "bloco": {
+      "id": "lista-3",
+      "type": "lista",
+      "data": {
+       "estilo": "letra",
+       "itens": [
+        "$A = \\pi r^2$",
+        "$C = 2\\pi r$",
+        "$d = 2r$"
+       ]
+      }
+     }
+    },
+    {
+     "rotulo": "Patinha",
+     "bloco": {
+      "id": "lista-4",
+      "type": "lista",
+      "data": {
+       "estilo": "pata",
+       "itens": [
+        "Gato no sofá",
+        "Gato na caixa",
+        "Gato em cima do teclado"
+       ]
+      }
+     }
+    },
+    {
+     "rotulo": "À mão",
+     "bloco": {
+      "id": "lista-5",
+      "type": "lista",
+      "data": {
+       "estilo": "mao",
+       "itens": [
+        "comprar pizza",
+        "medir a pizza",
+        "comer a pizza (nessa ordem)"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "checklist",
+   "nome": "Lista com checkbox",
+   "grupo": "Texto e estrutura",
+   "descricao": "O aluno marca os itens. Bom para experimento em casa (\"separe o material\") e para revisão. O estado fica salvo.",
+   "parametros": [
+    {
+     "nome": "itens",
+     "tipo": "texto rico[]",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "aoCompletar",
+     "tipo": "texto",
+     "padrao": "—",
+     "nota": "mensagem quando marcar tudo"
+    },
+    {
+     "nome": "salvar",
+     "tipo": "bool",
+     "padrao": "true",
+     "nota": "guarda no progresso do aluno"
+    }
+   ],
+   "exemplos": [
+    {
+     "rotulo": "Material",
+     "bloco": {
+      "id": "checklist-1",
+      "type": "checklist",
+      "data": {
+       "itens": [
+        "Um prato redondo",
+        "Barbante",
+        "Régua",
+        "Um adulto que não ligue de você medir o prato dele"
+       ],
+       "aoCompletar": "pode começar!"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "alternante",
+   "nome": "Lista alternante",
+   "grupo": "Texto e estrutura",
+   "descricao": "Itens que alternam de lado. Li como \"zigue-zague\"; dá para usar como linha do tempo ou como lista com ícones alternados. Se você pensou em outra coisa, me diga.",
+   "parametros": [
+    {
+     "nome": "itens",
+     "tipo": "{titulo, texto, icone?}[]",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "estilo",
+     "tipo": "linha-do-tempo | icones",
+     "padrao": "linha-do-tempo",
+     "nota": ""
+    }
+   ],
+   "exemplos": [
+    {
+     "rotulo": "Linha do tempo",
+     "bloco": {
+      "id": "alternante-1",
+      "type": "alternante",
+      "data": {
+       "itens": [
+        {
+         "titulo": "1665",
+         "texto": "A peste fecha Cambridge."
+        },
+        {
+         "titulo": "1666",
+         "texto": "Newton na fazenda: luz, cálculo, gravidade."
+        },
+        {
+         "titulo": "1684",
+         "texto": "Halley pergunta sobre órbitas. Newton diz que já tinha feito a conta."
+        },
+        {
+         "titulo": "1687",
+         "texto": "Sai o Principia."
+        }
+       ]
+      }
+     }
+    },
+    {
+     "rotulo": "Com ícones",
+     "bloco": {
+      "id": "alternante-2",
+      "type": "alternante",
+      "data": {
+       "estilo": "icones",
+       "itens": [
+        {
+         "icone": "1",
+         "titulo": "Meça o diâmetro",
+         "texto": "De uma borda à outra, passando pelo meio."
+        },
+        {
+         "icone": "2",
+         "titulo": "Divida por 2",
+         "texto": "Pronto, achou o raio."
+        },
+        {
+         "icone": "3",
+         "titulo": "Eleve ao quadrado",
+         "texto": "E multiplique por um pouco mais de 3."
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "latex",
+   "nome": "Fórmula (LaTeX)",
+   "grupo": "Matemática",
+   "descricao": "Expressão matemática renderizada com KaTeX. Em linha, basta usar $...$ dentro de qualquer texto. Os estilos \"caderno\", \"mao\" e \"giz\" desenham os símbolos com fonte de escrita à mão.",
+   "parametros": [
+    {
+     "nome": "expr",
+     "tipo": "LaTeX",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "estilo",
+     "tipo": "simples | caixa | quadro | caderno | mao | giz",
+     "padrao": "simples",
+     "nota": "mao troca a fonte do KaTeX por uma de escrita à mão"
+    },
+    {
+     "nome": "legenda",
+     "tipo": "texto",
+     "padrao": "—",
+     "nota": ""
+    }
+   ],
+   "exemplos": [
+    {
+     "rotulo": "Simples",
+     "bloco": {
+      "id": "latex-1",
+      "type": "latex",
+      "data": {
+       "expr": "A = \\pi r^2"
+      }
+     }
+    },
+    {
+     "rotulo": "Caixa",
+     "bloco": {
+      "id": "latex-2",
+      "type": "latex",
+      "data": {
+       "estilo": "caixa",
+       "expr": "\\frac{A_{45}}{A_{30}} = \\left(\\frac{45}{30}\\right)^2 = 2{,}25",
+       "legenda": "A gigante vale 2,25 médias, não 1,5."
+      }
+     }
+    },
+    {
+     "rotulo": "Quadro-negro",
+     "bloco": {
+      "id": "latex-3",
+      "type": "latex",
+      "data": {
+       "estilo": "quadro",
+       "expr": "\\int_0^{r} 2\\pi x\\,dx = \\pi r^2"
+      }
+     }
+    },
+    {
+     "rotulo": "No caderno",
+     "bloco": {
+      "id": "latex-4",
+      "type": "latex",
+      "data": {
+       "estilo": "caderno",
+       "expr": "A = \\pi r^2 \\quad\\Rightarrow\\quad A_{45} = \\pi \\cdot 22{,}5^2 \\approx 1590",
+       "legenda": "Folha pautada, letra de mão."
+      }
+     }
+    },
+    {
+     "rotulo": "À mão",
+     "bloco": {
+      "id": "latex-5",
+      "type": "latex",
+      "data": {
+       "estilo": "mao",
+       "expr": "\\frac{A_{45}}{A_{30}} = \\left(\\frac{45}{30}\\right)^2 = \\frac{9}{4}"
+      }
+     }
+    },
+    {
+     "rotulo": "Giz",
+     "bloco": {
+      "id": "latex-6",
+      "type": "latex",
+      "data": {
+       "estilo": "giz",
+       "expr": "\\sum_{k=1}^{n} k = \\frac{n(n+1)}{2}"
+      }
+     }
+    },
+    {
+     "rotulo": "Traço de mão (rough.js)",
+     "bloco": {
+      "id": "latex-7",
+      "type": "latex",
+      "data": {
+       "expr": "E = mc^2"
+      },
+      "tunes": {
+       "traco": "mao"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "formula",
+   "nome": "Fórmula anotada",
+   "grupo": "Matemática",
+   "descricao": "Cada pedaço da fórmula tem cor, rótulo e explicação ao tocar. Ideia tirada das animações do 3Blue1Brown, sem o tom de aula.",
+   "parametros": [
+    {
+     "nome": "partes",
+     "tipo": "{tex, rotulo?, cor?, explica?}[]",
+     "padrao": "—",
+     "nota": "partes sem rótulo são só texto (=, +)"
+    },
+    {
+     "nome": "estilo",
+     "tipo": "toque | setas | chamadas",
+     "padrao": "toque",
+     "nota": "toque: clica na parte. setas: seta curva em cada parte, com nome. chamadas: nome numa etiqueta com seta"
+    },
+    {
+     "nome": "papel",
+     "tipo": "caderno | —",
+     "padrao": "—",
+     "nota": "fundo de caderno e fonte de mão"
+    }
+   ],
+   "exemplos": [
+    {
+     "rotulo": "Área do círculo",
+     "bloco": {
+      "id": "formula-1",
+      "type": "formula",
+      "data": {
+       "partes": [
+        {
+         "tex": "A",
+         "rotulo": "área",
+         "cor": "#8A53FF",
+         "explica": "Quanto de pizza tem. Medido em cm², ou seja, em quadradinhos de 1 cm."
+        },
+        {
+         "tex": "="
+        },
+        {
+         "tex": "\\pi",
+         "rotulo": "pi ≈ 3,14",
+         "cor": "#D9590B",
+         "explica": "Quantos quadrados r × r cabem no círculo. Um pouco mais de 3, sempre."
+        },
+        {
+         "tex": "r^2",
+         "rotulo": "raio ao quadrado",
+         "cor": "#1FA463",
+         "explica": "O tamanho do quadrado. Dobrou o raio? O quadrado fica 4 vezes maior."
+        }
+       ]
+      }
+     }
+    },
+    {
+     "rotulo": "Setas",
+     "bloco": {
+      "id": "formula-2",
+      "type": "formula",
+      "data": {
+       "estilo": "setas",
+       "partes": [
+        {
+         "tex": "A",
+         "rotulo": "área",
+         "cor": "#8A53FF",
+         "explica": "Quanto de pizza tem."
+        },
+        {
+         "tex": "="
+        },
+        {
+         "tex": "\\pi",
+         "rotulo": "pi ≈ 3,14",
+         "cor": "#D9590B",
+         "explica": "Quantos quadrados r × r cabem no círculo."
+        },
+        {
+         "tex": "r^2",
+         "rotulo": "raio ao quadrado",
+         "cor": "#00997B",
+         "explica": "Dobrou o raio? O quadrado fica 4 vezes maior."
+        }
+       ]
+      }
+     }
+    },
+    {
+     "rotulo": "Chamadas",
+     "bloco": {
+      "id": "formula-3",
+      "type": "formula",
+      "data": {
+       "estilo": "chamadas",
+       "partes": [
+        {
+         "tex": "A",
+         "rotulo": "área",
+         "cor": "#8A53FF",
+         "explica": "Quanto de pizza tem."
+        },
+        {
+         "tex": "="
+        },
+        {
+         "tex": "\\pi",
+         "rotulo": "pi ≈ 3,14",
+         "cor": "#D9590B",
+         "explica": "Quantos quadrados r × r cabem no círculo."
+        },
+        {
+         "tex": "r^2",
+         "rotulo": "raio ao quadrado",
+         "cor": "#00997B",
+         "explica": "Dobrou o raio? O quadrado fica 4 vezes maior."
+        }
+       ]
+      }
+     }
+    },
+    {
+     "rotulo": "No caderno, à mão",
+     "bloco": {
+      "id": "formula-4",
+      "type": "formula",
+      "data": {
+       "estilo": "setas",
+       "papel": "caderno",
+       "partes": [
+        {
+         "tex": "A",
+         "rotulo": "área",
+         "cor": "#8A53FF",
+         "explica": "Quanto de pizza tem."
+        },
+        {
+         "tex": "="
+        },
+        {
+         "tex": "\\pi",
+         "rotulo": "pi ≈ 3,14",
+         "cor": "#D9590B",
+         "explica": "Quantos quadrados r × r cabem no círculo."
+        },
+        {
+         "tex": "r^2",
+         "rotulo": "raio ao quadrado",
+         "cor": "#00997B",
+         "explica": "Dobrou o raio? O quadrado fica 4 vezes maior."
+        }
+       ]
+      }
+     }
+    },
+    {
+     "rotulo": "Física: força",
+     "bloco": {
+      "id": "formula-5",
+      "type": "formula",
+      "data": {
+       "estilo": "setas",
+       "partes": [
+        {
+         "tex": "F",
+         "rotulo": "força",
+         "cor": "#D9468F",
+         "explica": "Em newtons."
+        },
+        {
+         "tex": "="
+        },
+        {
+         "tex": "m",
+         "rotulo": "massa",
+         "cor": "#2F73D9",
+         "explica": "Em kg."
+        },
+        {
+         "tex": "\\cdot"
+        },
+        {
+         "tex": "a",
+         "rotulo": "aceleração",
+         "cor": "#00997B",
+         "explica": "Em m/s²."
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "anotacao",
+   "nome": "Anotação",
+   "grupo": "Destaques",
+   "descricao": "Caixa de destaque. Os estilos de \"callout\" servem para avisos; post-it, caderno e Moore deixam o recado com cara de bilhete.",
+   "parametros": [
+    {
+     "nome": "estilo",
+     "tipo": "info | dica | atencao | erro | postit | caderno | moore | fita | rasgado",
+     "padrao": "info",
+     "nota": "rasgado aceita cor: amarelo | rosa | verde | azul e giro"
+    },
+    {
+     "nome": "titulo",
+     "tipo": "texto",
+     "padrao": "por estilo",
+     "nota": ""
+    },
+    {
+     "nome": "texto",
+     "tipo": "texto rico",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "cor",
+     "tipo": "amarelo | rosa | verde",
+     "padrao": "amarelo",
+     "nota": "só no post-it"
+    },
+    {
+     "nome": "expressao",
+     "tipo": "asset",
+     "padrao": "moo",
+     "nota": "só no estilo moore"
+    }
+   ],
+   "exemplos": [
+    {
+     "rotulo": "Info",
+     "bloco": {
+      "id": "anotacao-1",
+      "type": "anotacao",
+      "data": {
+       "estilo": "info",
+       "texto": "O diâmetro é a medida que aparece no cardápio. O raio é a metade."
+      }
+     }
+    },
+    {
+     "rotulo": "Dica",
+     "bloco": {
+      "id": "anotacao-2",
+      "type": "anotacao",
+      "data": {
+       "estilo": "dica",
+       "texto": "Antes de fazer conta, chute. Depois compare."
+      }
+     }
+    },
+    {
+     "rotulo": "Atenção",
+     "bloco": {
+      "id": "anotacao-3",
+      "type": "anotacao",
+      "data": {
+       "estilo": "atencao",
+       "texto": "Pizza de 45 cm não é \"uma e meia\" de 30 cm."
+      }
+     }
+    },
+    {
+     "rotulo": "Erro comum",
+     "bloco": {
+      "id": "anotacao-4",
+      "type": "anotacao",
+      "data": {
+       "estilo": "erro",
+       "texto": "Somar diâmetros (30 + 30 = 60) não diz nada sobre quanto se come. Área cresce com o quadrado."
+      }
+     }
+    },
+    {
+     "rotulo": "Post-it",
+     "bloco": {
+      "id": "anotacao-5",
+      "type": "anotacao",
+      "data": {
+       "estilo": "postit",
+       "texto": "πr² ≠ 2πr. Uma é a pizza, a outra é a borda."
+      }
+     }
+    },
+    {
+     "rotulo": "Post-it rosa",
+     "bloco": {
+      "id": "anotacao-6",
+      "type": "anotacao",
+      "data": {
+       "estilo": "postit",
+       "cor": "rosa",
+       "texto": "Lembrar de medir o prato antes de lavar."
+      }
+     }
+    },
+    {
+     "rotulo": "Caderno",
+     "bloco": {
+      "id": "anotacao-7",
+      "type": "anotacao",
+      "data": {
+       "estilo": "caderno",
+       "texto": "raio 15 → área ≈ 707<br>raio 22,5 → área ≈ 1590"
+      }
+     }
+    },
+    {
+     "rotulo": "Moore diz",
+     "bloco": {
+      "id": "anotacao-8",
+      "type": "anotacao",
+      "data": {
+       "estilo": "moore",
+       "expressao": "mooDes",
+       "texto": "Eu durmo em círculo. Ninguém nunca perguntou a minha área."
+      }
+     }
+    },
+    {
+     "rotulo": "Fita adesiva",
+     "bloco": {
+      "id": "anotacao-9",
+      "type": "anotacao",
+      "data": {
+       "estilo": "fita",
+       "titulo": "<b>Para guardar</b>",
+       "texto": "Dobrou o tamanho, quadruplicou a área."
+      }
+     }
+    },
+    {
+     "rotulo": "Papel rasgado",
+     "bloco": {
+      "id": "anotacao-10",
+      "type": "anotacao",
+      "data": {
+       "estilo": "rasgado",
+       "cor": "amarelo",
+       "titulo": "Para guardar",
+       "texto": "Dobrou o tamanho, a área ficou <b>4 vezes</b> maior."
+      }
+     }
+    },
+    {
+     "rotulo": "Rasgado rosa",
+     "bloco": {
+      "id": "anotacao-11",
+      "type": "anotacao",
+      "data": {
+       "estilo": "rasgado",
+       "cor": "rosa",
+       "giro": 1.6,
+       "texto": "borda cresce 2×, <b>pizza cresce 4×</b>"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "citacao",
+   "nome": "Citação",
+   "grupo": "Destaques",
+   "descricao": "Frase com autor. Três visuais: clássico, cartaz e manuscrito.",
+   "parametros": [
+    {
+     "nome": "texto",
+     "tipo": "texto rico",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "autor",
+     "tipo": "texto",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "fonte",
+     "tipo": "texto",
+     "padrao": "—",
+     "nota": "livro, carta, ano"
+    },
+    {
+     "nome": "estilo",
+     "tipo": "classica | cartaz | manuscrita",
+     "padrao": "classica",
+     "nota": ""
+    }
+   ],
+   "exemplos": [
+    {
+     "rotulo": "Clássica",
+     "bloco": {
+      "id": "citacao-1",
+      "type": "citacao",
+      "data": {
+       "texto": "Se vi mais longe, foi por estar sobre ombros de gigantes.",
+       "autor": "Isaac Newton",
+       "fonte": "carta a Robert Hooke, 1676"
+      }
+     }
+    },
+    {
+     "rotulo": "Cartaz",
+     "bloco": {
+      "id": "citacao-2",
+      "type": "citacao",
+      "data": {
+       "estilo": "cartaz",
+       "texto": "Pizza não se come em centímetro.",
+       "autor": "Fernanda"
+      }
+     }
+    },
+    {
+     "rotulo": "Manuscrita",
+     "bloco": {
+      "id": "citacao-3",
+      "type": "citacao",
+      "data": {
+       "estilo": "manuscrita",
+       "texto": "Eppur si muove",
+       "autor": "atribuída a Galileu",
+       "fonte": "provavelmente nunca disse"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "biografia",
+   "nome": "Mini biografia",
+   "grupo": "Destaques",
+   "descricao": "Cartão sobre uma pessoa (real ou personagem). Sem idolatria: fatos, manias e erros entram junto com as descobertas.",
+   "parametros": [
+    {
+     "nome": "nome",
+     "tipo": "texto",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "foto",
+     "tipo": "asset",
+     "padrao": "—",
+     "nota": "ilustração ou foto real; no teste, a foto que você enviar aparece aqui"
+    },
+    {
+     "nome": "datas",
+     "tipo": "texto",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "texto",
+     "tipo": "texto rico",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "estilo",
+     "tipo": "cartao | perfil | carta",
+     "padrao": "cartao",
+     "nota": "perfil imita rede social; carta imita card colecionável"
+    },
+    {
+     "nome": "fatos",
+     "tipo": "texto[]",
+     "padrao": "—",
+     "nota": "só no cartão"
+    },
+    {
+     "nome": "usuario, numeros",
+     "tipo": "—",
+     "padrao": "—",
+     "nota": "só no perfil"
+    },
+    {
+     "nome": "atributos",
+     "tipo": "[nome, 0–100][]",
+     "padrao": "—",
+     "nota": "só na carta"
+    },
+    {
+     "nome": "raridade",
+     "tipo": "texto",
+     "padrao": "rara",
+     "nota": "só no estilo carta"
+    }
+   ],
+   "exemplos": [
+    {
+     "rotulo": "Cartão",
+     "bloco": {
+      "id": "biografia-1",
+      "type": "biografia",
+      "data": {
+       "nome": "Isaac Newton",
+       "foto": "newton",
+       "datas": "1643–1727 · Inglaterra",
+       "texto": "Inventou boa parte do cálculo, explicou a gravidade e passou anos brigando com quem discordava dele. Também gastou muito tempo com alquimia.",
+       "fatos": [
+        "nasceu prematuro",
+        "nunca casou",
+        "guardião da Casa da Moeda"
+       ]
+      }
+     }
+    },
+    {
+     "rotulo": "Perfil",
+     "bloco": {
+      "id": "biografia-2",
+      "type": "biografia",
+      "data": {
+       "estilo": "perfil",
+       "nome": "Isaac Newton",
+       "usuario": "@isaac1643",
+       "foto": "newton",
+       "texto": "Física, cálculo, óptica. Não me marquem em post do Leibniz.",
+       "numeros": [
+        [
+         "3",
+         "leis"
+        ],
+        [
+         "1687",
+         "Principia"
+        ],
+        [
+         "0",
+         "amigos do Hooke"
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "rotulo": "Carta colecionável",
+     "bloco": {
+      "id": "biografia-3",
+      "type": "biografia",
+      "data": {
+       "estilo": "carta",
+       "nome": "Isaac Newton",
+       "foto": "newton",
+       "datas": "1643–1727",
+       "texto": "Carta rara. Efeito: toda maçã que cai conta 2 pontos.",
+       "atributos": [
+        [
+         "Matemática",
+         98
+        ],
+        [
+         "Paciência",
+         35
+        ],
+        [
+         "Simpatia",
+         20
+        ],
+        [
+         "Teimosia",
+         99
+        ]
+       ],
+       "raridade": "lendária"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "imagem",
+   "nome": "Imagem",
+   "grupo": "Mídia",
+   "descricao": "Ilustração, foto ou SVG. A moldura muda o tom: polaroid para memória, fita para colagem, antiga para história.",
+   "parametros": [
+    {
+     "nome": "arquivo | svg",
+     "tipo": "asset",
+     "padrao": "—",
+     "nota": "no app, id do arquivo enviado"
+    },
+    {
+     "nome": "estilo",
+     "tipo": "redonda | circulo | polaroid | fita | antiga | recorte",
+     "padrao": "redonda",
+     "nota": ""
+    },
+    {
+     "nome": "legenda",
+     "tipo": "texto rico",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "largura",
+     "tipo": "css",
+     "padrao": "100%",
+     "nota": ""
+    }
+   ],
+   "exemplos": [
+    {
+     "rotulo": "Arredondada",
+     "bloco": {
+      "id": "imagem-1",
+      "type": "imagem",
+      "data": {
+       "svg": [
+        "sky",
+        0
+       ],
+       "legenda": "Ilustração simples, cantos arredondados."
+      }
+     }
+    },
+    {
+     "rotulo": "Polaroid",
+     "bloco": {
+      "id": "imagem-2",
+      "type": "imagem",
+      "data": {
+       "svg": [
+        "phoneShot"
+       ],
+       "estilo": "polaroid",
+       "largura": "240px",
+       "legenda": "a gigante, sábado"
+      }
+     }
+    },
+    {
+     "rotulo": "Fita",
+     "bloco": {
+      "id": "imagem-3",
+      "type": "imagem",
+      "data": {
+       "svg": [
+        "apple"
+       ],
+       "estilo": "fita",
+       "largura": "180px"
+      }
+     }
+    },
+    {
+     "rotulo": "Antiga",
+     "bloco": {
+      "id": "imagem-4",
+      "type": "imagem",
+      "data": {
+       "svg": [
+        "tree"
+       ],
+       "estilo": "antiga",
+       "largura": "300px",
+       "legenda": "Woolsthorpe, 1666 (gravura imaginada)"
+      }
+     }
+    },
+    {
+     "rotulo": "Círculo",
+     "bloco": {
+      "id": "imagem-5",
+      "type": "imagem",
+      "data": {
+       "svg": [
+        "pizza",
+        8
+       ],
+       "estilo": "circulo",
+       "largura": "180px"
+      }
+     }
+    },
+    {
+     "rotulo": "Recorte",
+     "bloco": {
+      "id": "imagem-6",
+      "type": "imagem",
+      "data": {
+       "arquivo": "mooAlert",
+       "estilo": "recorte",
+       "largura": "180px"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "linha",
+   "nome": "Linha e colunas",
+   "grupo": "Layout",
+   "descricao": "Coloca blocos lado a lado. No celular, empilha (dá para desligar).",
+   "parametros": [
+    {
+     "nome": "colunas",
+     "tipo": "bloco[][]",
+     "padrao": "—",
+     "nota": "cada coluna é uma lista de blocos"
+    },
+    {
+     "nome": "quebrar",
+     "tipo": "bool",
+     "padrao": "true",
+     "nota": "empilhar no celular"
+    },
+    {
+     "nome": "alinharV",
+     "tipo": "start | center | end",
+     "padrao": "start",
+     "nota": ""
+    }
+   ],
+   "exemplos": [
+    {
+     "rotulo": "2 colunas",
+     "bloco": {
+      "id": "linha-1",
+      "type": "linha",
+      "data": {
+       "alinharV": "center",
+       "colunas": [
+        [
+         {
+          "type": "imagem",
+          "data": {
+           "svg": [
+            "pizza",
+            0
+           ]
+          }
+         }
+        ],
+        [
+         {
+          "type": "paragrafo",
+          "data": {
+           "texto": "<b>Gigante</b><br>45 cm<br>≈ 1590 cm²"
+          }
+         }
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "rotulo": "3 colunas",
+     "bloco": {
+      "id": "linha-2",
+      "type": "linha",
+      "data": {
+       "quebrar": false,
+       "colunas": [
+        [
+         {
+          "type": "numero",
+          "data": {
+           "itens": [
+            {
+             "valor": 314,
+             "rotulo": "20 cm"
+            }
+           ]
+          }
+         }
+        ],
+        [
+         {
+          "type": "numero",
+          "data": {
+           "itens": [
+            {
+             "valor": 707,
+             "rotulo": "30 cm"
+            }
+           ]
+          }
+         }
+        ],
+        [
+         {
+          "type": "numero",
+          "data": {
+           "itens": [
+            {
+             "valor": 1590,
+             "rotulo": "45 cm"
+            }
+           ]
+          }
+         }
+        ]
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "container",
+   "nome": "Container",
+   "grupo": "Layout",
+   "descricao": "Agrupa qualquer conjunto de blocos e aplica um visual ao conjunto: fundo, borda, sombra, contorno, giro, deslocamento, entrada animada. Serve para \"quadro lateral\", ficha, post-it grande, colagem.",
+   "parametros": [
+    {
+     "nome": "blocos",
+     "tipo": "bloco[]",
+     "padrao": "—",
+     "nota": "qualquer bloco, inclusive outro container"
+    },
+    {
+     "nome": "preset",
+     "tipo": "card | cor | borda | vidro | sistema | nenhum",
+     "padrao": "card",
+     "nota": "sistema: tela preta com fonte de terminal (VT323)"
+    },
+    {
+     "nome": "fonte",
+     "tipo": "padrao | sistema | mono | mao",
+     "padrao": "padrao",
+     "nota": "troca a fonte de tudo dentro do container"
+    },
+    {
+     "nome": "fundo",
+     "tipo": "css",
+     "padrao": "—",
+     "nota": "cor ou gradiente"
+    },
+    {
+     "nome": "borda",
+     "tipo": "{cor, largura, estilo: solida|tracejada|pontilhada|dupla|mao, hachura?}",
+     "padrao": "—",
+     "nota": "mao usa rough.js"
+    },
+    {
+     "nome": "raio, padding",
+     "tipo": "px",
+     "padrao": "18, 16",
+     "nota": ""
+    },
+    {
+     "nome": "sombra",
+     "tipo": "suave | dura | colada",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "contorno",
+     "tipo": "{cor, largura, estilo, afastar}",
+     "padrao": "—",
+     "nota": "linha por fora da borda"
+    },
+    {
+     "nome": "giro",
+     "tipo": "graus",
+     "padrao": "0",
+     "nota": ""
+    },
+    {
+     "nome": "deslocar",
+     "tipo": "{x, y} px",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "inclinar, escala",
+     "tipo": "{x,y} | número",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "opacidade, largura, alinhar",
+     "tipo": "—",
+     "padrao": "—",
+     "nota": "largura: \"70%\"; alinhar: centro | direita"
+    },
+    {
+     "nome": "direcao",
+     "tipo": "coluna | linha",
+     "padrao": "coluna",
+     "nota": "linha coloca os blocos lado a lado"
+    },
+    {
+     "nome": "gap",
+     "tipo": "px",
+     "padrao": "10",
+     "nota": ""
+    },
+    {
+     "nome": "entrada",
+     "tipo": "subir | girar | pulsar",
+     "padrao": "—",
+     "nota": "anima ao aparecer; toque para repetir"
+    },
+    {
+     "nome": "fita",
+     "tipo": "bool",
+     "padrao": "false",
+     "nota": "fita adesiva no topo"
+    }
+   ],
+   "exemplos": [
+    {
+     "rotulo": "Card",
+     "bloco": {
+      "id": "container-1",
+      "type": "container",
+      "data": {
+       "blocos": [
+        {
+         "type": "titulo",
+         "data": {
+          "nivel": 3,
+          "texto": "Enquanto isso, na Itália"
+         }
+        },
+        {
+         "type": "paragrafo",
+         "data": {
+          "texto": "Galileu já tinha medido que tudo cai com a mesma aceleração, se o ar não atrapalhar."
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "rotulo": "Sombra dura e giro",
+     "bloco": {
+      "id": "container-2",
+      "type": "container",
+      "data": {
+       "preset": "nenhum",
+       "fundo": "#FFF1B8",
+       "padding": 16,
+       "raio": 6,
+       "giro": -2,
+       "sombra": "dura",
+       "borda": {
+        "cor": "#222",
+        "largura": 2.5
+       },
+       "fita": true,
+       "blocos": [
+        {
+         "type": "titulo",
+         "data": {
+          "nivel": 3,
+          "texto": "Ficha do Moore"
+         }
+        },
+        {
+         "type": "paragrafo",
+         "data": {
+          "texto": "<span style=\"color:#222\">Peso: 5 kg (de preguiça). Ocupação: sofá.</span>"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "rotulo": "Fonte de sistema",
+     "bloco": {
+      "id": "container-3",
+      "type": "container",
+      "data": {
+       "preset": "sistema",
+       "padding": 16,
+       "contorno": {
+        "cor": "#C8FFC8",
+        "largura": 2,
+        "estilo": "dashed",
+        "afastar": 4
+       },
+       "blocos": [
+        {
+         "type": "paragrafo",
+         "data": {
+          "texto": "C:\\MOORE> a Lua é um projétil_"
+         }
+        },
+        {
+         "type": "paragrafo",
+         "data": {
+          "texto": "C:\\MOORE> cair e errar o chão_"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "rotulo": "Traço de mão (rough.js)",
+     "bloco": {
+      "id": "container-4",
+      "type": "container",
+      "data": {
+       "preset": "nenhum",
+       "padding": 18,
+       "borda": {
+        "estilo": "mao",
+        "cor": "#8A53FF",
+        "largura": 2.6,
+        "hachura": "rgba(138,83,255,.12)"
+       },
+       "blocos": [
+        {
+         "type": "titulo",
+         "data": {
+          "nivel": 3,
+          "texto": "Recorte e cole"
+         }
+        },
+        {
+         "type": "paragrafo",
+         "data": {
+          "texto": "Este quadro parece desenhado com canetinha."
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "rotulo": "Lado a lado, com deslocamento",
+     "bloco": {
+      "id": "container-5",
+      "type": "container",
+      "data": {
+       "preset": "vidro",
+       "direcao": "linha",
+       "deslocar": {
+        "x": 0,
+        "y": 0
+       },
+       "sombra": "suave",
+       "blocos": [
+        {
+         "type": "numero",
+         "data": {
+          "itens": [
+           {
+            "valor": 2.25,
+            "casas": 2,
+            "sufixo": "×",
+            "rotulo": "a gigante"
+           }
+          ]
+         }
+        },
+        {
+         "type": "anotacao",
+         "data": {
+          "estilo": "postit",
+          "texto": "1 gigante vale 2,25 médias"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "rotulo": "Entra de baixo",
+     "bloco": {
+      "id": "container-6",
+      "type": "container",
+      "data": {
+       "entrada": "subir",
+       "blocos": [
+        {
+         "type": "paragrafo",
+         "data": {
+          "texto": "<b>Toque aqui</b> para ver a entrada de novo."
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "divisor",
+   "nome": "Divisor",
+   "grupo": "Layout",
+   "descricao": "Separa trechos da página.",
+   "parametros": [
+    {
+     "nome": "estilo",
+     "tipo": "reto | tracejado | pontilhado | ondulado | ziguezague | mao | patas | estrelas",
+     "padrao": "reto",
+     "nota": ""
+    },
+    {
+     "nome": "cor",
+     "tipo": "css",
+     "padrao": "da página",
+     "nota": "cor da linha ou dos ícones"
+    },
+    {
+     "nome": "espessura",
+     "tipo": "px",
+     "padrao": "2",
+     "nota": ""
+    },
+    {
+     "nome": "largura",
+     "tipo": "css",
+     "padrao": "100%",
+     "nota": "ex.: \"40%\"; fica centralizado"
+    },
+    {
+     "nome": "espaco",
+     "tipo": "px",
+     "padrao": "16",
+     "nota": "margem acima e abaixo"
+    },
+    {
+     "nome": "tamanho",
+     "tipo": "px",
+     "padrao": "22",
+     "nota": "ícones de patas e estrelas"
+    }
+   ],
+   "exemplos": [
+    {
+     "rotulo": "reto",
+     "bloco": {
+      "id": "divisor-1",
+      "type": "divisor",
+      "data": {
+       "estilo": "reto"
+      }
+     }
+    },
+    {
+     "rotulo": "tracejado",
+     "bloco": {
+      "id": "divisor-2",
+      "type": "divisor",
+      "data": {
+       "estilo": "tracejado"
+      }
+     }
+    },
+    {
+     "rotulo": "pontilhado",
+     "bloco": {
+      "id": "divisor-3",
+      "type": "divisor",
+      "data": {
+       "estilo": "pontilhado"
+      }
+     }
+    },
+    {
+     "rotulo": "ondulado",
+     "bloco": {
+      "id": "divisor-4",
+      "type": "divisor",
+      "data": {
+       "estilo": "ondulado"
+      }
+     }
+    },
+    {
+     "rotulo": "ziguezague",
+     "bloco": {
+      "id": "divisor-5",
+      "type": "divisor",
+      "data": {
+       "estilo": "ziguezague"
+      }
+     }
+    },
+    {
+     "rotulo": "mao",
+     "bloco": {
+      "id": "divisor-6",
+      "type": "divisor",
+      "data": {
+       "estilo": "mao"
+      }
+     }
+    },
+    {
+     "rotulo": "patas",
+     "bloco": {
+      "id": "divisor-7",
+      "type": "divisor",
+      "data": {
+       "estilo": "patas"
+      }
+     }
+    },
+    {
+     "rotulo": "estrelas",
+     "bloco": {
+      "id": "divisor-8",
+      "type": "divisor",
+      "data": {
+       "estilo": "estrelas"
+      }
+     }
+    },
+    {
+     "rotulo": "Colorido e grosso",
+     "bloco": {
+      "id": "divisor-9",
+      "type": "divisor",
+      "data": {
+       "estilo": "ondulado",
+       "cor": "#D9468F",
+       "espessura": 5
+      }
+     }
+    },
+    {
+     "rotulo": "Curto, verde",
+     "bloco": {
+      "id": "divisor-10",
+      "type": "divisor",
+      "data": {
+       "estilo": "tracejado",
+       "cor": "#00997B",
+       "espessura": 3,
+       "largura": "40%"
+      }
+     }
+    },
+    {
+     "rotulo": "Patas amarelas",
+     "bloco": {
+      "id": "divisor-11",
+      "type": "divisor",
+      "data": {
+       "estilo": "patas",
+       "cor": "#C99200",
+       "tamanho": 30
+      }
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "seta",
+   "nome": "Seta",
+   "grupo": "Layout",
+   "descricao": "Liga blocos. \"entre\" é uma seta solta entre o bloco de cima e o de baixo. \"mapa\" desenha nós e liga quem você quiser, com seta dupla, curva, tracejada e rótulo.",
+   "parametros": [
+    {
+     "nome": "modo",
+     "tipo": "entre | mapa",
+     "padrao": "entre",
+     "nota": ""
+    },
+    {
+     "nome": "dupla, curva",
+     "tipo": "bool",
+     "padrao": "false",
+     "nota": "modo entre"
+    },
+    {
+     "nome": "nos",
+     "tipo": "{id, texto, col?, lin?, destaque?}[]",
+     "padrao": "—",
+     "nota": "modo mapa, posição na grade de 3 colunas"
+    },
+    {
+     "nome": "ligacoes",
+     "tipo": "{de, para, dupla?, curva?, tracejada?, rotulo?, cor?}[]",
+     "padrao": "—",
+     "nota": "modo mapa"
+    }
+   ],
+   "exemplos": [
+    {
+     "rotulo": "Entre blocos",
+     "bloco": {
+      "id": "seta-1",
+      "type": "container",
+      "data": {
+       "estilo": "cor",
+       "blocos": [
+        {
+         "type": "paragrafo",
+         "data": {
+          "texto": "Diâmetro dobra"
+         }
+        },
+        {
+         "type": "seta",
+         "data": {
+          "modo": "entre"
+         }
+        },
+        {
+         "type": "paragrafo",
+         "data": {
+          "texto": "Área fica 4 vezes maior"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "rotulo": "Mapa de setas",
+     "bloco": {
+      "id": "seta-2",
+      "type": "seta",
+      "data": {
+       "modo": "mapa",
+       "nos": [
+        {
+         "id": "d",
+         "texto": "diâmetro",
+         "col": 1,
+         "lin": 1
+        },
+        {
+         "id": "r",
+         "texto": "raio",
+         "col": 3,
+         "lin": 1
+        },
+        {
+         "id": "a",
+         "texto": "área",
+         "col": 3,
+         "lin": 2,
+         "destaque": true
+        },
+        {
+         "id": "c",
+         "texto": "comprimento da borda",
+         "col": 1,
+         "lin": 2
+        }
+       ],
+       "ligacoes": [
+        {
+         "de": "d",
+         "para": "r",
+         "rotulo": "÷ 2"
+        },
+        {
+         "de": "r",
+         "para": "a",
+         "rotulo": "π r²"
+        },
+        {
+         "de": "r",
+         "para": "c",
+         "rotulo": "2π r",
+         "tracejada": true
+        },
+        {
+         "de": "d",
+         "para": "c",
+         "dupla": true,
+         "cor": "#D9590B"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "clique",
+   "nome": "Botão com balão",
+   "grupo": "Interação simples",
+   "descricao": "Botão que abre um balão com texto ou blocos. Para \"por quê?\", curiosidade, definição rápida.",
+   "parametros": [
+    {
+     "nome": "botao",
+     "tipo": "texto",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "blocos",
+     "tipo": "bloco[]",
+     "padrao": "—",
+     "nota": "conteúdo do balão"
+    },
+    {
+     "nome": "depois",
+     "tipo": "texto",
+     "padrao": "—",
+     "nota": "texto que segue o botão na linha"
+    }
+   ],
+   "exemplos": [
+    {
+     "rotulo": "Exemplo",
+     "bloco": {
+      "id": "clique-1",
+      "type": "clique",
+      "data": {
+       "botao": "Por que 3,14?",
+       "blocos": [
+        {
+         "type": "paragrafo",
+         "data": {
+          "texto": "Se você enrolar um barbante na borda e depois esticar, ele mede pouco mais de 3 diâmetros. Sempre."
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "acordeao",
+   "nome": "Acordeão e spoiler",
+   "grupo": "Interação simples",
+   "descricao": "Seções que abrem e fecham. O estilo spoiler esconde resposta ou final de história.",
+   "parametros": [
+    {
+     "nome": "itens",
+     "tipo": "{titulo, blocos}[]",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "estilo",
+     "tipo": "padrao | spoiler",
+     "padrao": "padrao",
+     "nota": ""
+    }
+   ],
+   "exemplos": [
+    {
+     "rotulo": "Acordeão",
+     "bloco": {
+      "id": "acordeao-1",
+      "type": "acordeao",
+      "data": {
+       "itens": [
+        {
+         "titulo": "Nível básico",
+         "blocos": [
+          {
+           "type": "paragrafo",
+           "data": {
+            "texto": "Pizza maior tem muito mais área do que parece."
+           }
+          }
+         ]
+        },
+        {
+         "titulo": "Nível intermediário",
+         "blocos": [
+          {
+           "type": "paragrafo",
+           "data": {
+            "texto": "Área é proporcional a $r^2$. Razão das áreas = razão dos raios ao quadrado."
+           }
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "rotulo": "Spoiler",
+     "bloco": {
+      "id": "acordeao-2",
+      "type": "acordeao",
+      "data": {
+       "estilo": "spoiler",
+       "itens": [
+        {
+         "titulo": "Quem ganhou a discussão?",
+         "blocos": [
+          {
+           "type": "paragrafo",
+           "data": {
+            "texto": "A Fernanda. Mas o Matheus comeu mais borda."
+           }
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "abas",
+   "nome": "Abas",
+   "grupo": "Interação simples",
+   "descricao": "Mesmo assunto em versões lado a lado: níveis, jeitos de resolver, antes e depois.",
+   "parametros": [
+    {
+     "nome": "abas",
+     "tipo": "{titulo, blocos}[]",
+     "padrao": "—",
+     "nota": ""
+    }
+   ],
+   "exemplos": [
+    {
+     "rotulo": "Por nível",
+     "bloco": {
+      "id": "abas-1",
+      "type": "abas",
+      "data": {
+       "abas": [
+        {
+         "titulo": "Básico",
+         "blocos": [
+          {
+           "type": "paragrafo",
+           "data": {
+            "texto": "Dobrou a pizza, cabe 4 vezes mais."
+           }
+          }
+         ]
+        },
+        {
+         "titulo": "Intermediário",
+         "blocos": [
+          {
+           "type": "latex",
+           "data": {
+            "expr": "A(2r)=\\pi(2r)^2=4\\pi r^2"
+           }
+          }
+         ]
+        },
+        {
+         "titulo": "Aprofundado",
+         "blocos": [
+          {
+           "type": "paragrafo",
+           "data": {
+            "texto": "Em qualquer figura, ampliar por $k$ multiplica a área por $k^2$ e o volume por $k^3$."
+           }
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "flashcard",
+   "nome": "Flashcard",
+   "grupo": "Interação simples",
+   "descricao": "Frente e verso. Toque para virar.",
+   "parametros": [
+    {
+     "nome": "frente",
+     "tipo": "texto rico",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "verso",
+     "tipo": "texto rico",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "cor",
+     "tipo": "css",
+     "padrao": "roxo",
+     "nota": "cor da frente"
+    }
+   ],
+   "exemplos": [
+    {
+     "rotulo": "Exemplo",
+     "bloco": {
+      "id": "flashcard-1",
+      "type": "flashcard",
+      "data": {
+       "frente": "Hipotenusa",
+       "verso": "O maior lado do triângulo retângulo, de frente para o ângulo de 90°."
+      }
+     }
+    },
+    {
+     "rotulo": "Com fórmula",
+     "bloco": {
+      "id": "flashcard-2",
+      "type": "flashcard",
+      "data": {
+       "cor": "#1FA463",
+       "frente": "Área do círculo",
+       "verso": "$A=\\pi r^2$"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "tabela",
+   "nome": "Tabela",
+   "grupo": "Dados",
+   "descricao": "Tabela com destaque de linha. Células true/false viram \"sim/não\" coloridos no estilo comparação.",
+   "parametros": [
+    {
+     "nome": "cabecalho",
+     "tipo": "texto[]",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "linhas",
+     "tipo": "(texto|bool)[][]",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "estilo",
+     "tipo": "simples | listrada | caderno | compara",
+     "padrao": "simples",
+     "nota": ""
+    },
+    {
+     "nome": "destacar",
+     "tipo": "índice[]",
+     "padrao": "—",
+     "nota": "linhas em destaque"
+    }
+   ],
+   "exemplos": [
+    {
+     "rotulo": "Simples",
+     "bloco": {
+      "id": "tabela-1",
+      "type": "tabela",
+      "data": {
+       "cabecalho": [
+        "Pizza",
+        "Diâmetro",
+        "Área"
+       ],
+       "linhas": [
+        [
+         "Brotinho",
+         "20 cm",
+         "314 cm²"
+        ],
+        [
+         "Média",
+         "30 cm",
+         "707 cm²"
+        ],
+        [
+         "Gigante",
+         "45 cm",
+         "1590 cm²"
+        ]
+       ],
+       "destacar": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "rotulo": "Listrada",
+     "bloco": {
+      "id": "tabela-2",
+      "type": "tabela",
+      "data": {
+       "estilo": "listrada",
+       "cabecalho": [
+        "Planeta",
+        "g (m/s²)"
+       ],
+       "linhas": [
+        [
+         "Terra",
+         "9,8"
+        ],
+        [
+         "Lua",
+         "1,6"
+        ],
+        [
+         "Marte",
+         "3,7"
+        ],
+        [
+         "Júpiter",
+         "24,8"
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "rotulo": "Caderno",
+     "bloco": {
+      "id": "tabela-3",
+      "type": "tabela",
+      "data": {
+       "estilo": "caderno",
+       "cabecalho": [
+        "r",
+        "r²",
+        "πr²"
+       ],
+       "linhas": [
+        [
+         "1",
+         "1",
+         "3,14"
+        ],
+        [
+         "2",
+         "4",
+         "12,6"
+        ],
+        [
+         "3",
+         "9",
+         "28,3"
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "rotulo": "Comparação",
+     "bloco": {
+      "id": "tabela-4",
+      "type": "tabela",
+      "data": {
+       "estilo": "compara",
+       "cabecalho": [
+        "",
+        "1 gigante",
+        "2 médias"
+       ],
+       "linhas": [
+        [
+         "Mais área",
+         true,
+         false
+        ],
+        [
+         "Mais borda",
+         false,
+         true
+        ],
+        [
+         "Briga pelo último pedaço",
+         true,
+         false
+        ]
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "grafico",
+   "nome": "Gráfico",
+   "grupo": "Dados",
+   "descricao": "Dez tipos de gráfico e quatro estilos (limpo, caderno, quadro e xkcd, o de traço de mão). Dica ao tocar, legenda, tabela alternativa e anotações com seta. Pensado para ensinar a ler gráfico e para estatística.",
+   "parametros": [
+    {
+     "nome": "tipo",
+     "tipo": "linha | area | barras | barrasH | empilhadas | pizza | rosca | dispersao | radar | histograma",
+     "padrao": "linha",
+     "nota": ""
+    },
+    {
+     "nome": "series",
+     "tipo": "{nome, pontos:[x,y][]}[]",
+     "padrao": "—",
+     "nota": "pizza e rosca: [nome, valor]; radar: [eixo, valor]; histograma: pode usar \"valores\" e \"faixas\""
+    },
+    {
+     "nome": "titulo, eixoX, eixoY, unidade",
+     "tipo": "texto",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "estilo",
+     "tipo": "limpo | caderno | quadro | xkcd",
+     "padrao": "limpo",
+     "nota": "xkcd: linha tremida e fonte de mão, como o Matplotlib xkcd"
+    },
+    {
+     "nome": "suave, marcadores",
+     "tipo": "bool",
+     "padrao": "false",
+     "nota": "linha e área"
+    },
+    {
+     "nome": "tendencia",
+     "tipo": "bool",
+     "padrao": "false",
+     "nota": "dispersão: reta de ajuste"
+    },
+    {
+     "nome": "inicioEmZero",
+     "tipo": "bool",
+     "padrao": "true",
+     "nota": "false corta o eixo (marca \"eixo cortado\")"
+    },
+    {
+     "nome": "max, centro",
+     "tipo": "número | texto",
+     "padrao": "auto",
+     "nota": "radar: máximo; rosca: texto no meio"
+    },
+    {
+     "nome": "anotacoes",
+     "tipo": "{x, y, texto, dx?, dy?, curva?}[]",
+     "padrao": "—",
+     "nota": "seta e comentário em cima do ponto, no estilo do xkcd"
+    }
+   ],
+   "exemplos": [
+    {
+     "rotulo": "Linha",
+     "bloco": {
+      "id": "grafico-1",
+      "type": "grafico",
+      "data": {
+       "eixoX": "tempo (s)",
+       "eixoY": "queda (m)",
+       "unidade": "m",
+       "series": [
+        {
+         "nome": "Terra",
+         "pontos": [
+          [
+           0,
+           0
+          ],
+          [
+           0.5,
+           1.2
+          ],
+          [
+           1,
+           4.9
+          ],
+          [
+           1.5,
+           11
+          ],
+          [
+           2,
+           19.6
+          ],
+          [
+           2.5,
+           30.6
+          ],
+          [
+           3,
+           44.1
+          ],
+          [
+           3.5,
+           60
+          ],
+          [
+           4,
+           78.4
+          ],
+          [
+           4.5,
+           99.2
+          ],
+          [
+           5,
+           122.5
+          ]
+         ]
+        },
+        {
+         "nome": "Lua",
+         "pontos": [
+          [
+           0,
+           0
+          ],
+          [
+           0.5,
+           0.2
+          ],
+          [
+           1,
+           0.8
+          ],
+          [
+           1.5,
+           1.8
+          ],
+          [
+           2,
+           3.2
+          ],
+          [
+           2.5,
+           5
+          ],
+          [
+           3,
+           7.2
+          ],
+          [
+           3.5,
+           9.8
+          ],
+          [
+           4,
+           12.8
+          ],
+          [
+           4.5,
+           16.2
+          ],
+          [
+           5,
+           20
+          ]
+         ]
+        }
+       ],
+       "titulo": "Quanto um objeto cai em 5 segundos"
+      }
+     }
+    },
+    {
+     "rotulo": "Caderno",
+     "bloco": {
+      "id": "grafico-2",
+      "type": "grafico",
+      "data": {
+       "eixoX": "tempo (s)",
+       "eixoY": "queda (m)",
+       "unidade": "m",
+       "series": [
+        {
+         "nome": "Terra",
+         "pontos": [
+          [
+           0,
+           0
+          ],
+          [
+           0.5,
+           1.2
+          ],
+          [
+           1,
+           4.9
+          ],
+          [
+           1.5,
+           11
+          ],
+          [
+           2,
+           19.6
+          ],
+          [
+           2.5,
+           30.6
+          ],
+          [
+           3,
+           44.1
+          ],
+          [
+           3.5,
+           60
+          ],
+          [
+           4,
+           78.4
+          ],
+          [
+           4.5,
+           99.2
+          ],
+          [
+           5,
+           122.5
+          ]
+         ]
+        },
+        {
+         "nome": "Lua",
+         "pontos": [
+          [
+           0,
+           0
+          ],
+          [
+           0.5,
+           0.2
+          ],
+          [
+           1,
+           0.8
+          ],
+          [
+           1.5,
+           1.8
+          ],
+          [
+           2,
+           3.2
+          ],
+          [
+           2.5,
+           5
+          ],
+          [
+           3,
+           7.2
+          ],
+          [
+           3.5,
+           9.8
+          ],
+          [
+           4,
+           12.8
+          ],
+          [
+           4.5,
+           16.2
+          ],
+          [
+           5,
+           20
+          ]
+         ]
+        }
+       ],
+       "titulo": "Quanto um objeto cai em 5 segundos",
+       "estilo": "caderno"
+      }
+     }
+    },
+    {
+     "rotulo": "Quadro",
+     "bloco": {
+      "id": "grafico-3",
+      "type": "grafico",
+      "data": {
+       "eixoX": "tempo (s)",
+       "eixoY": "queda (m)",
+       "unidade": "m",
+       "series": [
+        {
+         "nome": "Terra",
+         "pontos": [
+          [
+           0,
+           0
+          ],
+          [
+           0.5,
+           1.2
+          ],
+          [
+           1,
+           4.9
+          ],
+          [
+           1.5,
+           11
+          ],
+          [
+           2,
+           19.6
+          ],
+          [
+           2.5,
+           30.6
+          ],
+          [
+           3,
+           44.1
+          ],
+          [
+           3.5,
+           60
+          ],
+          [
+           4,
+           78.4
+          ],
+          [
+           4.5,
+           99.2
+          ],
+          [
+           5,
+           122.5
+          ]
+         ]
+        },
+        {
+         "nome": "Lua",
+         "pontos": [
+          [
+           0,
+           0
+          ],
+          [
+           0.5,
+           0.2
+          ],
+          [
+           1,
+           0.8
+          ],
+          [
+           1.5,
+           1.8
+          ],
+          [
+           2,
+           3.2
+          ],
+          [
+           2.5,
+           5
+          ],
+          [
+           3,
+           7.2
+          ],
+          [
+           3.5,
+           9.8
+          ],
+          [
+           4,
+           12.8
+          ],
+          [
+           4.5,
+           16.2
+          ],
+          [
+           5,
+           20
+          ]
+         ]
+        }
+       ],
+       "titulo": "Quanto um objeto cai em 5 segundos",
+       "estilo": "quadro"
+      }
+     }
+    },
+    {
+     "rotulo": "xkcd com anotação",
+     "bloco": {
+      "id": "grafico-4",
+      "type": "grafico",
+      "data": {
+       "eixoX": "tempo (s)",
+       "eixoY": "queda (m)",
+       "unidade": "m",
+       "series": [
+        {
+         "nome": "Terra",
+         "pontos": [
+          [
+           0,
+           0
+          ],
+          [
+           0.5,
+           1.2
+          ],
+          [
+           1,
+           4.9
+          ],
+          [
+           1.5,
+           11
+          ],
+          [
+           2,
+           19.6
+          ],
+          [
+           2.5,
+           30.6
+          ],
+          [
+           3,
+           44.1
+          ],
+          [
+           3.5,
+           60
+          ],
+          [
+           4,
+           78.4
+          ],
+          [
+           4.5,
+           99.2
+          ],
+          [
+           5,
+           122.5
+          ]
+         ]
+        },
+        {
+         "nome": "Lua",
+         "pontos": [
+          [
+           0,
+           0
+          ],
+          [
+           0.5,
+           0.2
+          ],
+          [
+           1,
+           0.8
+          ],
+          [
+           1.5,
+           1.8
+          ],
+          [
+           2,
+           3.2
+          ],
+          [
+           2.5,
+           5
+          ],
+          [
+           3,
+           7.2
+          ],
+          [
+           3.5,
+           9.8
+          ],
+          [
+           4,
+           12.8
+          ],
+          [
+           4.5,
+           16.2
+          ],
+          [
+           5,
+           20
+          ]
+         ]
+        }
+       ],
+       "titulo": "Quanto um objeto cai em 5 segundos",
+       "estilo": "xkcd",
+       "anotacoes": [
+        {
+         "x": 5,
+         "y": 122.5,
+         "texto": "a Terra cai 6x mais rápido",
+         "dx": -120,
+         "dy": -18
+        }
+       ]
+      }
+     }
+    },
+    {
+     "rotulo": "Área",
+     "bloco": {
+      "id": "grafico-5",
+      "type": "grafico",
+      "data": {
+       "eixoX": "tempo (s)",
+       "eixoY": "queda (m)",
+       "unidade": "m",
+       "series": [
+        {
+         "nome": "Terra",
+         "pontos": [
+          [
+           0,
+           0
+          ],
+          [
+           0.5,
+           1.2
+          ],
+          [
+           1,
+           4.9
+          ],
+          [
+           1.5,
+           11
+          ],
+          [
+           2,
+           19.6
+          ],
+          [
+           2.5,
+           30.6
+          ],
+          [
+           3,
+           44.1
+          ],
+          [
+           3.5,
+           60
+          ],
+          [
+           4,
+           78.4
+          ],
+          [
+           4.5,
+           99.2
+          ],
+          [
+           5,
+           122.5
+          ]
+         ]
+        },
+        {
+         "nome": "Lua",
+         "pontos": [
+          [
+           0,
+           0
+          ],
+          [
+           0.5,
+           0.2
+          ],
+          [
+           1,
+           0.8
+          ],
+          [
+           1.5,
+           1.8
+          ],
+          [
+           2,
+           3.2
+          ],
+          [
+           2.5,
+           5
+          ],
+          [
+           3,
+           7.2
+          ],
+          [
+           3.5,
+           9.8
+          ],
+          [
+           4,
+           12.8
+          ],
+          [
+           4.5,
+           16.2
+          ],
+          [
+           5,
+           20
+          ]
+         ]
+        }
+       ],
+       "titulo": "Quanto um objeto cai em 5 segundos",
+       "tipo": "area",
+       "suave": true
+      }
+     }
+    },
+    {
+     "rotulo": "Barras",
+     "bloco": {
+      "id": "grafico-6",
+      "type": "grafico",
+      "data": {
+       "tipo": "barras",
+       "titulo": "Área de cada pizza",
+       "eixoX": "diâmetro",
+       "eixoY": "área (cm²)",
+       "unidade": "cm²",
+       "series": [
+        {
+         "nome": "área",
+         "pontos": [
+          [
+           "20 cm",
+           314
+          ],
+          [
+           "30 cm",
+           707
+          ],
+          [
+           "45 cm",
+           1590
+          ]
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "rotulo": "Barras (xkcd)",
+     "bloco": {
+      "id": "grafico-7",
+      "type": "grafico",
+      "data": {
+       "tipo": "barras",
+       "titulo": "Área de cada pizza",
+       "eixoX": "diâmetro",
+       "eixoY": "área (cm²)",
+       "unidade": "cm²",
+       "series": [
+        {
+         "nome": "área",
+         "pontos": [
+          [
+           "20 cm",
+           314
+          ],
+          [
+           "30 cm",
+           707
+          ],
+          [
+           "45 cm",
+           1590
+          ]
+         ]
+        }
+       ],
+       "estilo": "xkcd",
+       "anotacoes": [
+        {
+         "x": "45 cm",
+         "y": 1590,
+         "texto": "a gigante!",
+         "dx": -30,
+         "dy": -30
+        }
+       ]
+      }
+     }
+    },
+    {
+     "rotulo": "Barras horizontais",
+     "bloco": {
+      "id": "grafico-8",
+      "type": "grafico",
+      "data": {
+       "tipo": "barrasH",
+       "titulo": "Área de cada pizza",
+       "eixoX": "diâmetro",
+       "eixoY": "área (cm²)",
+       "unidade": "cm²",
+       "series": [
+        {
+         "nome": "área",
+         "pontos": [
+          [
+           "20 cm",
+           314
+          ],
+          [
+           "30 cm",
+           707
+          ],
+          [
+           "45 cm",
+           1590
+          ]
+         ]
+        }
+       ],
+       "estilo": "caderno"
+      }
+     }
+    },
+    {
+     "rotulo": "Empilhadas",
+     "bloco": {
+      "id": "grafico-9",
+      "type": "grafico",
+      "data": {
+       "tipo": "empilhadas",
+       "titulo": "Fatias da turma",
+       "unidade": "fatias",
+       "series": [
+        {
+         "nome": "Fernanda",
+         "pontos": [
+          [
+           "sex",
+           2
+          ],
+          [
+           "sáb",
+           3
+          ],
+          [
+           "dom",
+           1
+          ]
+         ]
+        },
+        {
+         "nome": "Matheus",
+         "pontos": [
+          [
+           "sex",
+           4
+          ],
+          [
+           "sáb",
+           6
+          ],
+          [
+           "dom",
+           5
+          ]
+         ]
+        },
+        {
+         "nome": "Moore",
+         "pontos": [
+          [
+           "sex",
+           0
+          ],
+          [
+           "sáb",
+           1
+          ],
+          [
+           "dom",
+           2
+          ]
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "rotulo": "Pizza",
+     "bloco": {
+      "id": "grafico-10",
+      "type": "grafico",
+      "data": {
+       "tipo": "pizza",
+       "titulo": "Quem comeu a pizza",
+       "unidade": "fatias",
+       "series": [
+        {
+         "nome": "fatias",
+         "pontos": [
+          [
+           "Matheus",
+           6
+          ],
+          [
+           "Fernanda",
+           3
+          ],
+          [
+           "Moore",
+           1
+          ],
+          [
+           "Geraldo",
+           2
+          ]
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "rotulo": "Rosca",
+     "bloco": {
+      "id": "grafico-11",
+      "type": "grafico",
+      "data": {
+       "tipo": "rosca",
+       "estilo": "xkcd",
+       "titulo": "Quem comeu a pizza",
+       "centro": "12",
+       "series": [
+        {
+         "nome": "fatias",
+         "pontos": [
+          [
+           "Matheus",
+           6
+          ],
+          [
+           "Fernanda",
+           3
+          ],
+          [
+           "Moore",
+           1
+          ],
+          [
+           "Geraldo",
+           2
+          ]
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "rotulo": "Dispersão",
+     "bloco": {
+      "id": "grafico-12",
+      "type": "grafico",
+      "data": {
+       "tipo": "dispersao",
+       "titulo": "Altura e peso",
+       "eixoX": "altura (cm)",
+       "eixoY": "peso (kg)",
+       "tendencia": true,
+       "series": [
+        {
+         "nome": "alunos",
+         "pontos": [
+          [
+           150,
+           48
+          ],
+          [
+           153,
+           53.1
+          ],
+          [
+           156,
+           48.2
+          ],
+          [
+           159,
+           56.6
+          ],
+          [
+           162,
+           57.3
+          ],
+          [
+           165,
+           55
+          ],
+          [
+           168,
+           64.4
+          ],
+          [
+           171,
+           61.2
+          ],
+          [
+           174,
+           63.1
+          ],
+          [
+           177,
+           70.7
+          ],
+          [
+           180,
+           65.6
+          ],
+          [
+           183,
+           71.8
+          ],
+          [
+           186,
+           75.7
+          ],
+          [
+           189,
+           71.3
+          ]
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "rotulo": "Radar",
+     "bloco": {
+      "id": "grafico-13",
+      "type": "grafico",
+      "data": {
+       "tipo": "radar",
+       "titulo": "Perfil dos personagens",
+       "max": 10,
+       "series": [
+        {
+         "nome": "Fernanda",
+         "pontos": [
+          [
+           "lógica",
+           9
+          ],
+          [
+           "paciência",
+           7
+          ],
+          [
+           "fome",
+           5
+          ],
+          [
+           "sarcasmo",
+           8
+          ],
+          [
+           "sono",
+           4
+          ]
+         ]
+        },
+        {
+         "nome": "Matheus",
+         "pontos": [
+          [
+           "lógica",
+           5
+          ],
+          [
+           "paciência",
+           6
+          ],
+          [
+           "fome",
+           10
+          ],
+          [
+           "sarcasmo",
+           4
+          ],
+          [
+           "sono",
+           7
+          ]
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "rotulo": "Histograma",
+     "bloco": {
+      "id": "grafico-14",
+      "type": "grafico",
+      "data": {
+       "tipo": "histograma",
+       "titulo": "Notas da turma",
+       "eixoX": "nota",
+       "faixas": 5,
+       "estilo": "caderno",
+       "valores": [
+        2,
+        3,
+        3.5,
+        4,
+        4.5,
+        5,
+        5,
+        5.5,
+        6,
+        6,
+        6.5,
+        7,
+        7,
+        7.5,
+        8,
+        8,
+        8.5,
+        9,
+        9.5,
+        10
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "numero",
+   "nome": "Número grande",
+   "grupo": "Dados",
+   "descricao": "Destaca um ou mais números, com contagem animada quando aparece na tela.",
+   "parametros": [
+    {
+     "nome": "itens",
+     "tipo": "{valor, rotulo, prefixo?, sufixo?, casas?}[]",
+     "padrao": "—",
+     "nota": ""
+    }
+   ],
+   "exemplos": [
+    {
+     "rotulo": "Exemplo",
+     "bloco": {
+      "id": "numero-1",
+      "type": "numero",
+      "data": {
+       "itens": [
+        {
+         "valor": 2.25,
+         "casas": 2,
+         "sufixo": "×",
+         "rotulo": "a gigante em médias"
+        },
+        {
+         "valor": 12.5,
+         "casas": 1,
+         "sufixo": "%",
+         "rotulo": "mais pizza que 2 médias"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "tirinha",
+   "nome": "Tirinha",
+   "grupo": "Quadrinhos e personagens",
+   "descricao": "Quadros com personagens, balões em sequência, onomatopeias e efeitos, montados pelo motor da lição da pizza. No JSON, cada quadro descreve cenário, personagens com pose e balões; o motor calcula balões e caudas.",
+   "parametros": [
+    {
+     "nome": "quadros",
+     "tipo": "quadro[]",
+     "padrao": "—",
+     "nota": "{cenario, personagens:[{quem, pose, x?}], baloes:[{quem, texto, tipo}], efeitos:[{tipo, texto?}], toque?, animado?}"
+    },
+    {
+     "nome": "tipo (balão)",
+     "tipo": "fala | pensamento | grito | sussurro | eletronico | narracao",
+     "padrao": "fala",
+     "nota": ""
+    },
+    {
+     "nome": "sequencia",
+     "tipo": "bool",
+     "padrao": "true",
+     "nota": "balões aparecem um por vez"
+    },
+    {
+     "nome": "legenda",
+     "tipo": "texto",
+     "padrao": "—",
+     "nota": ""
+    }
+   ],
+   "exemplos": [
+    {
+     "rotulo": "3 quadros",
+     "bloco": {
+      "id": "tirinha-1",
+      "type": "tirinha",
+      "data": {
+       "exemplo": "tres",
+       "quadros": [
+        {
+         "cenario": "sala",
+         "personagens": [
+          {
+           "quem": "fernanda",
+           "pose": "lado"
+          },
+          {
+           "quem": "matheus",
+           "pose": "celular"
+          }
+         ],
+         "baloes": [
+          {
+           "quem": "matheus",
+           "texto": "Duas médias. 30 mais 30 dá 60 centímetros de pizza. A gigante tem 45. Perdeu."
+          }
+         ],
+         "efeitos": [
+          {
+           "tipo": "ono",
+           "texto": "TAP"
+          }
+         ]
+        },
+        {
+         "cenario": "sala",
+         "personagens": [
+          {
+           "quem": "fernanda",
+           "pose": "desconfiada"
+          },
+          {
+           "quem": "matheus",
+           "pose": "convencido"
+          }
+         ],
+         "baloes": [
+          {
+           "quem": "fernanda",
+           "texto": "Pizza não se come em centímetro."
+          },
+          {
+           "quem": "matheus",
+           "texto": "Eu como."
+          }
+         ]
+        },
+        {
+         "cenario": "foco",
+         "personagens": [
+          {
+           "quem": "fernanda",
+           "pose": "apontando"
+          },
+          {
+           "quem": "matheus",
+           "pose": "gritando"
+          }
+         ],
+         "baloes": [
+          {
+           "quem": "fernanda",
+           "texto": "Me dá cinco minutos."
+          },
+          {
+           "quem": "matheus",
+           "texto": "Em cinco minutos o motoboy já saiu.",
+           "tipo": "grito",
+           "sairDoQuadro": true
+          }
+         ],
+         "efeitos": [
+          {
+           "tipo": "suor"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "rotulo": "Quadro com toque",
+     "bloco": {
+      "id": "tirinha-2",
+      "type": "tirinha",
+      "data": {
+       "exemplo": "um",
+       "legenda": "Toque no Moore para acordar.",
+       "quadros": [
+        {
+         "cenario": "almofada",
+         "toque": true,
+         "personagens": [
+          {
+           "quem": "moore",
+           "pose": "dormindo",
+           "animado": "respirar",
+           "aoTocar": "espiando"
+          }
+         ],
+         "baloes": [
+          {
+           "quem": "moore",
+           "texto": "Durmo em círculo há anos. Nunca ninguém perguntou a minha área."
+          }
+         ],
+         "efeitos": [
+          {
+           "tipo": "zz"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "personagem",
+   "nome": "Personagem interativo",
+   "grupo": "Quadrinhos e personagens",
+   "descricao": "Toque no personagem e ele fala (e muda de pose). Bom para alívio cômico e dicas escondidas.",
+   "parametros": [
+    {
+     "nome": "quem",
+     "tipo": "fernanda | matheus | moore | …",
+     "padrao": "moore",
+     "nota": ""
+    },
+    {
+     "nome": "pose",
+     "tipo": "asset",
+     "padrao": "—",
+     "nota": "pose inicial"
+    },
+    {
+     "nome": "falas",
+     "tipo": "{texto, pose?}[]",
+     "padrao": "—",
+     "nota": "em ordem, voltando ao início"
+    },
+    {
+     "nome": "dica",
+     "tipo": "texto",
+     "padrao": "toque nele",
+     "nota": ""
+    }
+   ],
+   "exemplos": [
+    {
+     "rotulo": "Moore",
+     "bloco": {
+      "id": "personagem-1",
+      "type": "personagem",
+      "data": {
+       "quem": "moore",
+       "pose": "mooSent",
+       "dica": "toque no Moore",
+       "falas": [
+        {
+         "texto": "Que foi?",
+         "pose": "mooAlert"
+        },
+        {
+         "texto": "Eu não sou uma pizza.",
+         "pose": "mooSent"
+        },
+        {
+         "texto": "…mas sou redondo quando durmo.",
+         "pose": "mooDorm"
+        },
+        {
+         "texto": "Chega. Vou derrubar um copo.",
+         "pose": "mooDerruba"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "animacao",
+   "nome": "Animação quadro a quadro",
+   "grupo": "Quadrinhos e personagens",
+   "descricao": "Sequência de imagens tocando em loop, estilo GIF, com pausa. Para coisas mais complexas, o mesmo bloco aceita um arquivo Lottie (JSON de animação vetorial).",
+   "parametros": [
+    {
+     "nome": "quadros",
+     "tipo": "asset[]",
+     "padrao": "—",
+     "nota": "imagens em ordem"
+    },
+    {
+     "nome": "ms",
+     "tipo": "número",
+     "padrao": "700",
+     "nota": "tempo de cada quadro"
+    },
+    {
+     "nome": "lottie",
+     "tipo": "arquivo",
+     "padrao": "—",
+     "nota": "alternativa aos quadros"
+    },
+    {
+     "nome": "legenda, descricao",
+     "tipo": "texto",
+     "padrao": "—",
+     "nota": "descricao é lida por leitor de tela"
+    }
+   ],
+   "exemplos": [
+    {
+     "rotulo": "Expressões do Moore",
+     "bloco": {
+      "id": "animacao-1",
+      "type": "animacao",
+      "data": {
+       "quadros": [
+        "mooF0",
+        "mooF1",
+        "mooF2",
+        "mooF3"
+       ],
+       "ms": 650,
+       "descricao": "Moore mudando de expressão",
+       "legenda": "4 quadros, 650 ms cada."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "video",
+   "nome": "Vídeo",
+   "grupo": "Mídia",
+   "descricao": "Player com capítulos, legendas e pausas com pergunta (o vídeo para, o aluno responde, o vídeo continua). Nesta prévia o \"vídeo\" é simulado.",
+   "parametros": [
+    {
+     "nome": "arquivo | url",
+     "tipo": "asset",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "capa",
+     "tipo": "asset",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "duracao",
+     "tipo": "segundos",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "legendas",
+     "tipo": "{em, texto}[]",
+     "padrao": "—",
+     "nota": "ou arquivo .vtt"
+    },
+    {
+     "nome": "pausas",
+     "tipo": "{em, pergunta, opcoes, correta, seAcertar, seErrar}[]",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "arquivo",
+     "tipo": "asset",
+     "padrao": "—",
+     "nota": "vídeo real; sem ele o bloco simula com ilustração"
+    }
+   ],
+   "exemplos": [
+    {
+     "rotulo": "Com pausa",
+     "bloco": {
+      "id": "video-1",
+      "type": "video",
+      "data": {
+       "capa": "sky",
+       "duracao": 20,
+       "legendas": [
+        {
+         "em": 0,
+         "texto": "Durante o dia, a rua é iluminada pelo Sol."
+        },
+        {
+         "em": 4,
+         "texto": "À noite, quem ilumina a rua?"
+        },
+        {
+         "em": 9,
+         "texto": "A Lua só reflete a luz do Sol."
+        }
+       ],
+       "pausas": [
+        {
+         "em": 6,
+         "pergunta": "A Lua tem luz própria?",
+         "opcoes": [
+          "Sim",
+          "Não"
+         ],
+         "correta": 1,
+         "seAcertar": "Isso. Ela é um espelho meio sujo.",
+         "seErrar": "Quase todo mundo acha. Ela só reflete o Sol."
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "audio",
+   "nome": "Áudio / podcast",
+   "grupo": "Mídia",
+   "descricao": "Tocador de podcast. O botão de tocar fica à esquerda, ao lado do título. Com \"arquivo\" toca áudio de verdade; sem arquivo, simula o tempo e acompanha a transcrição.",
+   "parametros": [
+    {
+     "nome": "arquivo",
+     "tipo": "asset",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "titulo, programa",
+     "tipo": "texto",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "duracao",
+     "tipo": "segundos",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "transcricao",
+     "tipo": "{em, quem, texto}[]",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "velocidades",
+     "tipo": "bool",
+     "padrao": "true",
+     "nota": ""
+    }
+   ],
+   "exemplos": [
+    {
+     "rotulo": "Exemplo",
+     "bloco": {
+      "id": "audio-1",
+      "type": "audio",
+      "data": {
+       "programa": "Papo de Gato",
+       "titulo": "A Lua está caindo?",
+       "duracao": 24,
+       "velocidades": true,
+       "transcricao": [
+        {
+         "em": 0,
+         "quem": "fernanda",
+         "texto": "A Lua está caindo na Terra agora mesmo."
+        },
+        {
+         "em": 6,
+         "quem": "matheus",
+         "texto": "Então por que ela não chega?"
+        },
+        {
+         "em": 12,
+         "quem": "fernanda",
+         "texto": "Porque ela anda de lado rápido demais. Cai e erra, cai e erra."
+        },
+        {
+         "em": 19,
+         "quem": "moore",
+         "texto": "Eu faço isso com o sofá."
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "agamotto",
+   "nome": "Sequência com controle (Agamotto)",
+   "grupo": "Mídia",
+   "descricao": "Igual ao Agamotto do H5P: um controle desliza por imagens em sequência, cada uma com seu texto.",
+   "parametros": [
+    {
+     "nome": "passos",
+     "tipo": "{imagem|svg, rotulo, texto}[]",
+     "padrao": "—",
+     "nota": ""
+    }
+   ],
+   "exemplos": [
+    {
+     "rotulo": "Fatiar a pizza",
+     "bloco": {
+      "id": "agamotto-1",
+      "type": "agamotto",
+      "data": {
+       "passos": [
+        {
+         "svg": [
+          "slices",
+          4
+         ],
+         "rotulo": "4",
+         "texto": "Com 4 fatias, parece uma fileira de dentes."
+        },
+        {
+         "svg": [
+          "slices",
+          8
+         ],
+         "rotulo": "8",
+         "texto": "Com 8, começa a lembrar um paralelogramo."
+        },
+        {
+         "svg": [
+          "slices",
+          16
+         ],
+         "rotulo": "16",
+         "texto": "Com 16, quase um retângulo: altura r, base metade da borda (πr)."
+        },
+        {
+         "svg": [
+          "slices",
+          32
+         ],
+         "rotulo": "32",
+         "texto": "Retângulo de r por πr. Área: πr²."
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "hotspots",
+   "nome": "Imagem com pontos",
+   "grupo": "Mídia",
+   "descricao": "Pontos clicáveis sobre a imagem; cada um abre um texto.",
+   "parametros": [
+    {
+     "nome": "imagem | svg",
+     "tipo": "asset",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "pontos",
+     "tipo": "{x %, y %, titulo, texto}[]",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "instrucao",
+     "tipo": "texto",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "exibir",
+     "tipo": "abaixo | flutuante",
+     "padrao": "abaixo",
+     "nota": "flutuante abre o texto em cima do ponto"
+    }
+   ],
+   "exemplos": [
+    {
+     "rotulo": "Triângulo",
+     "bloco": {
+      "id": "hotspots-1",
+      "type": "hotspots",
+      "data": {
+       "svg": "tri",
+       "instrucao": "Toque nos pontos para conhecer cada parte.",
+       "pontos": [
+        {
+         "x": 50,
+         "y": 50,
+         "titulo": "Hipotenusa",
+         "texto": "O lado comprido, de frente para o ângulo reto."
+        },
+        {
+         "x": 50,
+         "y": 80,
+         "titulo": "Cateto",
+         "texto": "Um dos dois lados que formam o ângulo reto."
+        },
+        {
+         "x": 21,
+         "y": 74,
+         "titulo": "Ângulo reto",
+         "texto": "90°. O quadradinho marca ele."
+        }
+       ]
+      }
+     }
+    },
+    {
+     "rotulo": "Texto flutuante",
+     "bloco": {
+      "id": "hotspots-2",
+      "type": "hotspots",
+      "data": {
+       "svg": "tri",
+       "instrucao": "Toque num ponto: o texto aparece em cima dele.",
+       "pontos": [
+        {
+         "x": 50,
+         "y": 50,
+         "titulo": "Hipotenusa",
+         "texto": "O lado comprido, de frente para o ângulo reto."
+        },
+        {
+         "x": 50,
+         "y": 80,
+         "titulo": "Cateto",
+         "texto": "Um dos dois lados que formam o ângulo reto."
+        },
+        {
+         "x": 21,
+         "y": 74,
+         "titulo": "Ângulo reto",
+         "texto": "90°. O quadradinho marca ele."
+        }
+       ],
+       "exibir": "flutuante"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "antesDepois",
+   "nome": "Antes e depois",
+   "grupo": "Mídia",
+   "descricao": "Duas imagens sobrepostas com um divisor arrastável.",
+   "parametros": [
+    {
+     "nome": "antes, depois",
+     "tipo": "asset",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "rotuloAntes, rotuloDepois",
+     "tipo": "texto",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "legenda",
+     "tipo": "texto",
+     "padrao": "—",
+     "nota": ""
+    }
+   ],
+   "exemplos": [
+    {
+     "rotulo": "Dia e noite",
+     "bloco": {
+      "id": "antesDepois-1",
+      "type": "antesDepois",
+      "data": {
+       "antes": [
+        "sky",
+        1
+       ],
+       "depois": [
+        "sky",
+        0
+       ],
+       "rotuloAntes": "noite",
+       "rotuloDepois": "dia",
+       "legenda": "Mesma rua. De onde vem a luz em cada uma?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "piu",
+   "nome": "Post curto (estilo tweet)",
+   "grupo": "Gêneros falsos",
+   "descricao": "Post com autor, texto, mídia, números e respostas. Nome da rede inventado (\"Piu\") para não imitar marca real.",
+   "parametros": [
+    {
+     "nome": "quem",
+     "tipo": "personagem",
+     "padrao": "—",
+     "nota": "ou nome + usuario livres"
+    },
+    {
+     "nome": "texto",
+     "tipo": "texto rico",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "imagem",
+     "tipo": "asset",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "curtidas, repiu, views",
+     "tipo": "número/texto",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "verificado",
+     "tipo": "bool",
+     "padrao": "false",
+     "nota": ""
+    },
+    {
+     "nome": "respostas",
+     "tipo": "post[]",
+     "padrao": "—",
+     "nota": "mesma estrutura, sem números"
+    }
+   ],
+   "exemplos": [
+    {
+     "rotulo": "Com respostas",
+     "bloco": {
+      "id": "piu-1",
+      "type": "piu",
+      "data": {
+       "quem": "matheus",
+       "quando": "14 min",
+       "texto": "pedi 2 pizzas médias em vez de 1 gigante pq 30+30=60 > 45\nmatemática é fácil",
+       "curtidas": 12,
+       "repiu": 3,
+       "views": "480",
+       "respostas": [
+        {
+         "quem": "fernanda",
+         "quando": "12 min",
+         "texto": "você acabou de pagar mais por menos pizza"
+        },
+        {
+         "quem": "antonio",
+         "quando": "10 min",
+         "texto": "No meu tempo pizza era redonda e a gente não fazia conta"
+        },
+        {
+         "quem": "moore",
+         "quando": "2 min",
+         "texto": "quem pediu sardinha"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "rotulo": "Com imagem",
+     "bloco": {
+      "id": "piu-2",
+      "type": "piu",
+      "data": {
+       "quem": "geraldo",
+       "quando": "1 h",
+       "texto": "OLHA O TAMANHO DESSA PIZZA !!! compartilhem",
+       "imagem": "phoneShot",
+       "curtidas": "2,1 mil",
+       "repiu": "340",
+       "views": "18 mil"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "fotogram",
+   "nome": "Post de foto (estilo Instagram)",
+   "grupo": "Gêneros falsos",
+   "descricao": "Post com carrossel, curtidas, legenda e comentários.",
+   "parametros": [
+    {
+     "nome": "quem",
+     "tipo": "personagem",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "local",
+     "tipo": "texto",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "imagens",
+     "tipo": "svg/asset[]",
+     "padrao": "—",
+     "nota": "mais de 1 vira carrossel"
+    },
+    {
+     "nome": "curtidas",
+     "tipo": "texto",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "legenda",
+     "tipo": "texto rico",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "comentarios",
+     "tipo": "{quem, texto}[]",
+     "padrao": "—",
+     "nota": ""
+    }
+   ],
+   "exemplos": [
+    {
+     "rotulo": "Carrossel",
+     "bloco": {
+      "id": "fotogram-1",
+      "type": "fotogram",
+      "data": {
+       "quem": "fernanda",
+       "local": "Cozinha da vó",
+       "imagens": [
+        [
+         "pizza",
+         8,
+         300
+        ],
+        [
+         "slices",
+         16
+        ]
+       ],
+       "curtidas": "87",
+       "legenda": "fatiei a pizza em 16 e montei um retângulo. arraste pro lado →",
+       "comentarios": [
+        {
+         "quem": "matheus",
+         "texto": "pode comer agora?"
+        },
+        {
+         "quem": "ivone",
+         "texto": "Espero que tenha limpado a mesa depois."
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "chat",
+   "nome": "Conversa de mensagens",
+   "grupo": "Gêneros falsos",
+   "descricao": "Bolhas de conversa (grupo ou dupla). Pode aparecer em sequência. Para conversa com escolhas, use a página \"Chat\".",
+   "parametros": [
+    {
+     "nome": "mensagens",
+     "tipo": "{quem, texto|audio|imagem|enquete, hora}[]",
+     "padrao": "—",
+     "nota": "audio: {duracao, transcricao?}; imagem: {svg, legenda?}; enquete: {pergunta, opcoes, votos}"
+    },
+    {
+     "nome": "eu",
+     "tipo": "personagem",
+     "padrao": "—",
+     "nota": "quem fica do lado direito"
+    },
+    {
+     "nome": "grupo, membros",
+     "tipo": "texto",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "sequencia",
+     "tipo": "bool",
+     "padrao": "false",
+     "nota": ""
+    },
+    {
+     "nome": "digitando",
+     "tipo": "personagem",
+     "padrao": "—",
+     "nota": ""
+    }
+   ],
+   "exemplos": [
+    {
+     "rotulo": "Grupo do prédio",
+     "bloco": {
+      "id": "chat-1",
+      "type": "chat",
+      "data": {
+       "grupo": "Condomínio Bloco B",
+       "membros": "Ivone, Geraldo, Antônio, você",
+       "eu": "fernanda",
+       "sequencia": true,
+       "digitando": "geraldo",
+       "mensagens": [
+        {
+         "quem": "ivone",
+         "texto": "Quem deixou CAIXA DE PIZZA no hall??",
+         "hora": "21:04"
+        },
+        {
+         "quem": "antonio",
+         "texto": "Foi o gato",
+         "hora": "21:05"
+        },
+        {
+         "quem": "fernanda",
+         "texto": "O Moore não pede pizza, Seu Antônio",
+         "hora": "21:05"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "rotulo": "Áudio, imagem e enquete",
+     "bloco": {
+      "id": "chat-2",
+      "type": "chat",
+      "data": {
+       "grupo": "Turma da pizza",
+       "membros": "Fernanda, Matheus, Moore",
+       "eu": "fernanda",
+       "mensagens": [
+        {
+         "quem": "matheus",
+         "audio": {
+          "duracao": 14,
+          "transcricao": "Gente, a pizza chegou e eu medi: 45 centímetros."
+         },
+         "hora": "20:10"
+        },
+        {
+         "quem": "fernanda",
+         "imagem": {
+          "svg": [
+           "pizza",
+           8,
+           220
+          ],
+          "legenda": "olha o tamanho"
+         },
+         "hora": "20:11"
+        },
+        {
+         "quem": "matheus",
+         "enquete": {
+          "pergunta": "Quem come mais?",
+          "opcoes": [
+           "Eu",
+           "Eu também",
+           "Moore"
+          ],
+          "votos": [
+           3,
+           2,
+           1
+          ]
+         },
+         "hora": "20:12"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "notificacao",
+   "nome": "Notificação de celular",
+   "grupo": "Gêneros falsos",
+   "descricao": "Aviso que \"cai\" na tela. Bom para abrir cena.",
+   "parametros": [
+    {
+     "nome": "app",
+     "tipo": "texto",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "titulo, texto",
+     "tipo": "texto rico",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "cor",
+     "tipo": "css",
+     "padrao": "roxo",
+     "nota": ""
+    },
+    {
+     "nome": "quando",
+     "tipo": "texto",
+     "padrao": "agora",
+     "nota": ""
+    }
+   ],
+   "exemplos": [
+    {
+     "rotulo": "Exemplo",
+     "bloco": {
+      "id": "notificacao-1",
+      "type": "notificacao",
+      "data": {
+       "app": "Pizzaria do Raio",
+       "cor": "#C0392B",
+       "titulo": "Promoção relâmpago ⚡",
+       "texto": "1 gigante de 45 cm ou 2 médias de 30 cm. Mesmo preço!"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "manchete",
+   "nome": "Recorte de jornal",
+   "grupo": "Gêneros falsos",
+   "descricao": "Notícia em formato de jornal antigo, dentro de uma página comum. Para a página inteira, use o tipo \"Jornal\".",
+   "parametros": [
+    {
+     "nome": "jornal, data, preco",
+     "tipo": "texto",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "titulo",
+     "tipo": "texto rico",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "texto",
+     "tipo": "texto rico",
+     "padrao": "—",
+     "nota": ""
+    }
+   ],
+   "exemplos": [
+    {
+     "rotulo": "Exemplo",
+     "bloco": {
+      "id": "manchete-1",
+      "type": "manchete",
+      "data": {
+       "jornal": "Gazeta de Woolsthorpe",
+       "data": "Outono de 1666",
+       "preco": "1 pêni",
+       "titulo": "Maçã cai; ninguém se machuca",
+       "texto": "Testemunhas afirmam que o filho da viúva Smith passou a tarde inteira olhando para a árvore. A família garante que ele está bem. A maçã não quis comentar."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "resolvido",
+   "nome": "Exercício resolvido",
+   "grupo": "Atividades",
+   "descricao": "Enunciado e solução revelada passo a passo. Base dos capítulos só de questões resolvidas (a ideia de ~10 por tema).",
+   "parametros": [
+    {
+     "nome": "nivel",
+     "tipo": "basico | intermediario | aprofundado",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "enunciado",
+     "tipo": "texto rico",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "passos",
+     "tipo": "{titulo?, blocos}[]",
+     "padrao": "—",
+     "nota": "cada passo aceita qualquer bloco"
+    }
+   ],
+   "exemplos": [
+    {
+     "rotulo": "Exemplo",
+     "bloco": {
+      "id": "resolvido-1",
+      "type": "resolvido",
+      "data": {
+       "nivel": "Intermediário",
+       "enunciado": "Uma pizza de 40 cm custa R$ 64. Quanto deveria custar uma de 30 cm, pelo mesmo preço por cm²?",
+       "passos": [
+        {
+         "titulo": "Comparar tamanhos",
+         "blocos": [
+          {
+           "type": "paragrafo",
+           "data": {
+            "texto": "A de 30 cm é $\\frac{30}{40}=0{,}75$ da grande, em diâmetro."
+           }
+          }
+         ]
+        },
+        {
+         "titulo": "Passar para área",
+         "blocos": [
+          {
+           "type": "paragrafo",
+           "data": {
+            "texto": "Área vai com o quadrado: $0{,}75^2=0{,}5625$."
+           }
+          }
+         ]
+        },
+        {
+         "titulo": "Preço",
+         "blocos": [
+          {
+           "type": "latex",
+           "data": {
+            "expr": "64 \\times 0{,}5625 = 36",
+            "estilo": "caixa"
+           }
+          },
+          {
+           "type": "anotacao",
+           "data": {
+            "estilo": "erro",
+            "texto": "Fazer 64 × 0,75 = 48 trata a pizza como se fosse uma linha."
+           }
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "dicas",
+   "nome": "Dicas progressivas",
+   "grupo": "Atividades",
+   "descricao": "O aluno pede dicas uma por vez, da mais vaga para a mais direta.",
+   "parametros": [
+    {
+     "nome": "problema",
+     "tipo": "texto rico",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "dicas",
+     "tipo": "texto rico[]",
+     "padrao": "—",
+     "nota": "em ordem"
+    }
+   ],
+   "exemplos": [
+    {
+     "rotulo": "Exemplo",
+     "bloco": {
+      "id": "dicas-1",
+      "type": "dicas",
+      "data": {
+       "problema": "Quantas médias de 30 cm dão a mesma área que uma gigante de 45 cm?",
+       "dicas": [
+        "Não compare diâmetros. Compare áreas.",
+        "A razão entre os diâmetros é 45/30 = 1,5.",
+        "Área cresce com o quadrado: 1,5² = ?"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "simulacao",
+   "nome": "Simulação registrada",
+   "grupo": "Atividades",
+   "descricao": "Componente interativo do próprio app, chamado por nome e parâmetros. É o jeito recomendado: o componente é testado uma vez e reaproveitado em várias lições.",
+   "parametros": [
+    {
+     "nome": "componente",
+     "tipo": "id",
+     "padrao": "—",
+     "nota": "ex.: moore/area-circulo"
+    },
+    {
+     "nome": "versao",
+     "tipo": "semver",
+     "padrao": "—",
+     "nota": "trava a versão usada na lição"
+    },
+    {
+     "nome": "parametros",
+     "tipo": "objeto",
+     "padrao": "—",
+     "nota": "o que o componente aceita"
+    },
+    {
+     "nome": "pergunta",
+     "tipo": "texto rico",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "seAcertar, seErrar",
+     "tipo": "texto rico",
+     "padrao": "—",
+     "nota": "feedback"
+    },
+    {
+     "nome": "conta",
+     "tipo": "bool",
+     "padrao": "true",
+     "nota": "resultado entra no progresso"
+    }
+   ],
+   "exemplos": [
+    {
+     "rotulo": "Área do círculo",
+     "bloco": {
+      "id": "simulacao-1",
+      "type": "simulacao",
+      "data": {
+       "componente": "moore/area-circulo",
+       "versao": "1.0.0",
+       "parametros": {
+        "raio": 10,
+        "min": 2,
+        "max": 20
+       },
+       "pergunta": "Mexa no raio. Quantos quadrados r × r cabem na pizza?",
+       "inicio": "Escolha um palpite embaixo.",
+       "seAcertar": "Isso: π, um pouco mais de 3, para qualquer raio.",
+       "seErrar": "Divida a área pelo r² mostrados em cima. Teste com outro raio: dá sempre o mesmo número?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "html",
+   "nome": "HTML personalizado",
+   "grupo": "Atividades",
+   "descricao": "Código próprio rodando isolado (iframe com sandbox). Para experimento único que não vale virar componente. Avisa a lição pelo protocolo postMessage.",
+   "parametros": [
+    {
+     "nome": "html",
+     "tipo": "texto",
+     "padrao": "—",
+     "nota": "marcação"
+    },
+    {
+     "nome": "js",
+     "tipo": "texto",
+     "padrao": "—",
+     "nota": "script"
+    },
+    {
+     "nome": "arquivo | url",
+     "tipo": "asset",
+     "padrao": "—",
+     "nota": "em vez de colar o código"
+    },
+    {
+     "nome": "altura",
+     "tipo": "px",
+     "padrao": "220",
+     "nota": ""
+    },
+    {
+     "nome": "conta",
+     "tipo": "bool",
+     "padrao": "false",
+     "nota": "se o resultado entra no progresso"
+    }
+   ],
+   "exemplos": [
+    {
+     "rotulo": "Exemplo",
+     "bloco": {
+      "id": "html-1",
+      "type": "html",
+      "data": {
+       "altura": 170,
+       "html": "<p>Clique no maior número:</p><button onclick=\"r(0)\">0,7</button> <button onclick=\"r(1)\">0,65</button> <button onclick=\"r(0)\">0,08</button>",
+       "js": "function r(ok){parent.postMessage({moore:'resultado',correto:!!ok},'*')}"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "incorporar",
+   "nome": "Incorporar por link",
+   "grupo": "Atividades",
+   "descricao": "Página externa (GeoGebra, PhET, Desmos) dentro da lição.",
+   "parametros": [
+    {
+     "nome": "servico",
+     "tipo": "texto",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "url",
+     "tipo": "url",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "altura",
+     "tipo": "px",
+     "padrao": "400",
+     "nota": ""
+    }
+   ],
+   "exemplos": [
+    {
+     "rotulo": "Exemplo",
+     "bloco": {
+      "id": "incorporar-1",
+      "type": "incorporar",
+      "data": {
+       "servico": "Simulação externa",
+       "url": "https://exemplo.org/simulacao-pendulo",
+       "altura": 420
+      }
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "codigo",
+   "nome": "Código",
+   "grupo": "Código",
+   "descricao": "Bloco de código com cópia, numeração e linhas destacadas. Para lições de computação.",
+   "parametros": [
+    {
+     "nome": "codigo",
+     "tipo": "texto",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "linguagem",
+     "tipo": "texto",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "numeros",
+     "tipo": "bool",
+     "padrao": "true",
+     "nota": ""
+    },
+    {
+     "nome": "destacar",
+     "tipo": "linha[]",
+     "padrao": "—",
+     "nota": ""
+    }
+   ],
+   "exemplos": [
+    {
+     "rotulo": "Python",
+     "bloco": {
+      "id": "codigo-1",
+      "type": "codigo",
+      "data": {
+       "linguagem": "python",
+       "destacar": [
+        3
+       ],
+       "codigo": "from math import pi\n\ndef area(diametro):\n    return pi * (diametro / 2) ** 2\n\nprint(area(45) / area(30))  # 2.25"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "perguntas": [
+  {
+   "modo": "unica",
+   "nome": "Escolha única",
+   "descricao": "A clássica. Cada alternativa pode ter sua explicação (útil para mostrar o erro comum que levou àquela resposta).",
+   "parametros": [
+    {
+     "nome": "opcoes",
+     "tipo": "{texto, explica?}[]",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "correta",
+     "tipo": "índice",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "layout",
+     "tipo": "v | h",
+     "padrao": "v",
+     "nota": ""
+    },
+    {
+     "nome": "embaralhar",
+     "tipo": "bool",
+     "padrao": "false",
+     "nota": ""
+    }
+   ],
+   "exemplo": {
+    "id": "pergunta-1",
+    "type": "pergunta",
+    "data": {
+     "modo": "unica",
+     "nivel": "Básico",
+     "enunciado": "Pelo mesmo preço, o que dá mais pizza?",
+     "opcoes": [
+      {
+       "texto": "Uma gigante de 45 cm",
+       "explica": "Ela tem 2,25 vezes a área de uma média."
+      },
+      {
+       "texto": "Duas médias de 30 cm",
+       "explica": "Somou diâmetros. Duas médias valem 2, a gigante vale 2,25."
+      },
+      {
+       "texto": "Tanto faz",
+       "explica": "Faz diferença: 12,5% de pizza."
+      }
+     ],
+     "correta": 0
+    }
+   }
+  },
+  {
+   "modo": "multipla",
+   "nome": "Várias corretas",
+   "descricao": "O aluno marca todas que valem. O feedback diz quantas acertou.",
+   "parametros": [
+    {
+     "nome": "opcoes",
+     "tipo": "{texto}[]",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "corretas",
+     "tipo": "índice[]",
+     "padrao": "—",
+     "nota": ""
+    }
+   ],
+   "exemplo": {
+    "id": "pergunta-2",
+    "type": "pergunta",
+    "data": {
+     "modo": "multipla",
+     "nivel": "Intermediário",
+     "enunciado": "Quais destas dobram quando o raio dobra?",
+     "opcoes": [
+      {
+       "texto": "O diâmetro"
+      },
+      {
+       "texto": "O comprimento da borda"
+      },
+      {
+       "texto": "A área"
+      },
+      {
+       "texto": "O número de fatias"
+      }
+     ],
+     "corretas": [
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "modo": "imagem",
+   "nome": "Alternativas em imagem",
+   "descricao": "Mesmo comportamento da escolha única, com imagens.",
+   "parametros": [
+    {
+     "nome": "opcoes",
+     "tipo": "{svg|imagem, rotulo?, explica?}[]",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "correta",
+     "tipo": "índice",
+     "padrao": "—",
+     "nota": ""
+    }
+   ],
+   "exemplo": {
+    "id": "pergunta-3",
+    "type": "pergunta",
+    "data": {
+     "modo": "imagem",
+     "enunciado": "Qual figura tem 6 lados?",
+     "opcoes": [
+      {
+       "svg": [
+        "shape",
+        "circ"
+       ],
+       "rotulo": "A"
+      },
+      {
+       "svg": [
+        "shape",
+        "quad"
+       ],
+       "rotulo": "B"
+      },
+      {
+       "svg": [
+        "shape",
+        "tri"
+       ],
+       "rotulo": "C"
+      },
+      {
+       "svg": [
+        "shape",
+        "hex"
+       ],
+       "rotulo": "D"
+      }
+     ],
+     "correta": 3
+    }
+   }
+  },
+  {
+   "modo": "vf",
+   "nome": "Verdadeiro ou falso",
+   "descricao": "Uma ou várias afirmações. Depois de responder, cada linha mostra o porquê.",
+   "parametros": [
+    {
+     "nome": "afirmacoes",
+     "tipo": "{texto, v, explica?}[]",
+     "padrao": "—",
+     "nota": ""
+    }
+   ],
+   "exemplo": {
+    "id": "pergunta-4",
+    "type": "pergunta",
+    "data": {
+     "modo": "vf",
+     "enunciado": "Verdadeiro ou falso?",
+     "afirmacoes": [
+      {
+       "texto": "A Lua tem luz própria.",
+       "v": false,
+       "explica": "Ela reflete a luz do Sol."
+      },
+      {
+       "texto": "Sem ar, uma pena e um martelo caem juntos.",
+       "v": true,
+       "explica": "Testaram isso na Lua em 1971."
+      },
+      {
+       "texto": "Objetos mais pesados caem mais rápido no vácuo.",
+       "v": false,
+       "explica": "No vácuo, todos caem com a mesma aceleração."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "modo": "numero",
+   "nome": "Resposta numérica",
+   "descricao": "Aceita vírgula ou ponto, com tolerância e unidade. Erros comuns conhecidos ganham resposta própria.",
+   "parametros": [
+    {
+     "nome": "resposta",
+     "tipo": "número",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "tolerancia",
+     "tipo": "número",
+     "padrao": "0",
+     "nota": ""
+    },
+    {
+     "nome": "unidade",
+     "tipo": "texto",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "errosComuns",
+     "tipo": "{valor, explica}[]",
+     "padrao": "—",
+     "nota": "reconhece o erro e explica"
+    }
+   ],
+   "exemplo": {
+    "id": "pergunta-5",
+    "type": "pergunta",
+    "data": {
+     "modo": "numero",
+     "nivel": "Intermediário",
+     "enunciado": "Uma pizza tem 30 cm de diâmetro. Qual a área? (use π = 3,14)",
+     "resposta": 706.5,
+     "tolerancia": 1,
+     "unidade": "cm²",
+     "errosComuns": [
+      {
+       "valor": 2826,
+       "explica": "Você usou o diâmetro no lugar do raio. O raio é 15."
+      },
+      {
+       "valor": 94.2,
+       "explica": "Isso é o comprimento da borda (2πr), não a área."
+      }
+     ],
+     "tentativas": 3,
+     "dicas": [
+      "Raio = diâmetro ÷ 2.",
+      "A = 3,14 × 15 × 15"
+     ]
+    }
+   }
+  },
+  {
+   "modo": "expressao",
+   "nome": "Expressão matemática",
+   "descricao": "O aluno digita uma fórmula. A correção testa valores, então aceita formas equivalentes (2x+2 = 2(x+1)).",
+   "parametros": [
+    {
+     "nome": "resposta",
+     "tipo": "expressão",
+     "padrao": "—",
+     "nota": "em função das variáveis"
+    },
+    {
+     "nome": "respostaTex",
+     "tipo": "LaTeX",
+     "padrao": "—",
+     "nota": "para mostrar a solução"
+    },
+    {
+     "nome": "variaveis",
+     "tipo": "texto[]",
+     "padrao": "[\"x\"]",
+     "nota": ""
+    }
+   ],
+   "exemplo": {
+    "id": "pergunta-6",
+    "type": "pergunta",
+    "data": {
+     "modo": "expressao",
+     "nivel": "Aprofundado",
+     "enunciado": "Escreva a área de uma pizza de diâmetro $x$, usando π = 3 para simplificar.",
+     "resposta": "3*(x/2)^2",
+     "respostaTex": "\\frac{3x^2}{4}"
+    }
+   }
+  },
+  {
+   "modo": "texto",
+   "nome": "Resposta curta",
+   "descricao": "Palavra ou expressão curta; ignora maiúsculas e acentos e aceita sinônimos.",
+   "parametros": [
+    {
+     "nome": "aceitas",
+     "tipo": "texto[]",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "ignorarAcentos",
+     "tipo": "bool",
+     "padrao": "true",
+     "nota": ""
+    }
+   ],
+   "exemplo": {
+    "id": "pergunta-7",
+    "type": "pergunta",
+    "data": {
+     "modo": "texto",
+     "enunciado": "Como se chama o lado mais comprido do triângulo retângulo?",
+     "aceitas": [
+      "hipotenusa"
+     ]
+    }
+   }
+  },
+  {
+   "modo": "lacuna",
+   "nome": "Completar lacuna (digitando)",
+   "descricao": "Texto com lacunas [[resposta|alternativa]].",
+   "parametros": [
+    {
+     "nome": "texto",
+     "tipo": "texto com [[…]]",
+     "padrao": "—",
+     "nota": "várias respostas aceitas separadas por |"
+    }
+   ],
+   "exemplo": {
+    "id": "pergunta-8",
+    "type": "pergunta",
+    "data": {
+     "modo": "lacuna",
+     "enunciado": "Complete:",
+     "texto": "O raio é a [[metade]] do diâmetro, e a área do círculo é π vezes o raio ao [[quadrado|²]]."
+    }
+   }
+  },
+  {
+   "modo": "lacunaOpcoes",
+   "nome": "Completar lacuna (escolhendo)",
+   "descricao": "Lista suspensa desenhada no estilo do app (não usa o menu do sistema). Funciona com teclado.",
+   "parametros": [
+    {
+     "nome": "texto",
+     "tipo": "texto com {{a|b*|c}}",
+     "padrao": "—",
+     "nota": ""
+    }
+   ],
+   "exemplo": {
+    "id": "pergunta-9",
+    "type": "pergunta",
+    "data": {
+     "modo": "lacunaOpcoes",
+     "enunciado": "Complete:",
+     "texto": "Se o diâmetro {{dobra*|triplica|cai pela metade}}, a área fica 4 vezes maior. Se triplica, a área fica {{3|6|9*}} vezes maior."
+    }
+   }
+  },
+  {
+   "modo": "arrastar",
+   "nome": "Arrastar palavras para lacunas",
+   "descricao": "Arraste as palavras do banco para as lacunas (ou toque na palavra e na lacuna).",
+   "parametros": [
+    {
+     "nome": "texto",
+     "tipo": "texto com [[n]]",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "banco",
+     "tipo": "texto[]",
+     "padrao": "—",
+     "nota": "inclui distratores"
+    },
+    {
+     "nome": "certas",
+     "tipo": "texto[]",
+     "padrao": "—",
+     "nota": "palavra certa de cada lacuna"
+    }
+   ],
+   "exemplo": {
+    "id": "pergunta-10",
+    "type": "pergunta",
+    "data": {
+     "modo": "arrastar",
+     "enunciado": "Monte a frase:",
+     "texto": "Toda [[0]] fica parada ou andando em linha reta, a não ser que uma [[1]] mude isso.",
+     "banco": [
+      "coisa",
+      "força",
+      "pizza",
+      "velocidade"
+     ],
+     "certas": [
+      "coisa",
+      "força"
+     ]
+    }
+   }
+  },
+  {
+   "modo": "ordenar",
+   "nome": "Colocar em ordem",
+   "descricao": "Arraste os itens para pôr em ordem; as setas do teclado também funcionam.",
+   "parametros": [
+    {
+     "nome": "itens",
+     "tipo": "texto[]",
+     "padrao": "—",
+     "nota": "na ordem correta"
+    }
+   ],
+   "exemplo": {
+    "id": "pergunta-11",
+    "type": "pergunta",
+    "data": {
+     "modo": "ordenar",
+     "enunciado": "Ponha os passos na ordem:",
+     "itens": [
+      "Medir o diâmetro",
+      "Dividir por 2",
+      "Elevar ao quadrado",
+      "Multiplicar por π"
+     ]
+    }
+   }
+  },
+  {
+   "modo": "ligar",
+   "nome": "Ligar colunas",
+   "descricao": "Arraste de um item da esquerda até o da direita; uma linha liga os dois. Tocar nos dois também funciona.",
+   "parametros": [
+    {
+     "nome": "pares",
+     "tipo": "[esquerda, direita][]",
+     "padrao": "—",
+     "nota": ""
+    }
+   ],
+   "exemplo": {
+    "id": "pergunta-12",
+    "type": "pergunta",
+    "data": {
+     "modo": "ligar",
+     "enunciado": "Ligue cada grandeza à fórmula:",
+     "pares": [
+      [
+       "Área",
+       "$\\pi r^2$"
+      ],
+      [
+       "Borda",
+       "$2\\pi r$"
+      ],
+      [
+       "Diâmetro",
+       "$2r$"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "modo": "classificar",
+   "nome": "Classificar em grupos",
+   "descricao": "Arraste cada item para a caixa do grupo.",
+   "parametros": [
+    {
+     "nome": "grupos",
+     "tipo": "texto[]",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "itens",
+     "tipo": "{t, g}[]",
+     "padrao": "—",
+     "nota": "g = índice do grupo"
+    }
+   ],
+   "exemplo": {
+    "id": "pergunta-13",
+    "type": "pergunta",
+    "data": {
+     "modo": "classificar",
+     "enunciado": "Cresce como o raio ou como o raio²?",
+     "grupos": [
+      "como r",
+      "como r²"
+     ],
+     "itens": [
+      {
+       "t": "borda",
+       "g": 0
+      },
+      {
+       "t": "área",
+       "g": 1
+      },
+      {
+       "t": "diâmetro",
+       "g": 0
+      },
+      {
+       "t": "quantidade de queijo",
+       "g": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "modo": "clicarImagem",
+   "nome": "Tocar na imagem",
+   "descricao": "O aluno marca um lugar; certo se cair dentro do alvo.",
+   "parametros": [
+    {
+     "nome": "imagem | svg",
+     "tipo": "asset",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "alvo",
+     "tipo": "{x %, y %, r %}",
+     "padrao": "—",
+     "nota": ""
+    }
+   ],
+   "exemplo": {
+    "id": "pergunta-14",
+    "type": "pergunta",
+    "data": {
+     "modo": "clicarImagem",
+     "enunciado": "Toque no ponto mais alto da trajetória da bola.",
+     "svg": "plane",
+     "alvo": {
+      "x": 50,
+      "y": 35,
+      "r": 9
+     }
+    }
+   }
+  },
+  {
+   "modo": "estimativa",
+   "nome": "Estimativa no controle deslizante",
+   "descricao": "Chute dentro de uma margem. Bom para treinar senso de grandeza antes da conta.",
+   "parametros": [
+    {
+     "nome": "min, max, passo",
+     "tipo": "número",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "resposta",
+     "tipo": "número",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "toleranciaPct",
+     "tipo": "número",
+     "padrao": "10",
+     "nota": ""
+    },
+    {
+     "nome": "unidade",
+     "tipo": "texto",
+     "padrao": "—",
+     "nota": ""
+    }
+   ],
+   "exemplo": {
+    "id": "pergunta-15",
+    "type": "pergunta",
+    "data": {
+     "modo": "estimativa",
+     "nivel": "Básico",
+     "enunciado": "Sem fazer conta: quantos cm² tem uma pizza de 45 cm?",
+     "min": 200,
+     "max": 3000,
+     "passo": 10,
+     "resposta": 1590,
+     "toleranciaPct": 15,
+     "unidade": "cm²"
+    }
+   }
+  },
+  {
+   "modo": "pontoGrafico",
+   "nome": "Marcar ponto no plano",
+   "descricao": "O aluno toca no plano cartesiano. Reconhece o erro de trocar x com y.",
+   "parametros": [
+    {
+     "nome": "alvo",
+     "tipo": "{x, y}",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "grade",
+     "tipo": "{min, max}",
+     "padrao": "-5..5",
+     "nota": ""
+    }
+   ],
+   "exemplo": {
+    "id": "pergunta-16",
+    "type": "pergunta",
+    "data": {
+     "modo": "pontoGrafico",
+     "enunciado": "Marque o ponto (3, −2).",
+     "alvo": {
+      "x": 3,
+      "y": -2
+     }
+    }
+   }
+  },
+  {
+   "modo": "enquete",
+   "nome": "Palpite (sem resposta certa)",
+   "descricao": "Pergunta de opinião antes do conteúdo. Mostra o que outros alunos responderam (aqui, números de exemplo).",
+   "parametros": [
+    {
+     "nome": "opcoes",
+     "tipo": "texto[]",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "resultados",
+     "tipo": "%[]",
+     "padrao": "—",
+     "nota": "no app, calculado"
+    },
+    {
+     "nome": "depois",
+     "tipo": "texto rico",
+     "padrao": "—",
+     "nota": ""
+    }
+   ],
+   "exemplo": {
+    "id": "pergunta-17",
+    "type": "pergunta",
+    "data": {
+     "modo": "enquete",
+     "enunciado": "Antes de calcular: qual você pediria?",
+     "opcoes": [
+      "Uma gigante de 45 cm",
+      "Duas médias de 30 cm",
+      "Depende do sabor"
+     ],
+     "resultados": [
+      38,
+      47,
+      15
+     ],
+     "depois": "Quase metade escolhe as duas médias. Vamos ver se faz sentido."
+    }
+   }
+  },
+  {
+   "modo": "aberta",
+   "nome": "Resposta aberta com autoavaliação",
+   "descricao": "O aluno escreve numa caixa de largura fixa (só cresce para baixo), vê a resolução e diz como foi. Bom para demonstração e explicação com palavras.",
+   "parametros": [
+    {
+     "nome": "resolucao",
+     "tipo": "bloco[]",
+     "padrao": "—",
+     "nota": "obrigatória aqui"
+    }
+   ],
+   "exemplo": {
+    "id": "pergunta-18",
+    "type": "pergunta",
+    "data": {
+     "modo": "aberta",
+     "nivel": "Aprofundado",
+     "enunciado": "Explique com suas palavras por que dobrar o raio quadruplica a área.",
+     "resolucao": [
+      {
+       "type": "paragrafo",
+       "data": {
+        "texto": "Dobrar o raio dobra a largura <b>e</b> a altura de qualquer pedacinho da pizza. Cada pedacinho fica 2 × 2 = 4 vezes maior."
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "modo": "unica",
+   "nome": "Atividade sem resposta certa",
+   "descricao": "Qualquer modo aceita \"semResposta\": o botão vira \"Continuar\" e o feedback é neutro. Bom para opinião, hábito e reflexão.",
+   "parametros": [
+    {
+     "nome": "semResposta",
+     "tipo": "bool",
+     "padrao": "false",
+     "nota": "tira certo/errado"
+    },
+    {
+     "nome": "depois",
+     "tipo": "texto rico",
+     "padrao": "—",
+     "nota": "texto mostrado depois de responder"
+    }
+   ],
+   "exemplo": {
+    "id": "pergunta-19",
+    "type": "pergunta",
+    "data": {
+     "modo": "unica",
+     "semResposta": true,
+     "enunciado": "Como você costuma estudar matemática?",
+     "opcoes": [
+      {
+       "texto": "Resolvendo muitos exercícios"
+      },
+      {
+       "texto": "Lendo a teoria primeiro"
+      },
+      {
+       "texto": "Vendo vídeo"
+      },
+      {
+       "texto": "Só na véspera da prova"
+      }
+     ],
+     "depois": "Tudo bem. A lição se adapta: quem prefere prática vê os problemas primeiro."
+    }
+   }
+  },
+  {
+   "modo": "escala",
+   "nome": "Escala de carinhas",
+   "descricao": "Cinco carinhas desenhadas para medir confiança ou humor. Sempre sem resposta certa.",
+   "parametros": [
+    {
+     "nome": "rotulos",
+     "tipo": "texto[5]",
+     "padrao": "nada … muito",
+     "nota": "legenda de cada carinha"
+    },
+    {
+     "nome": "semResposta",
+     "tipo": "bool",
+     "padrao": "true",
+     "nota": ""
+    }
+   ],
+   "exemplo": {
+    "id": "pergunta-20",
+    "type": "pergunta",
+    "data": {
+     "modo": "escala",
+     "semResposta": true,
+     "enunciado": "Quão confiante você está com área do círculo?",
+     "depois": "Anotado. Se ficou baixo, a revisão traz esse tema de volta em 2 dias."
+    }
+   }
+  }
+ ],
+ "opcoesDePergunta": [
+  {
+   "nome": "enunciado",
+   "tipo": "texto rico | bloco[]",
+   "padrao": "—",
+   "nota": "pode ter imagem, fórmula, tirinha"
+  },
+  {
+   "nome": "nivel",
+   "tipo": "basico | intermediario | aprofundado",
+   "padrao": "—",
+   "nota": ""
+  },
+  {
+   "nome": "seAcertar, seErrar",
+   "tipo": "texto rico",
+   "padrao": "—",
+   "nota": "feedback geral"
+  },
+  {
+   "nome": "dicas",
+   "tipo": "texto rico[]",
+   "padrao": "—",
+   "nota": "botão \"Dica\""
+  },
+  {
+   "nome": "tentativas",
+   "tipo": "número",
+   "padrao": "livre",
+   "nota": "depois mostra a resposta"
+  },
+  {
+   "nome": "resolucao",
+   "tipo": "bloco[]",
+   "padrao": "—",
+   "nota": "aparece no fim"
+  },
+  {
+   "nome": "pontos",
+   "tipo": "número",
+   "padrao": "1",
+   "nota": "peso no progresso"
+  },
+  {
+   "nome": "id",
+   "tipo": "texto",
+   "padrao": "—",
+   "nota": "para a revisão espaçada"
+  },
+  {
+   "nome": "semResposta",
+   "tipo": "bool",
+   "padrao": "false",
+   "nota": "pergunta sem resposta certa"
+  }
+ ],
+ "fundos": [
+  {
+   "id": "padrao",
+   "nome": "Padrão",
+   "descricao": "Segue o tema do aluno (claro ou escuro)."
+  },
+  {
+   "id": "cor",
+   "nome": "Cor",
+   "descricao": "Fundo de cor; texto, caixas e bordas se ajustam sozinhos ao claro/escuro da cor.",
+   "cor": "#8A53FF"
+  },
+  {
+   "id": "cor",
+   "nome": "Cor (pastel)",
+   "descricao": "A mesma regra com uma cor clara: o texto fica escuro sozinho.",
+   "cor": "#DCEBFF"
+  },
+  {
+   "id": "pontilhado",
+   "nome": "Pontilhado",
+   "descricao": "Estilo bullet journal: pontos pequenos e juntos."
+  },
+  {
+   "id": "quadriculado",
+   "nome": "Quadriculado",
+   "descricao": "Folha de caderno de matemática. Os quadradinhos rolam junto com o texto."
+  },
+  {
+   "id": "pautado",
+   "nome": "Pautado",
+   "descricao": "Caderno de linhas: cada linha de texto cai em cima de uma pauta (32 px)."
+  },
+  {
+   "id": "papel",
+   "nome": "Papel velho",
+   "descricao": "Troca a fonte para serifada e as cores para sépia."
+  },
+  {
+   "id": "quadro",
+   "nome": "Quadro-negro",
+   "descricao": "Giz em fonte de mão (Kalam)."
+  },
+  {
+   "id": "planta",
+   "nome": "Planta azul",
+   "descricao": "Blueprint, para engenharia e projetos."
+  }
+ ],
+ "paginas": [
+  {
+   "tipo": "conteudo",
+   "nome": "Só conteúdo",
+   "parametros": [
+    {
+     "nome": "fundo",
+     "tipo": "padrao | cor | pontilhado | quadriculado | pautado | papel | quadro | planta",
+     "padrao": "padrao",
+     "nota": ""
+    },
+    {
+     "nome": "cor",
+     "tipo": "css",
+     "padrao": "—",
+     "nota": "com fundo \"cor\""
+    },
+    {
+     "nome": "revelar",
+     "tipo": "tudo | bloco",
+     "padrao": "tudo",
+     "nota": ""
+    },
+    {
+     "nome": "blocos",
+     "tipo": "bloco[]",
+     "padrao": "—",
+     "nota": ""
+    }
+   ]
+  },
+  {
+   "tipo": "cartas",
+   "nome": "Swipe cards",
+   "parametros": [
+    {
+     "nome": "titulo",
+     "tipo": "texto",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "cartas",
+     "tipo": "{titulo, texto, cor?}[]",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "corCartas",
+     "tipo": "css",
+     "padrao": "amarelo",
+     "nota": "cor padrão das cartas"
+    },
+    {
+     "nome": "fundo",
+     "tipo": "fundo",
+     "padrao": "padrao",
+     "nota": ""
+    }
+   ]
+  },
+  {
+   "tipo": "livro",
+   "nome": "Livro antigo",
+   "parametros": [
+    {
+     "nome": "folhas",
+     "tipo": "bloco[][]",
+     "padrao": "—",
+     "nota": "cada folha é uma lista de blocos"
+    },
+    {
+     "nome": "cabecalho, cabecalhoDir",
+     "tipo": "texto",
+     "padrao": "—",
+     "nota": "cabeço da página"
+    },
+    {
+     "nome": "primeiraFolha",
+     "tipo": "número",
+     "padrao": "0",
+     "nota": "numeração"
+    },
+    {
+     "nome": "estiloEpoca",
+     "tipo": "1687 | medieval | vitoriano",
+     "padrao": "1687",
+     "nota": "proposta: outras épocas"
+    }
+   ]
+  },
+  {
+   "tipo": "jornal",
+   "nome": "Jornal",
+   "parametros": [
+    {
+     "nome": "jornal, edicao, data, preco",
+     "tipo": "texto",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "manchete, linhaFina",
+     "tipo": "texto rico",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "gravura",
+     "tipo": "asset",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "legenda",
+     "tipo": "texto",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "paragrafos",
+     "tipo": "texto rico[]",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "classificado",
+     "tipo": "texto rico",
+     "padrao": "—",
+     "nota": ""
+    }
+   ]
+  },
+  {
+   "tipo": "carta",
+   "nome": "Carta",
+   "parametros": [
+    {
+     "nome": "local, data",
+     "tipo": "texto",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "saudacao, despedida",
+     "tipo": "texto rico",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "paragrafos",
+     "tipo": "texto rico[]",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "selo, lacre",
+     "tipo": "texto",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "ps",
+     "tipo": "texto rico",
+     "padrao": "—",
+     "nota": "post-it por cima da carta"
+    }
+   ]
+  },
+  {
+   "tipo": "blog",
+   "nome": "Blog",
+   "parametros": [
+    {
+     "nome": "blog, menu",
+     "tipo": "texto",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "capa",
+     "tipo": "asset",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "tags",
+     "tipo": "texto[]",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "titulo",
+     "tipo": "texto",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "autor",
+     "tipo": "personagem",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "data, leitura",
+     "tipo": "texto",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "blocos",
+     "tipo": "bloco[]",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "comentarios",
+     "tipo": "{quem, quando, texto}[]",
+     "padrao": "—",
+     "nota": ""
+    }
+   ]
+  },
+  {
+   "tipo": "video",
+   "nome": "Vídeo",
+   "parametros": [
+    {
+     "nome": "video",
+     "tipo": "dados do bloco vídeo",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "titulo, views, quando, likes",
+     "tipo": "texto",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "canal, nomeCanal, inscritos",
+     "tipo": "—",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "descricao",
+     "tipo": "texto rico",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "capitulos",
+     "tipo": "texto[]",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "comentarios",
+     "tipo": "{quem, quando, texto, likes, resposta?}[]",
+     "padrao": "—",
+     "nota": ""
+    }
+   ]
+  },
+  {
+   "tipo": "curtos",
+   "nome": "Vídeo curto vertical",
+   "parametros": [
+    {
+     "nome": "videos",
+     "tipo": "{quem, arquivo|pose, grande?, legenda, likes, coments, cor}[]",
+     "padrao": "—",
+     "nota": "rola de um em um"
+    }
+   ]
+  },
+  {
+   "tipo": "stories",
+   "nome": "Stories",
+   "parametros": [
+    {
+     "nome": "quem",
+     "tipo": "personagem",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "slides",
+     "tipo": "{fundo, pose|svg, titulo, texto, adesivo?, enquete?}[]",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "enquete",
+     "tipo": "{pergunta, opcoes, resultados, correta?, depois}",
+     "padrao": "—",
+     "nota": ""
+    }
+   ]
+  },
+  {
+   "tipo": "feed",
+   "nome": "Feed de fotos",
+   "parametros": [
+    {
+     "nome": "stories",
+     "tipo": "personagem[]",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "posts",
+     "tipo": "dados do bloco fotogram[]",
+     "padrao": "—",
+     "nota": ""
+    }
+   ]
+  },
+  {
+   "tipo": "chat",
+   "nome": "Chat com escolhas",
+   "parametros": [
+    {
+     "nome": "grupo, membros",
+     "tipo": "texto",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "eu",
+     "tipo": "personagem",
+     "padrao": "—",
+     "nota": "quem o aluno controla"
+    },
+    {
+     "nome": "roteiro",
+     "tipo": "mensagem[]",
+     "padrao": "—",
+     "nota": "{quem, texto, hora} ou {opcoes:[{texto, seguir:mensagem[]}]}"
+    }
+   ]
+  },
+  {
+   "tipo": "caderno",
+   "nome": "Caderno",
+   "parametros": [
+    {
+     "nome": "titulo",
+     "tipo": "texto",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "linhas",
+     "tipo": "texto rico[]",
+     "padrao": "—",
+     "nota": "cada item ocupa uma linha da pauta"
+    },
+    {
+     "nome": "marcas",
+     "tipo": "círculo | risco | sublinhado",
+     "padrao": "—",
+     "nota": "via data-estilo no texto"
+    }
+   ]
+  },
+  {
+   "tipo": "podcast",
+   "nome": "Podcast",
+   "parametros": [
+    {
+     "nome": "programa, titulo, episodio, apresentam",
+     "tipo": "texto",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "arquivo",
+     "tipo": "asset",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "duracao",
+     "tipo": "segundos",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "transcricao",
+     "tipo": "{em, quem, texto}[]",
+     "padrao": "—",
+     "nota": ""
+    }
+   ]
+  }
+ ],
+ "formatacao": [
+  {
+   "nome": "Negrito",
+   "sintaxe": "<b>texto</b>",
+   "exemplo": "<b>gigante</b>"
+  },
+  {
+   "nome": "Itálico",
+   "sintaxe": "<i>texto</i>",
+   "exemplo": "<i>gigante</i>"
+  },
+  {
+   "nome": "Sublinhado",
+   "sintaxe": "<u>texto</u>",
+   "exemplo": "<u>gigante</u>"
+  },
+  {
+   "nome": "Tachado",
+   "sintaxe": "<s>texto</s>",
+   "exemplo": "<s>60 cm</s> 45 cm"
+  },
+  {
+   "nome": "Marca-texto",
+   "sintaxe": "<mark>texto</mark> · data-cor=\"verde|roxo|vermelho\"",
+   "exemplo": "<mark>amarelo</mark> <mark data-cor=\"verde\">verde</mark> <mark data-cor=\"roxo\">roxo</mark> <mark data-cor=\"vermelho\">vermelho</mark>"
+  },
+  {
+   "nome": "Dica ao passar o dedo",
+   "sintaxe": "<span data-tip=\"…\">texto</span>",
+   "exemplo": "o <span data-tip=\"Metade do diâmetro.\">raio</span> da pizza"
+  },
+  {
+   "nome": "Termo da wiki (abre janela)",
+   "sintaxe": "<a data-wiki=\"hipotenusa\">hipotenusa</a>",
+   "exemplo": "a <a data-wiki=\"hipotenusa\">hipotenusa</a> e a <a data-wiki=\"inercia\">inércia</a>"
+  },
+  {
+   "nome": "Fórmula em linha",
+   "sintaxe": "$\\pi r^2$",
+   "exemplo": "a área é $\\pi r^2$ e a borda $2\\pi r$"
+  },
+  {
+   "nome": "Letra de mão",
+   "sintaxe": "<span data-estilo=\"mao\">texto</span>",
+   "exemplo": "e a <span data-estilo=\"mao\">borda?</span>"
+  },
+  {
+   "nome": "Riscado à caneta (rough.js)",
+   "sintaxe": "<span data-estilo=\"riscado\">texto</span>",
+   "exemplo": "30 + 30 = <span data-estilo=\"riscado\">60 cm de pizza</span>"
+  },
+  {
+   "nome": "Cor do personagem",
+   "sintaxe": "<span data-fala=\"fernanda|matheus|moore\">texto</span>",
+   "exemplo": "<span data-fala=\"fernanda\">Fernanda</span> <span data-fala=\"matheus\">Matheus</span> <span data-fala=\"moore\">Moore</span>"
+  },
+  {
+   "nome": "Código e tecla",
+   "sintaxe": "<code>x</code> · <kbd>Enter</kbd>",
+   "exemplo": "<code>area(45)</code> e aperte <kbd>Enter</kbd>"
+  },
+  {
+   "nome": "Índice e expoente",
+   "sintaxe": "<sub>2</sub> · <sup>2</sup>",
+   "exemplo": "H<sub>2</sub>O e cm<sup>2</sup>"
+  }
+ ]
+}

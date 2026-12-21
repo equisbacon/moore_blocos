@@ -1,0 +1,41 @@
+name: moore_blocos
+description: "Blocos, páginas, perguntas e fundos das lições do Moore Learning, lidos do JSON estilo editor.js do catálogo."
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.14.3
+  flutter: ">=3.50.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_math_fork: ^0.7.4
+  moore_motor:
+    git:
+      url: https://github.com/equisbacon/moore-engine.git
+      ref: 46b8f67e1a8d07af4e90457f17845e856d1092cc
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  fonts:
+    - family: Josefin Sans
+      fonts:
+        - asset: fonts/JosefinSans-Regular.ttf
+        - asset: fonts/JosefinSans-Bold.ttf
+          weight: 700
+    - family: Bangers
+      fonts:
+        - asset: fonts/Bangers-Regular.ttf
+    - family: Indie Flower
+      fonts:
+        - asset: fonts/IndieFlower-Regular.ttf
+    - family: Comic Neue
+      fonts:
+        - asset: fonts/ComicNeue-Regular.ttf
+        - asset: fonts/ComicNeue-Bold.ttf
+          weight: 700

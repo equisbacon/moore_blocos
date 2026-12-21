@@ -1,0 +1,33 @@
+import '../blocos/atividades/interativo.dart';
+import '../blocos/destaques/anotacao.dart';
+import '../blocos/destaques/citacao.dart';
+import '../blocos/layout/container.dart';
+import '../blocos/layout/divisor.dart';
+import '../blocos/layout/linha.dart';
+import '../blocos/matematica/latex.dart';
+import '../blocos/midia/imagem.dart';
+import '../blocos/texto/checklist.dart';
+import '../blocos/texto/lista.dart';
+import '../blocos/texto/paragrafo.dart';
+import '../blocos/texto/titulo.dart';
+import 'definicao.dart';
+import 'registro.dart';
+
+/// Blocos prontos nesta versão, na ordem do catálogo.
+const blocosPadrao = <DefinicaoDeBloco>[
+  DefParagrafo(),
+  DefTitulo(),
+  DefLista(),
+  DefChecklist(),
+  DefLatex(),
+  DefAnotacao(),
+  DefCitacao(),
+  DefImagem(),
+  DefLinha(),
+  DefContainer(),
+  DefDivisor(),
+  DefInterativo(),
+];
+
+/// Registro com todos os blocos prontos.
+RegistroDeBlocos registroDeBlocosPadrao() => RegistroDeBlocos()..registrarTodos(blocosPadrao);

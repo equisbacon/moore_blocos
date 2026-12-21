@@ -1,0 +1,2785 @@
+{
+ "versao": "0.2",
+ "licao": {
+  "id": "pizza-escondida",
+  "titulo": "A pizza escondida",
+  "curso": "geometria",
+  "modulo": "circulo",
+  "ordem": 3,
+  "niveis": [
+   "basico",
+   "intermediario"
+  ],
+  "duracaoMin": 14,
+  "personagens": [
+   "fernanda",
+   "matheus",
+   "moore",
+   "entregador"
+  ],
+  "wiki": {
+   "modo": "primeira-vez-no-curso",
+   "termos": [
+    "area",
+    "raio",
+    "diametro"
+   ]
+  },
+  "paginas": [
+   {
+    "id": "p1",
+    "tipo": "conteudo",
+    "fundo": "padrao",
+    "revelar": "tudo",
+    "blocos": [
+     {
+      "id": "b1",
+      "type": "titulo",
+      "data": {
+       "nivel": 1,
+       "texto": "A pizza escondida",
+       "chapeu": "Lição 3 · Círculo"
+      }
+     },
+     {
+      "id": "b2",
+      "type": "titulo",
+      "data": {
+       "nivel": 2,
+       "texto": "Sexta-feira, 21h14",
+       "estilo": "mao"
+      }
+     },
+     {
+      "id": "b3",
+      "type": "paragrafo",
+      "data": {
+       "texto": "O dedo do Matheus está a dois centímetros do botão \"Finalizar pedido\". No carrinho, o combo da semana: duas pizzas médias de 30 cm por R\\$ 90. Logo abaixo, pelo mesmo preço, uma pizza gigante de 45 cm."
+      }
+     },
+     {
+      "id": "b4",
+      "type": "tirinha",
+      "data": {
+       "quadros": [
+        {
+         "cenario": "sala",
+         "personagens": [
+          {
+           "quem": "fernanda",
+           "pose": "lado"
+          },
+          {
+           "quem": "matheus",
+           "pose": "celular"
+          }
+         ],
+         "baloes": [
+          {
+           "quem": "matheus",
+           "texto": "Duas médias. 30 mais 30 dá 60 centímetros de pizza. A gigante tem 45. Perdeu."
+          }
+         ],
+         "efeitos": [
+          {
+           "tipo": "ono",
+           "texto": "TAP",
+           "piscar": true
+          }
+         ]
+        },
+        {
+         "cenario": "parede",
+         "personagens": [
+          {
+           "quem": "fernanda",
+           "pose": "desconfiada"
+          },
+          {
+           "quem": "matheus",
+           "pose": "convencido"
+          }
+         ],
+         "baloes": [
+          {
+           "quem": "fernanda",
+           "texto": "Pizza não se come em centímetro."
+          },
+          {
+           "quem": "matheus",
+           "texto": "Eu como."
+          }
+         ]
+        },
+        {
+         "cenario": "foco",
+         "personagens": [
+          {
+           "quem": "fernanda",
+           "pose": "apontando"
+          },
+          {
+           "quem": "matheus",
+           "pose": "gritando"
+          }
+         ],
+         "baloes": [
+          {
+           "quem": "fernanda",
+           "texto": "Me dá cinco minutos."
+          },
+          {
+           "quem": "matheus",
+           "texto": "Em cinco minutos o motoboy já saiu.",
+           "tipo": "grito",
+           "sairDoQuadro": true
+          }
+         ],
+         "efeitos": [
+          {
+           "tipo": "suor"
+          }
+         ]
+        }
+       ],
+       "sequencia": true
+      }
+     },
+     {
+      "id": "b5",
+      "type": "paragrafo",
+      "data": {
+       "texto": "Enquanto isso, na almofada:"
+      }
+     },
+     {
+      "id": "b6",
+      "type": "tirinha",
+      "data": {
+       "quadros": [
+        {
+         "cenario": "almofada",
+         "personagens": [
+          {
+           "quem": "moore",
+           "pose": "dormindo",
+           "animado": "respirar",
+           "aoTocar": "espiando"
+          }
+         ],
+         "baloes": [
+          {
+           "quem": "moore",
+           "texto": "Durmo em círculo há anos. Nunca ninguém perguntou a minha área.",
+           "tipo": "pensamento"
+          }
+         ],
+         "efeitos": [
+          {
+           "tipo": "zz"
+          }
+         ],
+         "toque": true
+        }
+       ],
+       "sequencia": true,
+       "legenda": "Toque no Moore para acordar."
+      }
+     }
+    ]
+   },
+   {
+    "id": "p2",
+    "tipo": "conteudo",
+    "fundo": "pontilhado",
+    "revelar": "tudo",
+    "blocos": [
+     {
+      "id": "b7",
+      "type": "titulo",
+      "data": {
+       "nivel": 2,
+       "texto": "Seu palpite"
+      }
+     },
+     {
+      "id": "b8",
+      "type": "paragrafo",
+      "data": {
+       "texto": "Antes de a Fernanda abrir a calculadora (tarde demais, ela já abriu), sua vez. As pizzas abaixo estão desenhadas na mesma escala. Pelo mesmo preço, qual pedido traz mais pizza?"
+      }
+     },
+     {
+      "id": "b11",
+      "type": "linha",
+      "data": {
+       "quebrar": false,
+       "alinharV": "center",
+       "colunas": [
+        [
+         {
+          "id": "b9",
+          "type": "imagem",
+          "data": {
+           "arquivo": "pizza-duas-medias"
+          }
+         }
+        ],
+        [
+         {
+          "id": "b10",
+          "type": "imagem",
+          "data": {
+           "arquivo": "pizza-gigante"
+          }
+         }
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b12",
+      "type": "pergunta",
+      "data": {
+       "modo": "unica",
+       "semResposta": true,
+       "enunciado": "Toque no seu palpite:",
+       "opcoes": [
+        {
+         "texto": "Duas médias"
+        },
+        {
+         "texto": "A gigante"
+        },
+        {
+         "texto": "Empate"
+        }
+       ],
+       "id": "palpite",
+       "depois": "Palpite guardado. A gente volta nele."
+      }
+     },
+     {
+      "id": "b13",
+      "type": "paragrafo",
+      "data": {
+       "texto": "O Matheus votou nas duas médias. A Fernanda não votou: está desenhando círculos num guardanapo."
+      }
+     }
+    ]
+   },
+   {
+    "id": "p3",
+    "tipo": "conteudo",
+    "fundo": "quadriculado",
+    "revelar": "bloco",
+    "blocos": [
+     {
+      "id": "b14",
+      "type": "titulo",
+      "data": {
+       "nivel": 2,
+       "texto": "Quanto de pizza?"
+      }
+     },
+     {
+      "id": "b15",
+      "type": "paragrafo",
+      "data": {
+       "texto": "Para saber qual pedido traz mais pizza, é preciso comparar a <a data-wiki=\"area\">área</a>: quanto espaço cada pizza cobre na mesa. A Fernanda sabe medir a área de um retângulo, base vezes altura. Só que pizza não tem base nem altura."
+      }
+     },
+     {
+      "id": "b16",
+      "type": "tirinha",
+      "data": {
+       "quadros": [
+        {
+         "cenario": "tom",
+         "personagens": [
+          {
+           "quem": "fernanda",
+           "pose": "pensando",
+           "x": 120
+          }
+         ],
+         "baloes": [
+          {
+           "quem": "fernanda",
+           "texto": "Retângulo eu sei medir. Círculo, não.",
+           "tipo": "fala"
+          }
+         ],
+         "efeitos": [
+          {
+           "tipo": "duvida"
+          },
+          {
+           "tipo": "desenho",
+           "texto": "retângulo e círculo tracejado"
+          }
+         ],
+         "vazar": true,
+         "forma": "irregular",
+         "vazarTopo": 0.4
+        },
+        {
+         "cenario": "parede",
+         "personagens": [
+          {
+           "quem": "matheus",
+           "pose": "post-it",
+           "x": 120
+          }
+         ],
+         "baloes": [
+          {
+           "quem": "matheus",
+           "texto": "Pra que tudo isso? Tem jeito mais fácil: cobre a pizza de quadradinho e conta."
+          }
+         ]
+        }
+       ],
+       "sequencia": true
+      }
+     },
+     {
+      "id": "b17",
+      "type": "titulo",
+      "data": {
+       "nivel": 3,
+       "texto": "Cobrir de quadradinhos"
+      }
+     },
+     {
+      "id": "b18",
+      "type": "interativo",
+      "data": {
+       "componente": "moore/cobrir-quadrados",
+       "versao": "^1",
+       "modo": "demo",
+       "nivel": "basico",
+       "pergunta": "Cada quadradinho tem 5 cm de lado, ou seja, 25 cm². Comece contando os inteiros.",
+       "parametros": {
+        "ladoQuadrado_cm": 5,
+        "pizzas": [
+         {
+          "nome": "gigante",
+          "diametro_cm": 45
+         },
+         {
+          "nome": "média",
+          "diametro_cm": 30
+         }
+        ],
+        "etapas": [
+         "inteiros",
+         "cortados"
+        ],
+        "compararCom": 2
+       },
+       "saidas": {
+        "gigante.quadrados": "gigante.quadrados",
+        "comparacao.quadrados": "duasMedias.quadrados"
+       }
+      }
+     },
+     {
+      "id": "b19",
+      "type": "pergunta",
+      "data": {
+       "modo": "unica",
+       "enunciado": "E os quadrados que a borda corta?",
+       "opcoes": [
+        {
+         "texto": "Ignorar",
+         "explica": "Aí você joga fora um monte de pizza. Tente de novo."
+        },
+        {
+         "texto": "Contar todos como inteiros",
+         "explica": "Aí você ganha pizza que não existe. Tente de novo."
+        },
+        {
+         "texto": "Juntar os pedaços",
+         "explica": "Isso. Dois pedaços de meio quadrado fazem um inteiro, mais ou menos. O app junta para você."
+        }
+       ],
+       "correta": 2,
+       "id": "cortados"
+      }
+     },
+     {
+      "id": "b20",
+      "type": "tirinha",
+      "data": {
+       "quadros": [
+        {
+         "cenario": "foco",
+         "personagens": [
+          {
+           "quem": "fernanda",
+           "pose": "tédio"
+          },
+          {
+           "quem": "matheus",
+           "pose": "comemorando"
+          }
+         ],
+         "baloes": [
+          {
+           "quem": "matheus",
+           "texto": "{{gigante.quadrados}} contra {{duasMedias.quadrados}}. Gigante. Sem fórmula nenhuma.",
+           "tipo": "grito"
+          }
+         ],
+         "efeitos": [
+          {
+           "tipo": "brilho"
+          }
+         ]
+        },
+        {
+         "cenario": "parede",
+         "personagens": [
+          {
+           "quem": "fernanda",
+           "pose": "desconfiada"
+          },
+          {
+           "quem": "matheus",
+           "pose": "triste"
+          }
+         ],
+         "baloes": [
+          {
+           "quem": "fernanda",
+           "texto": "\"Mais ou menos\". Você juntou pedaço de quadrado no olho."
+          }
+         ],
+         "efeitos": [
+          {
+           "tipo": "suor"
+          }
+         ]
+        }
+       ],
+       "sequencia": true
+      }
+     },
+     {
+      "id": "b21",
+      "type": "paragrafo",
+      "data": {
+       "texto": "Cada pedaço juntado no olho é um errinho. Com quadrados menores, os errinhos encolhem:"
+      }
+     },
+     {
+      "id": "b21a",
+      "type": "interativo",
+      "data": {
+       "componente": "moore/area-na-grade",
+       "versao": "^1",
+       "modo": "explorar",
+       "nivel": "intermediario",
+       "pergunta": "Afine a grade e veja os errinhos da borda encolherem.",
+       "parametros": {
+        "figura": {
+         "tipo": "circulo",
+         "raio": 22.5
+        },
+        "lados": [
+         5,
+         2.5,
+         1.25
+        ],
+        "unidade": "cm",
+        "mostrar": [
+         "inteiras",
+         "cortadas",
+         "estimativa",
+         "area"
+        ]
+       }
+      }
+     },
+     {
+      "id": "b21b",
+      "type": "paragrafo",
+      "data": {
+       "texto": "Com quadrados infinitamente pequenos, os errinhos somem. Só que ninguém conta infinitos quadradinhos às 21h20 de uma sexta. Precisamos de outro jeito."
+      }
+     }
+    ]
+   },
+   {
+    "id": "p4",
+    "tipo": "conteudo",
+    "fundo": "padrao",
+    "revelar": "bloco",
+    "blocos": [
+     {
+      "id": "b22",
+      "type": "titulo",
+      "data": {
+       "nivel": 2,
+       "texto": "A pizza que vira retângulo"
+      }
+     },
+     {
+      "id": "b23",
+      "type": "paragrafo",
+      "data": {
+       "texto": "O Matheus ainda está de boca aberta, no meio de um \"pede logo\". Enquanto ele não fecha, vamos achar um jeito de medir qualquer círculo sem contar quadradinho. Com uma faca."
+      }
+     },
+     {
+      "id": "b24",
+      "type": "titulo",
+      "data": {
+       "nivel": 3,
+       "texto": "Fatie e rearrume"
+      }
+     },
+     {
+      "id": "b25",
+      "type": "interativo",
+      "data": {
+       "componente": "moore/fatiar-rearrumar",
+       "versao": "^1",
+       "modo": "explorar",
+       "nivel": "basico",
+       "pergunta": "Veja as fatias saírem da pizza e se encaixarem. Depois aumente o número de fatias.",
+       "parametros": {
+        "fatias": [
+         8,
+         16,
+         32,
+         64,
+         128
+        ],
+        "inicial": 8,
+        "animacaoMs": 2600,
+        "nuncaAcelerar": true,
+        "meta": 64
+       },
+       "saidas": {
+        "fatias": "fatiar.fatias"
+       }
+      }
+     },
+     {
+      "id": "b26",
+      "type": "pergunta",
+      "data": {
+       "modo": "unica",
+       "enunciado": "Com fatias cada vez mais finas, a figura de baixo vira o quê?",
+       "opcoes": [
+        {
+         "texto": "Círculo",
+         "explica": "Olhe de novo com 64 fatias: os lados ficaram retos."
+        },
+        {
+         "texto": "Triângulo",
+         "explica": "Ela tem quatro lados, e o de cima é paralelo ao de baixo."
+        },
+        {
+         "texto": "Retângulo",
+         "explica": "Retângulo. As ondinhas ficam tão pequenas que somem."
+        }
+       ],
+       "correta": 2,
+       "id": "fig"
+      }
+     },
+     {
+      "id": "b27",
+      "type": "pergunta",
+      "data": {
+       "modo": "unica",
+       "enunciado": "Qual é a altura desse retângulo?",
+       "opcoes": [
+        {
+         "texto": "O raio",
+         "explica": "O raio. Cada fatia vai do centro até a borda."
+        },
+        {
+         "texto": "O diâmetro",
+         "explica": "Cada fatia vai do centro até a borda, não de borda a borda."
+        },
+        {
+         "texto": "A circunferência",
+         "explica": "A circunferência é a volta toda. A altura é o tamanho de uma fatia."
+        }
+       ],
+       "correta": 0,
+       "id": "altura"
+      }
+     },
+     {
+      "id": "b28",
+      "type": "pergunta",
+      "data": {
+       "modo": "unica",
+       "enunciado": "E a base? Metade das bordas das fatias ficou embaixo, a outra metade em cima.",
+       "opcoes": [
+        {
+         "texto": "A circunferência inteira",
+         "explica": "Só metade das bordas está embaixo."
+        },
+        {
+         "texto": "Metade da circunferência",
+         "explica": "Metade. A circunferência inteira é $\\pi \\times d$, que é $2 \\times \\pi \\times r$. A metade é $\\pi \\times r$."
+        },
+        {
+         "texto": "O diâmetro",
+         "explica": "O diâmetro atravessa a pizza; a base é feita de borda."
+        }
+       ],
+       "correta": 1,
+       "id": "base"
+      }
+     },
+     {
+      "id": "b29",
+      "type": "latex",
+      "data": {
+       "expr": "\\text{área} = \\text{base} \\times \\text{altura}",
+       "estilo": "mao"
+      }
+     },
+     {
+      "id": "b30",
+      "type": "latex",
+      "data": {
+       "expr": "= (\\pi \\times r) \\times r",
+       "estilo": "mao"
+      }
+     },
+     {
+      "id": "b31",
+      "type": "latex",
+      "data": {
+       "expr": "= \\pi \\times r^2",
+       "estilo": "mao"
+      }
+     },
+     {
+      "id": "b32",
+      "type": "tirinha",
+      "data": {
+       "quadros": [
+        {
+         "cenario": "parede",
+         "personagens": [
+          {
+           "quem": "moore",
+           "pose": "roubando",
+           "animado": "roubar-fatia",
+           "x": 158
+          }
+         ],
+         "baloes": [
+          {
+           "quem": "moore",
+           "texto": "Demonstração por subtração.",
+           "tipo": "pensamento"
+          }
+         ],
+         "efeitos": [
+          {
+           "tipo": "ono",
+           "texto": "SHLUP"
+          },
+          {
+           "tipo": "brilho"
+          }
+         ],
+         "quadros_animados": [
+          "fome",
+          "planejando",
+          "roubando"
+         ],
+         "duracaoS": 5.4,
+         "cenarioExtra": "mesa de madeira com prato"
+        }
+       ],
+       "sequencia": true
+      }
+     },
+     {
+      "id": "b33",
+      "type": "paragrafo",
+      "data": {
+       "texto": "Tarde demais para o retângulo. A fórmula, pelo menos, já estava pronta.",
+       "tamanho": "pequeno"
+      }
+     }
+    ]
+   },
+   {
+    "id": "p5",
+    "tipo": "conteudo",
+    "fundo": "padrao",
+    "revelar": "tudo",
+    "blocos": [
+     {
+      "id": "b34",
+      "type": "titulo",
+      "data": {
+       "nivel": 2,
+       "texto": "A regra e o segredo"
+      }
+     },
+     {
+      "id": "b35",
+      "type": "paragrafo",
+      "data": {
+       "texto": "O que a faca mostrou, sem pizza no meio:"
+      }
+     },
+     {
+      "id": "b36",
+      "type": "lista",
+      "data": {
+       "estilo": "mao",
+       "itens": [
+        "<b>O que é:</b> a área do círculo é quanto espaço ele cobre, contado em quadradinhos (cm², m²).",
+        "<b>A regra:</b> área = π × r². Legenda: π ≈ 3,14; r é o <a data-wiki=\"raio\">raio</a>, metade do <a data-wiki=\"diametro\">diâmetro</a>; r² é r × r.",
+        "<b>Por que funciona:</b> o círculo fatiado vira um retângulo de base π × r e altura r.",
+        "<b>Vale quando:</b> a figura é um círculo. Pizza oval, forma de bolo retangular e almofada de gato ficam de fora.",
+        "<b>Cuidado com:</b> colocar o diâmetro no lugar do raio. A área sai 4 vezes maior."
+       ]
+      }
+     },
+     {
+      "id": "b37",
+      "type": "formula",
+      "data": {
+       "estilo": "setas",
+       "partes": [
+        {
+         "tex": "A",
+         "rotulo": "área",
+         "cor": "#8A53FF"
+        },
+        {
+         "tex": "="
+        },
+        {
+         "tex": "\\pi",
+         "rotulo": "pi ≈ 3,14",
+         "cor": "#D9590B"
+        },
+        {
+         "tex": "r^2",
+         "rotulo": "raio²",
+         "cor": "#1FA463"
+        }
+       ]
+      }
+     },
+     {
+      "id": "b38",
+      "type": "paragrafo",
+      "data": {
+       "texto": "Agora o segredo que a pizzaria não põe no cardápio. Quando o tamanho de uma figura é multiplicado por um número, a área é multiplicada por esse número duas vezes."
+      }
+     },
+     {
+      "id": "b39",
+      "type": "titulo",
+      "data": {
+       "nivel": 3,
+       "texto": "Estica a pizza"
+      }
+     },
+     {
+      "id": "b39a",
+      "type": "interativo",
+      "data": {
+       "componente": "moore/aposta",
+       "versao": "^1",
+       "modo": "aposta",
+       "nivel": "basico",
+       "pergunta": "Uma pizza com o dobro do diâmetro tem quantas vezes mais pizza?",
+       "parametros": {
+        "tipo": "escolha",
+        "opcoes": [
+         "2 vezes",
+         "3 vezes",
+         "4 vezes"
+        ],
+        "resposta": 2,
+        "confianca": true,
+        "revelacao": "Você apostou {palpite}. Dobra a largura e dobra a altura: 2 × 2 = 4. Teste no próximo interativo."
+       },
+       "saidas": {
+        "palpite": "palpiteDobro"
+       }
+      }
+     },
+     {
+      "id": "b40",
+      "type": "interativo",
+      "data": {
+       "componente": "moore/estica-pizza",
+       "versao": "^1",
+       "modo": "explorar",
+       "nivel": "basico",
+       "pergunta": "Arraste a borda até 60 cm e confira a sua aposta.",
+       "parametros": {
+        "diametroMin": 15,
+        "diametroMax": 60,
+        "diametroInicio": 30,
+        "referencia_cm": 30,
+        "modos": [
+         "so-a-pizza",
+         "duas-medias-por-cima",
+         "duas-medias-derretidas"
+        ],
+        "alvo_cm": 60
+       },
+       "saidas": {
+        "fatorArea": "estica.fatorArea"
+       }
+      }
+     },
+     {
+      "id": "b42",
+      "type": "pergunta",
+      "data": {
+       "modo": "unica",
+       "enunciado": "Agora 45 cm, o diâmetro vezes 1,5. A área fica vezes quanto?",
+       "opcoes": [
+        {
+         "texto": "1,5",
+         "explica": "Esse é só o aumento na largura."
+        },
+        {
+         "texto": "2,25",
+         "explica": "2,25. É 1,5 × 1,5."
+        },
+        {
+         "texto": "3",
+         "explica": "Seria 1,5 + 1,5. Aqui é multiplicação."
+        }
+       ],
+       "correta": 1,
+       "id": "x45"
+      }
+     },
+     {
+      "id": "b43",
+      "type": "anotacao",
+      "data": {
+       "estilo": "fita",
+       "texto": "Isso vale para qualquer figura ampliada sem deformar: quadrado, triângulo, foto do Moore com zoom. Se as medidas multiplicam por <b>k</b>, a área multiplica por <b>k²</b>.",
+       "titulo": "<b>Para guardar</b>"
+      }
+     }
+    ]
+   },
+   {
+    "id": "p6",
+    "tipo": "conteudo",
+    "fundo": "padrao",
+    "revelar": "tudo",
+    "blocos": [
+     {
+      "id": "b44",
+      "type": "titulo",
+      "data": {
+       "nivel": 2,
+       "texto": "De volta ao sofá"
+      }
+     },
+     {
+      "id": "b45",
+      "type": "tirinha",
+      "data": {
+       "quadros": [
+        {
+         "cenario": "sala",
+         "personagens": [
+          {
+           "quem": "fernanda",
+           "pose": "guardanapo"
+          },
+          {
+           "quem": "matheus",
+           "pose": "conformado"
+          }
+         ],
+         "baloes": [
+          {
+           "quem": "fernanda",
+           "texto": "45 dividido por 30 dá 1,5. Ao quadrado, 2,25. A gigante vale duas médias e um quarto."
+          }
+         ]
+        },
+        {
+         "cenario": "sala",
+         "personagens": [
+          {
+           "quem": "fernanda",
+           "pose": "tédio"
+          },
+          {
+           "quem": "matheus",
+           "pose": "preguiçoso"
+          }
+         ],
+         "baloes": [
+          {
+           "quem": "matheus",
+           "texto": "Um quarto de média é uma fatia e meia. Não troco de pedido por uma fatia e meia."
+          }
+         ]
+        },
+        {
+         "cenario": "sala",
+         "personagens": [
+          {
+           "quem": "fernanda",
+           "pose": "guardanapo-cética"
+          },
+          {
+           "quem": "matheus",
+           "pose": "surpreso"
+          }
+         ],
+         "baloes": [
+          {
+           "quem": "fernanda",
+           "texto": "Então em centímetro quadrado."
+          }
+         ],
+         "efeitos": [
+          {
+           "tipo": "raios"
+          }
+         ]
+        }
+       ],
+       "sequencia": true
+      }
+     },
+     {
+      "id": "b46",
+      "type": "tirinha",
+      "data": {
+       "quadros": [
+        {
+         "cenario": "tom",
+         "personagens": [
+          {
+           "quem": "fernanda",
+           "pose": "guardanapo-orgulhosa",
+           "x": 80
+          },
+          {
+           "quem": "matheus",
+           "pose": "conformado",
+           "x": 190
+          }
+         ],
+         "baloes": [
+          {
+           "quem": "fernanda",
+           "texto": "Gigante: 3,14 × 45 cm × 45 cm. Dá 6.358 cm²."
+          }
+         ],
+         "efeitos": [
+          {
+           "tipo": "brilho"
+          }
+         ]
+        }
+       ],
+       "sequencia": true
+      }
+     },
+     {
+      "id": "b47",
+      "type": "interativo",
+      "data": {
+       "componente": "moore/caca-erro",
+       "versao": "^1",
+       "modo": "desafio",
+       "nivel": "intermediario",
+       "pergunta": "Em algum passo a Fernanda errou. Toque na primeira linha errada.",
+       "parametros": {
+        "passos": [
+         {
+          "tex": "\\text{área} = \\pi \\times r^2"
+         },
+         {
+          "tex": "r = 45 \\text{ cm}"
+         },
+         {
+          "tex": "3{,}14 \\times 45 \\times 45"
+         },
+         {
+          "tex": "\\approx 6.358 \\text{ cm}^2"
+         }
+        ],
+        "erro": 2,
+        "tentativas": 1,
+        "explicacao": "O cardápio diz 45 cm, mas isso é o diâmetro, de uma borda à outra. Na fórmula vai o raio, que é a metade: 22,5 cm."
+       }
+      }
+     },
+     {
+      "id": "b49",
+      "type": "imagem",
+      "data": {
+       "arquivo": "comparacao-pizza-90-vs-45",
+       "legenda": "A pizza que a conta dela mede: 90 cm. Gigante: 45 cm."
+      }
+     },
+     {
+      "id": "b50",
+      "type": "paragrafo",
+      "data": {
+       "texto": "6.358 cm² é a área de uma pizza de 90 cm, o dobro da largura da gigante e quatro vezes a área. O Moore caberia deitado nela, esticado, com espaço para o Matheus."
+      }
+     },
+     {
+      "id": "b51",
+      "type": "tirinha",
+      "data": {
+       "quadros": [
+        {
+         "cenario": "parede",
+         "personagens": [
+          {
+           "quem": "matheus",
+           "pose": "comemorando",
+           "x": 62,
+           "espelhar": true
+          },
+          {
+           "quem": "moore",
+           "pose": "dormindo",
+           "x": 182,
+           "escala": 0.22,
+           "animado": "respirar"
+          }
+         ],
+         "baloes": [
+          {
+           "quem": "matheus",
+           "texto": "Essa eu quero.",
+           "tipo": "grito"
+          }
+         ],
+         "efeitos": [
+          {
+           "tipo": "zz"
+          },
+          {
+           "tipo": "brilho"
+          }
+         ],
+         "objetoFundo": "pizza gigante de 90 cm no chão"
+        }
+       ],
+       "sequencia": true
+      }
+     },
+     {
+      "id": "b52",
+      "type": "anotacao",
+      "data": {
+       "estilo": "postit",
+       "texto": "r = RAIO.<br>Raio é metade do diâmetro.<br>45 cm é o diâmetro!",
+       "cor": "amarelo"
+      }
+     }
+    ]
+   },
+   {
+    "id": "p7",
+    "tipo": "conteudo",
+    "fundo": "padrao",
+    "revelar": "tudo",
+    "blocos": [
+     {
+      "id": "b53",
+      "type": "titulo",
+      "data": {
+       "nivel": 2,
+       "texto": "A conta refeita"
+      }
+     },
+     {
+      "id": "b54",
+      "type": "paragrafo",
+      "data": {
+       "texto": "Conta refeita, agora com o raio:"
+      }
+     },
+     {
+      "id": "b55",
+      "type": "latex",
+      "data": {
+       "expr": "3{,}14 \\times 22{,}5^2 \\approx 1.590\\ \\text{cm}^2",
+       "estilo": "mao",
+       "legenda": "Gigante: r = 22,5 cm"
+      }
+     },
+     {
+      "id": "b56",
+      "type": "latex",
+      "data": {
+       "expr": "3{,}14 \\times 15^2 \\approx 706{,}5\\ \\text{cm}^2",
+       "estilo": "mao",
+       "legenda": "Uma média: r = 15 cm"
+      }
+     },
+     {
+      "id": "b57",
+      "type": "latex",
+      "data": {
+       "expr": "2 \\times 706{,}5 \\approx 1.413\\ \\text{cm}^2",
+       "estilo": "mao",
+       "legenda": "Duas médias"
+      }
+     },
+     {
+      "id": "b58",
+      "type": "latex",
+      "data": {
+       "expr": "\\text{Diferença: } \\approx 177\\ \\text{cm}^2",
+       "estilo": "mao"
+      },
+      "tunes": {
+       "cor": "#D9412B"
+      }
+     },
+     {
+      "id": "b59",
+      "type": "paragrafo",
+      "data": {
+       "texto": "Esses 177 cm² são exatamente a área de uma minipizza de 15 cm (3,14 × 7,5 cm × 7,5 cm ≈ 177 cm²). A gigante vem com uma pizza inteira escondida dentro, de graça."
+      }
+     },
+     {
+      "id": "b60",
+      "type": "interativo",
+      "data": {
+       "componente": "moore/personagem-reage",
+       "versao": "^1",
+       "modo": "demo",
+       "nivel": "basico",
+       "pergunta": "Arraste a minipizza para fora da gigante.",
+       "parametros": {
+        "motor": {
+         "componente": "moore/minipizza-escondida",
+         "modo": "demo",
+         "parametros": {
+          "gigante_cm": 45,
+          "media_cm": 30,
+          "medias": 2,
+          "minipizza_cm": 15,
+          "animacao": "nenhuma"
+         }
+        },
+        "abertura": {
+         "quem": "moore",
+         "fala": "Tem alguma coisa escondida aí dentro. Estou sentindo o cheiro.",
+         "expressao": "desconfiado"
+        },
+        "reacoes": [
+         {
+          "id": "saiu",
+          "quando": "concluido == 1",
+          "quem": "moore",
+          "fala": "Uma pizza inteira de graça. Essa é minha.",
+          "expressao": "fome",
+          "tipo": "concluido",
+          "uma": true
+         },
+         {
+          "id": "voltou",
+          "quando": "fora == 0",
+          "quem": "moore",
+          "fala": "Devolveu? Ela ainda está lá dentro, eu vi.",
+          "expressao": "planejando",
+          "uma": true
+         }
+        ]
+       },
+       "saidas": {
+        "fora": "minipizza.fora"
+       }
+      }
+     },
+     {
+      "id": "b61",
+      "type": "anotacao",
+      "data": {
+       "estilo": "info",
+       "texto": "Seu palpite lá no começo: {{palpite}}. {{palpite==\"A gigante\" ? \"Acertou.\" : \"A gigante ganhou.\"}}"
+      }
+     },
+     {
+      "id": "b65",
+      "type": "acordeao",
+      "data": {
+       "itens": [
+        {
+         "titulo": "Para quem quer ir além",
+         "blocos": [
+          {
+           "id": "b62",
+           "type": "paragrafo",
+           "data": {
+            "texto": "Por que a sobra dá exatamente uma pizza de 15 cm, e não \"mais ou menos\"? Compare 45 × 45 com 30 × 30 + 30 × 30."
+           }
+          },
+          {
+           "id": "b63",
+           "type": "latex",
+           "data": {
+            "expr": "2.025 = 900 + 900 + 225,\\quad 225 = 15 \\times 15",
+            "estilo": "caderno"
+           }
+          },
+          {
+           "id": "b64",
+           "type": "paragrafo",
+           "data": {
+            "texto": "O π aparece nos três termos e não muda nada."
+           }
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "id": "b66",
+      "type": "tirinha",
+      "data": {
+       "quadros": [
+        {
+         "cenario": "sala",
+         "personagens": [
+          {
+           "quem": "fernanda",
+           "pose": "celular"
+          },
+          {
+           "quem": "matheus",
+           "pose": "conformado"
+          }
+         ],
+         "baloes": [
+          {
+           "quem": "fernanda",
+           "texto": "Gigante. Fechado."
+          }
+         ]
+        },
+        {
+         "cenario": "foco",
+         "personagens": [
+          {
+           "quem": "fernanda",
+           "pose": "chocada"
+          },
+          {
+           "quem": "matheus",
+           "pose": "gritando",
+           "classe": "vibrar"
+          }
+         ],
+         "baloes": [
+          {
+           "quem": "matheus",
+           "texto": "Espera.",
+           "tipo": "grito",
+           "sairDoQuadro": true
+          }
+         ],
+         "efeitos": [
+          {
+           "tipo": "vibracao"
+          }
+         ]
+        }
+       ],
+       "sequencia": true
+      }
+     }
+    ]
+   },
+   {
+    "id": "p8",
+    "tipo": "conteudo",
+    "fundo": "padrao",
+    "revelar": "tudo",
+    "blocos": [
+     {
+      "id": "b67",
+      "type": "titulo",
+      "data": {
+       "nivel": 2,
+       "texto": "Quem come a borda"
+      }
+     },
+     {
+      "id": "b68",
+      "type": "tirinha",
+      "data": {
+       "quadros": [
+        {
+         "cenario": "sala",
+         "personagens": [
+          {
+           "quem": "fernanda",
+           "pose": "lado"
+          },
+          {
+           "quem": "matheus",
+           "pose": "sorrindo"
+          }
+         ],
+         "baloes": [
+          {
+           "quem": "matheus",
+           "texto": "Quem come a borda nesta casa?"
+          }
+         ]
+        },
+        {
+         "cenario": "tom",
+         "personagens": [
+          {
+           "quem": "fernanda",
+           "pose": "tédio",
+           "escala": 0.56
+          }
+         ],
+         "baloes": [
+          {
+           "quem": "fernanda",
+           "texto": "...Você.",
+           "tipo": "sussurro"
+          }
+         ]
+        },
+        {
+         "cenario": "parede",
+         "personagens": [
+          {
+           "quem": "matheus",
+           "pose": "fatia-pequena",
+           "x": 72,
+           "espelhar": true
+          },
+          {
+           "quem": "moore",
+           "pose": "planejando",
+           "x": 186,
+           "escala": 0.24
+          }
+         ],
+         "baloes": [
+          {
+           "quem": "matheus",
+           "texto": "Todas. As minhas, as suas e as que o Moore lambeu."
+          },
+          {
+           "quem": "matheus",
+           "texto": "A borda fica em volta. Volta é circunferência. Lição passada."
+          }
+         ]
+        }
+       ],
+       "sequencia": true
+      }
+     },
+     {
+      "id": "b69",
+      "type": "anotacao",
+      "data": {
+       "estilo": "caderno",
+       "texto": "Gigante: 3,14 × 45 cm ≈ 141 cm de borda<br>2 médias: 2 × 3,14 × 30 cm ≈ 188 cm<br><b>+47 cm de borda!!</b>",
+       "titulo": "Guardanapo da Fernanda",
+       "fundoImagem": "guardanapo manchado de molho, caneta roxa ao lado",
+       "tunes": {
+        "traco": "mao",
+        "giro": -3
+       }
+      }
+     },
+     {
+      "id": "b70",
+      "type": "tirinha",
+      "data": {
+       "quadros": [
+        {
+         "cenario": "parede",
+         "personagens": [
+          {
+           "quem": "matheus",
+           "pose": "fatia",
+           "x": 120
+          }
+         ],
+         "baloes": [
+          {
+           "quem": "matheus",
+           "texto": "47 centímetros a mais de borda. Para mim, as médias."
+          }
+         ],
+         "efeitos": [
+          {
+           "tipo": "brilho"
+          }
+         ],
+         "vazar": true,
+         "forma": "rasgada",
+         "vazarTopo": 0.46
+        }
+       ],
+       "sequencia": true
+      }
+     },
+     {
+      "id": "b71",
+      "type": "anotacao",
+      "data": {
+       "estilo": "postit",
+       "texto": "Comprimento cresce junto com o tamanho (× k).<br>Área cresce com o quadrado (× k²).<br>Depende do que você vai comer.",
+       "cor": "rosa"
+      }
+     },
+     {
+      "id": "b72",
+      "type": "paragrafo",
+      "data": {
+       "texto": "Lá na primeira página, o Matheus somou 30 + 30 para medir pizza, e para pizza isso falha. Para borda, funciona: o comprimento acompanha o diâmetro, sem quadrado nenhum. Ele mediu a coisa certa para o estômago dele."
+      }
+     },
+     {
+      "id": "b72a",
+      "type": "interativo",
+      "data": {
+       "componente": "moore/numero-arrastavel",
+       "versao": "^1",
+       "modo": "explorar",
+       "nivel": "intermediario",
+       "pergunta": "Arraste o diâmetro e compare quem cresce mais rápido.",
+       "parametros": {
+        "texto": "Uma pizza de {d} cm tem {= 3.14 * d} cm de borda e {= 3.14 * (d / 2)^2} cm² de pizza.",
+        "variaveis": [
+         {
+          "nome": "d",
+          "min": 15,
+          "max": 60,
+          "valor": 30,
+          "passo": 15
+         }
+        ]
+       }
+      }
+     },
+     {
+      "id": "b73",
+      "type": "pergunta",
+      "data": {
+       "modo": "unica",
+       "enunciado": "Uma pizza de 60 cm, comparada com uma de 30 cm, tem...",
+       "opcoes": [
+        {
+         "texto": "borda × 2, área × 2",
+         "explica": "A borda acertou. A área cresce nas duas direções."
+        },
+        {
+         "texto": "borda × 2, área × 4",
+         "explica": "Isso. A borda é um comprimento; o recheio é uma área."
+        },
+        {
+         "texto": "borda × 4, área × 4",
+         "explica": "A borda é uma linha: só acompanha o diâmetro."
+        }
+       ],
+       "correta": 1,
+       "id": "borda"
+      }
+     }
+    ]
+   },
+   {
+    "id": "p9",
+    "tipo": "conteudo",
+    "fundo": "padrao",
+    "revelar": "bloco",
+    "blocos": [
+     {
+      "id": "b74",
+      "type": "titulo",
+      "data": {
+       "nivel": 2,
+       "texto": "Três cardápios"
+      }
+     },
+     {
+      "id": "b75",
+      "type": "paragrafo",
+      "data": {
+       "texto": "Em todos, o tamanho engana. Dê o palpite e abra a resolução um passo por vez."
+      }
+     },
+     {
+      "id": "b76",
+      "type": "titulo",
+      "data": {
+       "nivel": 3,
+       "texto": "Exemplo 1: Broto ou grande?",
+       "estilo": "mao"
+      }
+     },
+     {
+      "id": "b77",
+      "type": "paragrafo",
+      "data": {
+       "texto": "Brotinho de 25 cm por R\\$ 30 ou grande de 35 cm por R\\$ 55. Qual entrega mais pizza por real?"
+      }
+     },
+     {
+      "id": "b78",
+      "type": "pergunta",
+      "data": {
+       "modo": "unica",
+       "semResposta": true,
+       "enunciado": "A grande custa quase o dobro. Ela tem quase o dobro de pizza?",
+       "opcoes": [
+        {
+         "texto": "Menos que o dobro"
+        },
+        {
+         "texto": "Quase o dobro"
+        },
+        {
+         "texto": "Mais que o dobro"
+        }
+       ],
+       "id": "cardapio1",
+       "depois": "Palpite anotado. Agora a resolução."
+      }
+     },
+     {
+      "id": "b85",
+      "type": "resolvido",
+      "data": {
+       "nivel": "Intermediário",
+       "enunciado": "Resolução passo a passo:",
+       "passos": [
+        {
+         "titulo": "Dados",
+         "blocos": [
+          {
+           "id": "b79",
+           "type": "paragrafo",
+           "data": {
+            "texto": "diâmetros 25 cm e 35 cm; preços R\\$ 30 e R\\$ 55. Queremos a maior área por real."
+           }
+          }
+         ]
+        },
+        {
+         "titulo": "Ideia",
+         "blocos": [
+          {
+           "id": "b80",
+           "type": "paragrafo",
+           "data": {
+            "texto": "comparar quantas vezes a área cresce com quantas vezes o preço cresce. O π aparece nas duas pizzas e se cancela."
+           }
+          }
+         ]
+        },
+        {
+         "titulo": "Conta",
+         "blocos": [
+          {
+           "id": "b81",
+           "type": "paragrafo",
+           "data": {
+            "texto": "35 ÷ 25 = 1,4. Área: 1,4 × 1,4 = 1,96. Preço: 55 ÷ 30 ≈ 1,83."
+           }
+          }
+         ]
+        },
+        {
+         "titulo": "Conferir",
+         "blocos": [
+          {
+           "id": "b82",
+           "type": "paragrafo",
+           "data": {
+            "texto": "brotinho ≈ 490,6 cm², 16,4 cm² por real; grande ≈ 961,6 cm², 17,5 cm² por real."
+           }
+          }
+         ]
+        },
+        {
+         "titulo": "Resposta",
+         "blocos": [
+          {
+           "id": "b83",
+           "type": "paragrafo",
+           "data": {
+            "texto": "a grande traz 96% a mais de pizza por 83% a mais de dinheiro. Grande."
+           }
+          }
+         ]
+        },
+        {
+         "titulo": "Erro comum",
+         "blocos": [
+          {
+           "id": "b84",
+           "type": "paragrafo",
+           "data": {
+            "texto": "\"a grande é 1,4 vez maior e 1,83 vez mais cara, então o brotinho compensa\". Esqueceu o quadrado."
+           }
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "id": "b86",
+      "type": "divisor",
+      "data": {
+       "estilo": "patas",
+       "espaco": 22
+      }
+     },
+     {
+      "id": "b87",
+      "type": "titulo",
+      "data": {
+       "nivel": 3,
+       "texto": "Exemplo 2: A pergunta invertida",
+       "estilo": "mao"
+      }
+     },
+     {
+      "id": "b88",
+      "type": "paragrafo",
+      "data": {
+       "texto": "Qual diâmetro uma pizza precisa ter para ter o dobro da área de uma média de 30 cm?"
+      }
+     },
+     {
+      "id": "b89",
+      "type": "pergunta",
+      "data": {
+       "modo": "unica",
+       "semResposta": true,
+       "enunciado": "Seu palpite:",
+       "opcoes": [
+        {
+         "texto": "Menos de 60 cm"
+        },
+        {
+         "texto": "60 cm"
+        },
+        {
+         "texto": "Mais de 60 cm"
+        }
+       ],
+       "id": "cardapio2",
+       "depois": "Palpite anotado. Agora a resolução."
+      }
+     },
+     {
+      "id": "b89a",
+      "type": "interativo",
+      "data": {
+       "componente": "moore/semelhanca",
+       "versao": "^1",
+       "modo": "desafio",
+       "nivel": "intermediario",
+       "pergunta": "Estique a média até ela ficar com o dobro da área.",
+       "parametros": {
+        "figura": {
+         "tipo": "circulo",
+         "raio": 15
+        },
+        "kMin": 1,
+        "kMax": 2,
+        "passo": 0.01,
+        "k": 1,
+        "unidade": "cm",
+        "meta": {
+         "grandeza": "area",
+         "vezes": 2,
+         "tolerancia": 0.03
+        },
+        "mensagem": "k ≈ 1,41: 30 cm × 1,41 ≈ 42 cm. Bem menos que 60."
+       }
+      }
+     },
+     {
+      "id": "b96",
+      "type": "resolvido",
+      "data": {
+       "nivel": "Intermediário",
+       "enunciado": "Resolução passo a passo:",
+       "passos": [
+        {
+         "titulo": "Dados",
+         "blocos": [
+          {
+           "id": "b90",
+           "type": "paragrafo",
+           "data": {
+            "texto": "média de 30 cm. Queremos o diâmetro com área × 2."
+           }
+          }
+         ]
+        },
+        {
+         "titulo": "Ideia",
+         "blocos": [
+          {
+           "id": "b91",
+           "type": "paragrafo",
+           "data": {
+            "texto": "a área multiplica por k². Se k² = 2, k é o número que vezes ele mesmo dá 2: a raiz quadrada de 2."
+           }
+          }
+         ]
+        },
+        {
+         "titulo": "Conta",
+         "blocos": [
+          {
+           "id": "b92",
+           "type": "paragrafo",
+           "data": {
+            "texto": "√2 ≈ 1,41. 30 cm × 1,41 ≈ 42,4 cm."
+           }
+          }
+         ]
+        },
+        {
+         "titulo": "Conferir",
+         "blocos": [
+          {
+           "id": "b93",
+           "type": "paragrafo",
+           "data": {
+            "texto": "42,4 ÷ 30 ≈ 1,413; 1,413 × 1,413 ≈ 2,0. Bate."
+           }
+          }
+         ]
+        },
+        {
+         "titulo": "Resposta",
+         "blocos": [
+          {
+           "id": "b94",
+           "type": "paragrafo",
+           "data": {
+            "texto": "uns 42 cm já valem duas médias, como as médias derretidas da simulação. A gigante de 45 cm passa disso, e daí sai a minipizza escondida."
+           }
+          }
+         ]
+        },
+        {
+         "titulo": "Erro comum",
+         "blocos": [
+          {
+           "id": "b95",
+           "type": "paragrafo",
+           "data": {
+            "texto": "60 cm. Essa vale 4 médias, como você viu ao esticar a pizza."
+           }
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "id": "b97",
+      "type": "divisor",
+      "data": {
+       "estilo": "patas",
+       "espaco": 22
+      }
+     },
+     {
+      "id": "b98",
+      "type": "titulo",
+      "data": {
+       "nivel": 3,
+       "texto": "Exemplo 3: Quanto da pizza é borda?",
+       "estilo": "mao"
+      }
+     },
+     {
+      "id": "b99",
+      "type": "paragrafo",
+      "data": {
+       "texto": "A gigante tem 45 cm, e a borda ocupa uma faixa de 3 cm em toda a volta. Que fração da pizza é borda?"
+      }
+     },
+     {
+      "id": "b100",
+      "type": "pergunta",
+      "data": {
+       "modo": "unica",
+       "semResposta": true,
+       "enunciado": "Seu palpite:",
+       "opcoes": [
+        {
+         "texto": "Uns 5%"
+        },
+        {
+         "texto": "Uns 10%"
+        },
+        {
+         "texto": "Uns 25%"
+        }
+       ],
+       "id": "cardapio3",
+       "depois": "Palpite anotado. Agora a resolução."
+      }
+     },
+     {
+      "id": "b107",
+      "type": "resolvido",
+      "data": {
+       "nivel": "Intermediário",
+       "enunciado": "Resolução passo a passo:",
+       "passos": [
+        {
+         "titulo": "Dados",
+         "blocos": [
+          {
+           "id": "b101",
+           "type": "paragrafo",
+           "data": {
+            "texto": "pizza com 45 cm; sem a borda, sobra um círculo de 45 − 3 − 3 = 39 cm."
+           }
+          }
+         ]
+        },
+        {
+         "titulo": "Ideia",
+         "blocos": [
+          {
+           "id": "b102",
+           "type": "paragrafo",
+           "data": {
+            "texto": "o recheio é a pizza encolhida por 39 ÷ 45. A área encolhe pelo quadrado disso."
+           }
+          }
+         ]
+        },
+        {
+         "titulo": "Conta",
+         "blocos": [
+          {
+           "id": "b103",
+           "type": "paragrafo",
+           "data": {
+            "texto": "39 ÷ 45 ≈ 0,867. 0,867 × 0,867 ≈ 0,75. Recheio: 75%. Borda: uns 25%."
+           }
+          }
+         ]
+        },
+        {
+         "titulo": "Conferir",
+         "blocos": [
+          {
+           "id": "b104",
+           "type": "paragrafo",
+           "data": {
+            "texto": "pizza ≈ 1.590 cm²; recheio = 3,14 × 19,5 cm × 19,5 cm ≈ 1.194 cm²; borda ≈ 396 cm²; 396 ÷ 1.590 ≈ 0,25."
+           }
+          }
+         ]
+        },
+        {
+         "titulo": "Resposta",
+         "blocos": [
+          {
+           "id": "b105",
+           "type": "paragrafo",
+           "data": {
+            "texto": "um quarto de toda pizza gigante desta casa é borda. Quem come um quarto de cada pizza é o Matheus."
+           }
+          }
+         ]
+        },
+        {
+         "titulo": "Erro comum",
+         "blocos": [
+          {
+           "id": "b106",
+           "type": "paragrafo",
+           "data": {
+            "texto": "\"3 cm de 45 cm é menos de 7%\". A faixa é fina, mas dá a volta inteira: são uns 141 cm de faixa."
+           }
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "p10",
+    "tipo": "conteudo",
+    "fundo": "quadriculado",
+    "revelar": "tudo",
+    "blocos": [
+     {
+      "id": "b108",
+      "type": "titulo",
+      "data": {
+       "nivel": 2,
+       "texto": "Sua vez"
+      }
+     },
+     {
+      "id": "b109",
+      "type": "titulo",
+      "data": {
+       "nivel": 3,
+       "texto": "Exercício 1"
+      }
+     },
+     {
+      "id": "b110",
+      "type": "imagem",
+      "data": {
+       "arquivo": "caminhas-40-e-80",
+       "legenda": "Caminha de 40 cm e caminha de 80 cm."
+      }
+     },
+     {
+      "id": "b111",
+      "type": "pergunta",
+      "data": {
+       "modo": "unica",
+       "enunciado": "A caminha redonda do Moore tem 40 cm de diâmetro. O Matheus compra uma de 80 cm \"pra caber nós dois\". Em área, quantas caminhas antigas cabem na nova?",
+       "opcoes": [
+        {
+         "texto": "2",
+         "explica": "Comparou só o diâmetro. A altura também dobrou."
+        },
+        {
+         "texto": "4",
+         "explica": "80 ÷ 40 = 2. Área × 2 × 2 = 4. Cabem 4 caminhas antigas."
+        },
+        {
+         "texto": "8",
+         "explica": "Multiplicou três vezes, e isso vale para volume. Fica para a próxima lição."
+        },
+        {
+         "texto": "16",
+         "explica": "Elevou ao quadrado duas vezes, primeiro o 2 e depois o 4."
+        }
+       ],
+       "correta": 1,
+       "id": "x1",
+       "nivel": "Básico"
+      }
+     },
+     {
+      "id": "b112",
+      "type": "tirinha",
+      "data": {
+       "quadros": [
+        {
+         "cenario": "quarto",
+         "personagens": [
+          {
+           "quem": "moore",
+           "pose": "dormindo",
+           "escala": 0.22,
+           "animado": "respirar"
+          }
+         ],
+         "baloes": [
+          {
+           "quem": "moore",
+           "texto": "Quatro vezes mais cama. Continuo deitado no meio.",
+           "tipo": "pensamento"
+          }
+         ],
+         "efeitos": [
+          {
+           "tipo": "zz"
+          }
+         ],
+         "alturaMin": 250,
+         "objetoFundo": "caminha azul de cotelê",
+         "vazar": true,
+         "forma": "nenhuma"
+        }
+       ],
+       "sequencia": true
+      }
+     },
+     {
+      "id": "b113",
+      "type": "divisor",
+      "data": {
+       "estilo": "ondulado"
+      }
+     },
+     {
+      "id": "b114",
+      "type": "titulo",
+      "data": {
+       "nivel": 3,
+       "texto": "Exercício 2"
+      }
+     },
+     {
+      "id": "b115",
+      "type": "dicas",
+      "data": {
+       "problema": "Uma pizzaria vende a pizza média, de 30 cm, por R\\$ 50. O dono quer cobrar o mesmo preço por centímetro quadrado na gigante, de 45 cm. O preço da gigante deve ser:",
+       "dicas": [
+        "Quantas médias, em área, cabem numa gigante? Você calculou isso no sofá."
+       ]
+      }
+     },
+     {
+      "id": "b116",
+      "type": "pergunta",
+      "data": {
+       "modo": "unica",
+       "enunciado": "Escolha:",
+       "opcoes": [
+        {
+         "texto": "R\\$ 75,00",
+         "explica": "Usou o 1,5 sem elevar ao quadrado, como se a pizza fosse só a borda."
+        },
+        {
+         "texto": "R\\$ 100,00",
+         "explica": "\"Maior, então o dobro\". O dobro seria uma pizza de uns 42 cm."
+        },
+        {
+         "texto": "R\\$ 112,50",
+         "explica": "45 ÷ 30 = 1,5; área × 1,5 × 1,5 = 2,25. Preço: R\\$ 50 × 2,25 = R\\$ 112,50."
+        },
+        {
+         "texto": "R\\$ 168,75",
+         "explica": "Elevou ao cubo (1,5 × 1,5 × 1,5). Pizza tem altura, mas ninguém paga por ela."
+        }
+       ],
+       "correta": 2,
+       "id": "x2",
+       "nivel": "Intermediário",
+       "rotulo": "formato vestibular"
+      }
+     },
+     {
+      "id": "b116a",
+      "type": "divisor",
+      "data": {
+       "estilo": "ondulado"
+      }
+     },
+     {
+      "id": "b116c",
+      "type": "titulo",
+      "data": {
+       "nivel": 3,
+       "texto": "Exercício 3"
+      }
+     },
+     {
+      "id": "b116b",
+      "type": "interativo",
+      "data": {
+       "componente": "moore/niveis",
+       "versao": "^1",
+       "modo": "desafio",
+       "nivel": "intermediario",
+       "pergunta": "Três pizzas, três metas. Ache o k de cada uma.",
+       "parametros": {
+        "componente": "moore/semelhanca",
+        "niveis": [
+         {
+          "pergunta": "Que k deixa a pizza com 4 vezes mais área?",
+          "parametros": {
+           "figura": {
+            "tipo": "circulo",
+            "raio": 1
+           },
+           "kMin": 0.5,
+           "kMax": 4,
+           "passo": 0.5,
+           "meta": {
+            "grandeza": "area",
+            "vezes": 4
+           },
+           "mensagem": "k = 2: 2² = 4."
+          }
+         },
+         {
+          "pergunta": "E com 9 vezes mais área?",
+          "parametros": {
+           "figura": {
+            "tipo": "circulo",
+            "raio": 1
+           },
+           "kMin": 0.5,
+           "kMax": 4,
+           "passo": 0.5,
+           "meta": {
+            "grandeza": "area",
+            "vezes": 9
+           },
+           "mensagem": "k = 3: 3² = 9."
+          }
+         },
+         {
+          "pergunta": "A gigante tem 2,25 vezes a área da média. Que k é esse?",
+          "parametros": {
+           "figura": {
+            "tipo": "circulo",
+            "raio": 1
+           },
+           "kMin": 0.5,
+           "kMax": 4,
+           "passo": 0.25,
+           "meta": {
+            "grandeza": "area",
+            "vezes": 2.25
+           },
+           "mensagem": "k = 1,5: de 30 para 45 cm."
+          }
+         }
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "p11",
+    "tipo": "conteudo",
+    "fundo": "papel",
+    "revelar": "tudo",
+    "blocos": [
+     {
+      "id": "b117",
+      "type": "titulo",
+      "data": {
+       "nivel": 2,
+       "texto": "Quem fatiou primeiro"
+      }
+     },
+     {
+      "id": "b118",
+      "type": "paragrafo",
+      "data": {
+       "texto": "A ideia de cortar o círculo em pedaços que a gente sabe medir é bem mais velha que o delivery."
+      }
+     },
+     {
+      "id": "b122",
+      "type": "linha",
+      "data": {
+       "quebrar": false,
+       "alinharV": "center",
+       "larguras": [
+        0.8,
+        1.2
+       ],
+       "colunas": [
+        [
+         {
+          "id": "b119",
+          "type": "imagem",
+          "data": {
+           "arquivo": "arquimedes-fetti",
+           "legenda": "Arquimedes pensativo, quadro de Domenico Fetti (1620). Domínio público, Wikimedia Commons."
+          }
+         }
+        ],
+        [
+         {
+          "id": "b120",
+          "type": "titulo",
+          "data": {
+           "nivel": 4,
+           "texto": "Arquimedes de Siracusa"
+          }
+         },
+         {
+          "id": "b121",
+          "type": "paragrafo",
+          "data": {
+           "texto": "Por volta de 250 a.C., na Sicília, ele mostrou que a área do círculo é igual à de um triângulo retângulo: um lado do tamanho do raio, o outro do tamanho da circunferência."
+          }
+         }
+        ]
+       ]
+      }
+     },
+     {
+      "id": "b123",
+      "type": "paragrafo",
+      "data": {
+       "texto": "A conta desse triângulo:"
+      }
+     },
+     {
+      "id": "b124",
+      "type": "latex",
+      "data": {
+       "expr": "\\frac{(2 \\times \\pi \\times r) \\times r}{2} = \\pi \\times r^2",
+       "estilo": "caderno"
+      }
+     },
+     {
+      "id": "b125",
+      "type": "paragrafo",
+      "data": {
+       "texto": "A mesma da nossa pizza. Ele não fez isso sozinho. Usou um método de Eudoxo, matemático de um século antes: cercar a figura com polígonos de cada vez mais lados, por dentro e por fora."
+      }
+     },
+     {
+      "id": "b126",
+      "type": "titulo",
+      "data": {
+       "nivel": 3,
+       "texto": "Cerque o círculo"
+      }
+     },
+     {
+      "id": "b127",
+      "type": "interativo",
+      "data": {
+       "componente": "moore/poligonos-arquimedes",
+       "versao": "^1",
+       "modo": "explorar",
+       "nivel": "intermediario",
+       "pergunta": "Comece no triângulo e vá dobrando os lados, como Arquimedes.",
+       "parametros": {
+        "ladosMin": 3,
+        "ladosMax": 96,
+        "atalhos": [
+         3,
+         6,
+         12,
+         24,
+         96
+        ],
+        "casas": 4
+       },
+       "saidas": {
+        "lados": "arquimedes.lados"
+       }
+      }
+     },
+     {
+      "id": "b128",
+      "type": "pergunta",
+      "data": {
+       "modo": "unica",
+       "enunciado": "Com mais lados, o que acontece com os dois números?",
+       "opcoes": [
+        {
+         "texto": "Os dois crescem",
+         "explica": "Mexa o controle: o de fora diminui."
+        },
+        {
+         "texto": "Eles se aproximam de π",
+         "explica": "Isso. O de dentro sobe, o de fora desce, e π fica preso no meio."
+        },
+        {
+         "texto": "Eles se afastam",
+         "explica": "Mexa até 96 lados e compare."
+        }
+       ],
+       "correta": 1,
+       "id": "poligonos"
+      }
+     },
+     {
+      "id": "b129",
+      "type": "paragrafo",
+      "data": {
+       "texto": "Com 96 lados, Arquimedes calculou que π fica entre 3 + 10/71 e 3 + 1/7, entre 3,1408 e 3,1429. Ele arredondou sempre para o lado seguro, por isso a faixa dele é um pouco mais larga que a do controle acima. Sem calculadora e sem vírgula decimal, que só apareceu muitos séculos depois."
+      }
+     },
+     {
+      "id": "b130",
+      "type": "imagem",
+      "data": {
+       "arquivo": "arquimedes-pi",
+       "legenda": "Polígonos de Arquimedes cercando o círculo, por dentro e por fora. Diagrama de Fredrik e Leszek Krupinski, domínio público, Wikimedia Commons."
+      }
+     },
+     {
+      "id": "b131",
+      "type": "paragrafo",
+      "data": {
+       "texto": "Arquimedes morreu em 212 a.C., quando os romanos tomaram Siracusa. Plutarco, escrevendo uns 300 anos depois, conta mais de uma versão. Na mais famosa, ele estava concentrado num desenho e pediu ao soldado que esperasse o fim do problema. O soldado não esperou. (É relato antigo, sem testemunha confiável. Trate como lenda.)"
+      }
+     },
+     {
+      "id": "b132",
+      "type": "imagem",
+      "data": {
+       "arquivo": "morte-arquimedes-degeorge",
+       "legenda": "A morte de Arquimedes, quadro de Thomas Degeorge (1815). Domínio público, Wikimedia Commons."
+      }
+     },
+     {
+      "id": "b134",
+      "type": "acordeao",
+      "data": {
+       "itens": [
+        {
+         "titulo": "Curiosidade",
+         "blocos": [
+          {
+           "id": "b133",
+           "type": "paragrafo",
+           "data": {
+            "texto": "π tem infinitas casas depois da vírgula, sem nenhum trecho que se repita para sempre. Quem provou isso foi Johann Lambert, em 1761."
+           }
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "p12",
+    "tipo": "conteudo",
+    "fundo": "padrao",
+    "revelar": "tudo",
+    "blocos": [
+     {
+      "id": "b135",
+      "type": "titulo",
+      "data": {
+       "nivel": 2,
+       "texto": "O anúncio"
+      }
+     },
+     {
+      "id": "b136",
+      "type": "imagem",
+      "data": {
+       "arquivo": "anuncio-pizzaria-do-raio",
+       "estilo": "arredondada",
+       "legenda": "Anúncio da Pizzaria do Raio: combo duplo, duas médias por R\\$ 90, \"mais pizza pelo preço de uma gigante!\"."
+      }
+     },
+     {
+      "id": "b137",
+      "type": "pergunta",
+      "data": {
+       "modo": "unica",
+       "enunciado": "O anúncio promete \"mais pizza\". Está certo?",
+       "opcoes": [
+        {
+         "texto": "Sim",
+         "explica": "Mais borda, sim. Mas e o recheio? Volte ao sofá: 177 cm² de diferença."
+        },
+        {
+         "texto": "Não",
+         "explica": "Quase. Em uma medida o combo ganha. Qual?"
+        },
+        {
+         "texto": "Depende",
+         "explica": "Depende. Mais borda, sim: 47 cm a mais. Mais pizza, não: 177 cm² a menos. A pizzaria escolheu a medida que deixava o combo bonito."
+        }
+       ],
+       "correta": 2,
+       "id": "anuncio"
+      }
+     },
+     {
+      "id": "b138",
+      "type": "paragrafo",
+      "data": {
+       "texto": "No fim, pediram uma gigante e uma média. Ela come o recheio, ele come as bordas, e pela primeira vez a divisão foi justa em centímetros e em centímetros quadrados."
+      }
+     },
+     {
+      "id": "b139",
+      "type": "tirinha",
+      "data": {
+       "quadros": [
+        {
+         "cenario": "tom",
+         "personagens": [
+          {
+           "quem": "fernanda",
+           "pose": "fatia"
+          },
+          {
+           "quem": "matheus",
+           "pose": "rindo"
+          }
+         ],
+         "efeitos": [
+          {
+           "tipo": "ono",
+           "texto": "NHAC"
+          },
+          {
+           "tipo": "ono",
+           "texto": "CRAC"
+          }
+         ],
+         "split": [
+          {
+           "lado": "esquerdo",
+           "personagens": [
+            {
+             "quem": "fernanda",
+             "pose": "fatia"
+            }
+           ]
+          },
+          {
+           "lado": "direito",
+           "personagens": [
+            {
+             "quem": "matheus",
+             "pose": "rindo"
+            }
+           ],
+           "objetos": "bordas empilhadas"
+          }
+         ]
+        }
+       ],
+       "sequencia": true
+      }
+     }
+    ]
+   },
+   {
+    "id": "p13",
+    "tipo": "conteudo",
+    "fundo": "padrao",
+    "revelar": "bloco",
+    "blocos": [
+     {
+      "id": "b140",
+      "type": "titulo",
+      "data": {
+       "nivel": 2,
+       "texto": "Entrega"
+      }
+     },
+     {
+      "id": "b141",
+      "type": "tirinha",
+      "data": {
+       "quadros": [
+        {
+         "cenario": "porta",
+         "personagens": [
+          {
+           "quem": "entregador",
+           "pose": "caixa",
+           "x": 120,
+           "escala": 0.52
+          }
+         ],
+         "baloes": [
+          {
+           "quem": "narrador",
+           "texto": "21h52.",
+           "tipo": "narracao"
+          }
+         ],
+         "efeitos": [
+          {
+           "tipo": "ono",
+           "texto": "DING"
+          },
+          {
+           "tipo": "ono",
+           "texto": "DONG"
+          }
+         ],
+         "vazar": true,
+         "forma": "irregular"
+        },
+        {
+         "cenario": "sala",
+         "personagens": [
+          {
+           "quem": "moore",
+           "pose": "dormindo",
+           "x": 112,
+           "escala": 0.26,
+           "animado": "respirar"
+          }
+         ],
+         "baloes": [
+          {
+           "quem": "moore",
+           "texto": "Caixa quente com cheiro de queijo. Podem ficar com a pizza.",
+           "tipo": "pensamento"
+          }
+         ],
+         "efeitos": [
+          {
+           "tipo": "vapor"
+          }
+         ],
+         "objetoFundo": "caixa de pizza aberta na mesa"
+        }
+       ],
+       "sequencia": true
+      }
+     },
+     {
+      "id": "b142",
+      "type": "tirinha",
+      "data": {
+       "quadros": [
+        {
+         "cenario": "sala",
+         "personagens": [
+          {
+           "quem": "fernanda",
+           "pose": "lado"
+          },
+          {
+           "quem": "matheus",
+           "pose": "fatia"
+          }
+         ],
+         "baloes": [
+          {
+           "quem": "matheus",
+           "texto": "E bolo? Um bolo do dobro do tamanho vale quantos bolos?"
+          }
+         ]
+        },
+        {
+         "cenario": "sala",
+         "personagens": [
+          {
+           "quem": "fernanda",
+           "pose": "sorrindo"
+          },
+          {
+           "quem": "matheus",
+           "pose": "fatia-pequena"
+          }
+         ],
+         "baloes": [
+          {
+           "quem": "fernanda",
+           "texto": "Quatro. É a regra."
+          }
+         ]
+        }
+       ],
+       "sequencia": true
+      }
+     },
+     {
+      "id": "b143",
+      "type": "pergunta",
+      "data": {
+       "modo": "unica",
+       "enunciado": "A Fernanda está certa?",
+       "opcoes": [
+        {
+         "texto": "Está: tamanho × 2, área × 4",
+         "explica": "Isso vale para pizza, que é praticamente plana. Olhe o desenho do bolo."
+        },
+        {
+         "texto": "Não: o bolo também tem altura",
+         "explica": "Isso. Na pizza dobram duas medidas (largura e comprimento): 2 × 2 = 4. No bolo dobra também a altura: 2 × 2 × 2 = 8 bolos. A Fernanda usou a regra da área num volume."
+        },
+        {
+         "texto": "Não: vale só 2 bolos",
+         "explica": "Dois seria se só uma medida dobrasse. No bolo dobram todas."
+        }
+       ],
+       "correta": 1,
+       "id": "bolo"
+      }
+     },
+     {
+      "id": "b144",
+      "type": "imagem",
+      "data": {
+       "arquivo": "bolo-1-e-8",
+       "legenda": "1 bolo e o dobro do tamanho: 8 bolos."
+      }
+     },
+     {
+      "id": "b145",
+      "type": "anotacao",
+      "data": {
+       "estilo": "postit",
+       "texto": "Tamanho × k:<br>comprimento × k, área × k²,<br>volume × ... (próxima lição)",
+       "cor": "amarelo"
+      }
+     },
+     {
+      "id": "b146",
+      "type": "paragrafo",
+      "data": {
+       "texto": "Pizza é praticamente uma área: a altura quase não conta. Bolo tem altura, e ela também cresce. Por que isso dá 8, e o que acontece com um bolo três vezes maior, fica para a próxima lição."
+      }
+     },
+     {
+      "id": "b146a",
+      "type": "interativo",
+      "data": {
+       "componente": "moore/semelhanca",
+       "versao": "^1",
+       "modo": "explorar",
+       "nivel": "intermediario",
+       "pergunta": "Um aperitivo da próxima lição: dobre o bolo e conte os bolos pequenos.",
+       "parametros": {
+        "solido": "cilindro",
+        "kMin": 1,
+        "kMax": 3,
+        "passo": 1,
+        "k": 1,
+        "unidade": "cm"
+       }
+      }
+     },
+     {
+      "id": "b147",
+      "type": "tirinha",
+      "data": {
+       "quadros": [
+        {
+         "cenario": "sala",
+         "personagens": [
+          {
+           "quem": "fernanda",
+           "pose": "lado"
+          },
+          {
+           "quem": "matheus",
+           "pose": "celular-sorrindo"
+          }
+         ],
+         "baloes": [
+          {
+           "quem": "matheus",
+           "texto": "Bolo é problema da próxima lição. De sobremesa, pede uma pizza de brigadeiro."
+          }
+         ]
+        },
+        {
+         "cenario": "sala",
+         "personagens": [
+          {
+           "quem": "fernanda",
+           "pose": "celular-cética"
+          },
+          {
+           "quem": "matheus",
+           "pose": "conformado"
+          }
+         ],
+         "baloes": [
+          {
+           "quem": "fernanda",
+           "texto": "Gigante ou duas médias?"
+          }
+         ]
+        },
+        {
+         "cenario": "foco",
+         "personagens": [
+          {
+           "quem": "fernanda",
+           "pose": "rindo"
+          },
+          {
+           "quem": "matheus",
+           "pose": "rindo"
+          }
+         ],
+         "baloes": [
+          {
+           "quem": "fernanda",
+           "texto": "Gigante!",
+           "tipo": "grito"
+          },
+          {
+           "quem": "matheus",
+           "texto": "Gigante!",
+           "tipo": "grito"
+          }
+         ],
+         "efeitos": [
+          {
+           "tipo": "brilho"
+          }
+         ]
+        }
+       ],
+       "sequencia": true
+      }
+     },
+     {
+      "id": "b148",
+      "type": "paragrafo",
+      "data": {
+       "texto": "E assim, como manda a tradição, tudo terminou em pizza."
+      }
+     },
+     {
+      "id": "b149",
+      "type": "anotacao",
+      "data": {
+       "estilo": "fita",
+       "texto": "<ul><li>Área do círculo = π × r² (r = raio, metade do diâmetro).</li><li>Figura ampliada k vezes: comprimentos × k, áreas × k².</li><li>Vale para qualquer figura ampliada sem deformar.</li></ul>",
+       "titulo": "<b>Ficha de consulta</b>"
+      }
+     },
+     {
+      "id": "b150",
+      "type": "titulo",
+      "data": {
+       "nivel": 3,
+       "texto": "Fim da lição 3",
+       "estilo": "selo"
+      }
+     }
+    ]
+   }
+  ],
+  "motor": {
+   "pacote": "moore_motor",
+   "versao": "0.46.7"
+  },
+  "estilo": {
+   "ilustracoes": "rascunho"
+  }
+ }
+}
