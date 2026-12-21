@@ -33,6 +33,15 @@ class _PaginaBlocosState extends State<PaginaBlocos> {
         ];
       }
     }
+    if (tipo == 'pergunta') {
+      // Os exemplos de pergunta ficam na lista de modos do catálogo; só entram os que já existem.
+      final prontos = modosDePergunta.keys.toSet();
+      return [
+        for (final q in (widget.catalogo['perguntas'] as List).cast<Map>())
+          if (prontos.contains(((q['exemplo'] as Map)['data'] as Map)['modo']))
+            {'rotulo': '${q['nome']}', 'bloco': (q['exemplo'] as Map).cast<String, Object?>()},
+      ];
+    }
     return _exemplosExtras[tipo] ?? const [];
   }
 

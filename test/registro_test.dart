@@ -6,10 +6,10 @@ import 'ajuda.dart';
 void main() {
   final r = registroDeBlocosPadrao();
 
-  test('registro padrão tem os 18 blocos da 0.2', () {
+  test('registro padrão tem os 19 blocos da 0.3', () {
     expect(r.todos.map((d) => d.tipo), [
       'paragrafo', 'titulo', 'lista', 'checklist', 'alternante', 'latex', 'anotacao', 'citacao', 'biografia', 'clique', 'acordeao', 'abas', 'flashcard',
-      'imagem', 'linha', 'container', 'divisor', 'interativo',
+      'imagem', 'linha', 'container', 'divisor', 'interativo', 'pergunta',
     ]);
     expect(r.definicao('simulacao')!.tipo, 'interativo');
     expect(r.conhece('tirinha'), isFalse);
@@ -67,7 +67,7 @@ void main() {
     final l = Licao.deJson(lerFixture('pizza-escondida-v2.json'));
     final p = r.validarLicao(l);
     final faltam = {for (final e in p) if (e.mensagem.contains('ainda não existe')) RegExp(r'"(\w+)"').firstMatch(e.mensagem)![1]};
-    expect(faltam, {'tirinha', 'pergunta', 'resolvido', 'formula', 'dicas'});
+    expect(faltam, {'tirinha', 'resolvido', 'formula', 'dicas'});
     expect(p.where((e) => !e.mensagem.contains('ainda não existe')), isEmpty, reason: '$p');
   });
 }

@@ -7,6 +7,7 @@ import '../blocos/interacao/acordeao.dart';
 import '../blocos/interacao/clique.dart';
 import '../blocos/interacao/flashcard.dart';
 import '../blocos/layout/container.dart';
+import '../blocos/perguntas/pergunta.dart';
 import '../blocos/layout/divisor.dart';
 import '../blocos/layout/linha.dart';
 import '../blocos/matematica/latex.dart';
@@ -39,6 +40,7 @@ const blocosPadrao = <DefinicaoDeBloco>[
   DefContainer(),
   DefDivisor(),
   DefInterativo(),
+  DefPergunta(),
 ];
 
 /// Registro com todos os blocos prontos.

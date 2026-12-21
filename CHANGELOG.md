@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.0 - 2026-12-21
+
+Bloco `pergunta` com 9 dos 19 modos (o formato da lição da pizza v2 já funciona inteiro).
+
+- Quadro da pergunta: nível, enunciado em texto ou blocos, Verificar/Continuar, dicas progressivas, tentativas, feedback (`seAcertar`, `seErrar`, `explica` por alternativa), resolução ao fim, `semResposta` com `depois`.
+- Modos: `unica` (layout v/h, embaralhar com semente fixa), `multipla`, `vf`, `numero` (vírgula, tolerância, erros comuns), `texto` (sem acento e caixa), `estimativa` (Deslizante do motor), `enquete`, `escala` (carinhas desenhadas), `aberta` (autoavaliação acertei/quase/errei).
+- Estado: resposta, tentativas e dicas voltam ao reabrir; `id` da pergunta vira a variável `{{id}}`; eventos `respondeu`, `errou` e `abriu-dica`; sons de acerto, erro e dica.
+- `ModoDePergunta` é a interface para os modos que faltam; modo desconhecido vira aviso na validação.
+- `CampoDeResposta`: campo de texto só com widgets (sem material).
+- Carta colecionável redesenhada (moldura em degradê, janela com brilho, estrelas e barras).
+- Faltam: imagem, expressao, lacuna, lacunaOpcoes, arrastar, ordenar, ligar, classificar, clicarImagem, pontoGrafico.
+
 ## 0.2.0 - 2026-12-21
 
 Lista alternante, interação simples e biografia (6 blocos, 18 no total).

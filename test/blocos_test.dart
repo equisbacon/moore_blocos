@@ -10,9 +10,9 @@ void main() {
   final r = registroDeBlocosPadrao();
   final prontos = [for (final e in exemplosDoCatalogo()) if (r.conhece(e.$1)) e];
 
-  test('há exemplos do catálogo para todos os blocos prontos menos o interativo', () {
+  test('há exemplos do catálogo para todos os blocos prontos menos interativo e pergunta (que têm testes próprios)', () {
     final comExemplo = {for (final e in prontos) e.$1};
-    expect(comExemplo, containsAll(r.todos.map((d) => d.tipo).where((t) => t != 'interativo')));
+    expect(comExemplo, containsAll(r.todos.map((d) => d.tipo).where((t) => t != 'interativo' && t != 'pergunta')));
   });
 
   for (final escuro in [false, true]) {
