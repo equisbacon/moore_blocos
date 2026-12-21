@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:moore_motor/moore_motor.dart' show Efeito;
 
+import '../../comum/personagens.dart';
 import '../../licao/ambiente.dart';
 import '../../modelo/valores.dart';
 import '../../registro/definicao.dart';
@@ -488,6 +489,9 @@ class _Escala extends StatefulWidget {
 class _EscalaState extends State<_Escala> {
   int? _sel;
 
+  /// Do pior ao melhor: o Moore bravo, preocupado, entediado, feliz e surpreso de alegria.
+  static const _expressoes = ['bravo', 'preocupado', 'tedio', 'feliz', 'surpreso'];
+
   @override
   void initState() {
     super.initState();
@@ -520,15 +524,15 @@ class _EscalaState extends State<_Escala> {
               child: Column(children: [
                 AnimatedContainer(
                   duration: const Duration(milliseconds: 140),
-                  width: 50,
-                  height: 50,
+                  width: 64,
+                  height: 64,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: _sel == i ? c.roxo.withValues(alpha: .18) : c.cartao,
-                    border: Border.all(color: _sel == i ? c.roxo : c.linha, width: _sel == i ? 2.6 : 1.6),
+                    color: _sel == i ? c.roxo.withValues(alpha: .18) : const Color(0x00000000),
+                    border: Border.all(color: _sel == i ? c.roxo : const Color(0x00000000), width: 2.6),
                   ),
-                  child: CustomPaint(size: Size.square(_sel == i ? 32 : 28), painter: _Carinha(i, _sel == i ? c.roxoTexto : c.suave)),
+                  child: Opacity(opacity: _sel == null || _sel == i ? 1 : .55, child: ImagemDoPersonagem(quem: 'moore', expressao: _expressoes[i], largura: _sel == i ? 60 : 52)),
                 ),
                 const SizedBox(height: 4),
                 Text(nomes[i], textAlign: TextAlign.center, style: TextStyle(fontSize: corpo * .72, color: c.suave)),
@@ -538,36 +542,4 @@ class _EscalaState extends State<_Escala> {
         ),
     ]);
   }
-}
-
-/// Carinha desenhada: [nivel] de 0 (triste) a 4 (muito feliz).
-class _Carinha extends CustomPainter {
-  _Carinha(this.nivel, this.cor);
-  final int nivel;
-  final Color cor;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final r = size.width / 2;
-    final centro = Offset(r, r);
-    final linha = Paint()
-      ..color = cor
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = size.width * .075
-      ..strokeCap = StrokeCap.round;
-    canvas.drawCircle(centro, r - linha.strokeWidth / 2, linha);
-    final olho = Paint()..color = cor;
-    canvas.drawCircle(Offset(r * .68, r * .78), size.width * .06, olho);
-    canvas.drawCircle(Offset(r * 1.32, r * .78), size.width * .06, olho);
-    // Boca: curva cuja flecha vai de -0,45 (triste) a +0,45 (sorriso).
-    final curva = (nivel - 2) * .22;
-    final y = r * 1.4;
-    final boca = Path()
-      ..moveTo(r * .62, y)
-      ..quadraticBezierTo(r, y + size.width * curva * 2, r * 1.38, y);
-    canvas.drawPath(boca, linha);
-  }
-
-  @override
-  bool shouldRepaint(_Carinha o) => o.nivel != nivel || o.cor != cor;
 }
