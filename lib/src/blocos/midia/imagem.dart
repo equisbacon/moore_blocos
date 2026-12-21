@@ -1,9 +1,10 @@
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
-import 'package:moore_motor/moore_motor.dart' show CaixaRascunho, CirculoRascunho;
+import 'package:moore_motor/moore_motor.dart' show CirculoRascunho;
 
 import '../../comum/arquivos.dart';
+import '../../comum/contorno_mao.dart';
 import '../../comum/moldura.dart';
 import '../../modelo/bloco.dart';
 import '../../modelo/valores.dart';
@@ -153,7 +154,7 @@ class Imagem extends StatelessWidget {
         if (mao) {
           quadro = Stack(children: [
             quadro,
-            Positioned.fill(child: IgnorePointer(child: CaixaRascunho(cor: c.linha, raio: 22, traco: 2, semente: semente))),
+            Positioned.fill(child: ContornoMao(cor: c.linha, raio: 22, traco: 2, semente: semente)),
           ]);
         }
     }

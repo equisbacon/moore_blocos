@@ -19,6 +19,7 @@ export 'src/blocos/texto/paragrafo.dart';
 export 'src/blocos/texto/titulo.dart';
 export 'src/comum/arquivos.dart';
 export 'src/comum/balao.dart';
+export 'src/comum/contorno_mao.dart';
 export 'src/comum/moldura.dart';
 export 'src/comum/pata.dart';
 export 'src/comum/personagens.dart';

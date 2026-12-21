@@ -109,11 +109,19 @@ class Bloco {
 
   factory Bloco.deJson(Object? json) {
     final j = lerMapa(json);
+    final dados = lerMapa(j['data'] ?? j['dados']);
+    var tunes = Tunes.deJson(j['tunes']);
+    // `traco` também vale como parâmetro do bloco (data.traco), em qualquer
+    // tipo; o tune, quando existe, tem prioridade.
+    final tracoDoBloco = lerTexto(dados['traco']);
+    if (tunes.traco == null && (tracoDoBloco == 'mao' || tracoDoBloco == 'limpo')) {
+      tunes = Tunes.deJson({...tunes.toJson(), 'traco': tracoDoBloco});
+    }
     return Bloco(
       id: lerTexto(j['id']) ?? '',
       tipo: lerTexto(j['type'] ?? j['tipo']) ?? '',
-      dados: lerMapa(j['data'] ?? j['dados']),
-      tunes: Tunes.deJson(j['tunes']),
+      dados: dados,
+      tunes: tunes,
       json: j,
     );
   }

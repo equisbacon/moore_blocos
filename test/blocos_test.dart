@@ -63,6 +63,18 @@ void main() {
     expect(find.byType(CaixaRascunho), findsNothing);
     await t.pumpWidget(montar(bloco({...json, 'tunes': {'traco': 'mao'}}), rascunho: false));
     expect(find.byType(CaixaRascunho), findsOneWidget);
+    // traco também vale como parâmetro do próprio bloco.
+    await t.pumpWidget(montar(bloco({'id': 'n', 'type': 'anotacao', 'data': {'estilo': 'dica', 'texto': 'x', 'traco': 'mao'}}), rascunho: false));
+    expect(find.byType(CaixaRascunho), findsOneWidget);
+    await t.pumpWidget(montar(bloco({'id': 'n', 'type': 'anotacao', 'data': {'estilo': 'dica', 'texto': 'x', 'traco': 'limpo'}})));
+    expect(find.byType(CaixaRascunho), findsNothing);
+  });
+
+  testWidgets('imagem arredondada em traço de mão usa o contorno amostrado de perto', (t) async {
+    await t.pumpWidget(montar(bloco({'id': 'i', 'type': 'imagem', 'data': {'url': 'svg:sky', 'estilo': 'arredondada'}})));
+    expect(find.byType(ContornoMao), findsOneWidget);
+    await t.pumpWidget(montar(bloco({'id': 'i', 'type': 'imagem', 'data': {'url': 'svg:sky', 'estilo': 'arredondada', 'traco': 'limpo'}})));
+    expect(find.byType(ContornoMao), findsNothing);
   });
 
   testWidgets('checklist marca, salva e avisa ao completar', (t) async {
