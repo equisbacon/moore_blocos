@@ -6,6 +6,7 @@ import 'package:moore_motor/moore_motor.dart' show CaixaRascunho;
 import 'ajuda.dart';
 
 void main() {
+  testesDaInteracao();
   final r = registroDeBlocosPadrao();
   final prontos = [for (final e in exemplosDoCatalogo()) if (r.conhece(e.$1)) e];
 
@@ -137,5 +138,67 @@ void main() {
     await t.pump(const Duration(milliseconds: 500));
     semErros(t, 'simulacao');
     expect(find.byType(InterativoDoBloco), findsOneWidget);
+  });
+}
+
+void testesDaInteracao() {
+  testWidgets('acordeão abre e fecha; spoiler esconde até tocar', (t) async {
+    await t.pumpWidget(montar(bloco({
+      'id': 'ac',
+      'type': 'acordeao',
+      'data': {
+        'estilo': 'spoiler',
+        'itens': [
+          {'titulo': 'Quem ganhou?', 'blocos': [{'type': 'paragrafo', 'data': {'texto': 'A Fernanda.'}}]},
+        ],
+      },
+    })));
+    expect(find.text('toque para revelar'), findsOneWidget);
+    expect(find.textContaining('A Fernanda.', findRichText: true), findsNothing);
+    await t.tap(find.text('Quem ganhou?'));
+    await t.pumpAndSettle();
+    expect(find.textContaining('A Fernanda.', findRichText: true), findsOneWidget);
+    await t.tap(find.text('Quem ganhou?'));
+    await t.pumpAndSettle();
+    expect(find.textContaining('A Fernanda.', findRichText: true), findsNothing);
+  });
+
+  testWidgets('abas trocam o conteúdo', (t) async {
+    await t.pumpWidget(montar(bloco({
+      'id': 'ab',
+      'type': 'abas',
+      'data': {
+        'abas': [
+          {'titulo': 'Básico', 'blocos': [{'type': 'paragrafo', 'data': {'texto': 'Cabe 4 vezes.'}}]},
+          {'titulo': 'Avançado', 'blocos': [{'type': 'paragrafo', 'data': {'texto': 'Área vezes k ao quadrado.'}}]},
+        ],
+      },
+    })));
+    expect(find.textContaining('Cabe 4', findRichText: true), findsOneWidget);
+    await t.tap(find.text('Avançado'));
+    await t.pumpAndSettle();
+    expect(find.textContaining('Área vezes', findRichText: true), findsOneWidget);
+    expect(find.textContaining('Cabe 4', findRichText: true), findsNothing);
+  });
+
+  testWidgets('flashcard vira ao tocar', (t) async {
+    await t.pumpWidget(montar(bloco({'id': 'fc', 'type': 'flashcard', 'data': {'frente': 'Hipotenusa', 'verso': 'O maior lado.'}})));
+    expect(find.textContaining('Hipotenusa', findRichText: true), findsOneWidget);
+    await t.tap(find.textContaining('Hipotenusa', findRichText: true));
+    await t.pumpAndSettle();
+    expect(find.textContaining('O maior lado.', findRichText: true), findsOneWidget);
+    expect(find.textContaining('Hipotenusa', findRichText: true), findsNothing);
+  });
+
+  testWidgets('botão com balão abre o conteúdo', (t) async {
+    await t.pumpWidget(montar(bloco({
+      'id': 'cl',
+      'type': 'clique',
+      'data': {'botao': 'Por quê?', 'depois': 'veja', 'blocos': [{'type': 'paragrafo', 'data': {'texto': 'Porque sim.'}}]},
+    })));
+    expect(find.textContaining('Porque sim', findRichText: true), findsNothing);
+    await t.tap(find.text('Por quê?'));
+    await t.pumpAndSettle();
+    expect(find.textContaining('Porque sim', findRichText: true), findsOneWidget);
   });
 }

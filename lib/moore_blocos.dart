@@ -7,12 +7,18 @@ library;
 
 export 'src/blocos/atividades/interativo.dart';
 export 'src/blocos/destaques/anotacao.dart';
+export 'src/blocos/destaques/biografia.dart';
 export 'src/blocos/destaques/citacao.dart';
+export 'src/blocos/interacao/abas.dart';
+export 'src/blocos/interacao/acordeao.dart';
+export 'src/blocos/interacao/clique.dart';
+export 'src/blocos/interacao/flashcard.dart';
 export 'src/blocos/layout/container.dart';
 export 'src/blocos/layout/divisor.dart';
 export 'src/blocos/layout/linha.dart';
 export 'src/blocos/matematica/latex.dart';
 export 'src/blocos/midia/imagem.dart';
+export 'src/blocos/texto/alternante.dart';
 export 'src/blocos/texto/checklist.dart';
 export 'src/blocos/texto/lista.dart';
 export 'src/blocos/texto/paragrafo.dart';

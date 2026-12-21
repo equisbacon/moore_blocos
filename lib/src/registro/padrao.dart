@@ -1,11 +1,17 @@
 import '../blocos/atividades/interativo.dart';
 import '../blocos/destaques/anotacao.dart';
+import '../blocos/destaques/biografia.dart';
 import '../blocos/destaques/citacao.dart';
+import '../blocos/interacao/abas.dart';
+import '../blocos/interacao/acordeao.dart';
+import '../blocos/interacao/clique.dart';
+import '../blocos/interacao/flashcard.dart';
 import '../blocos/layout/container.dart';
 import '../blocos/layout/divisor.dart';
 import '../blocos/layout/linha.dart';
 import '../blocos/matematica/latex.dart';
 import '../blocos/midia/imagem.dart';
+import '../blocos/texto/alternante.dart';
 import '../blocos/texto/checklist.dart';
 import '../blocos/texto/lista.dart';
 import '../blocos/texto/paragrafo.dart';
@@ -19,9 +25,15 @@ const blocosPadrao = <DefinicaoDeBloco>[
   DefTitulo(),
   DefLista(),
   DefChecklist(),
+  DefAlternante(),
   DefLatex(),
   DefAnotacao(),
   DefCitacao(),
+  DefBiografia(),
+  DefClique(),
+  DefAcordeao(),
+  DefAbas(),
+  DefFlashcard(),
   DefImagem(),
   DefLinha(),
   DefContainer(),

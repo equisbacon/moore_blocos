@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.0 - 2026-12-21
+
+Lista alternante, interação simples e biografia (6 blocos, 18 no total).
+
+- `alternante`: linha do tempo ou ícones, zigue-zague em telas largas e um lado só no celular.
+- `acordeao` (padrão e spoiler), `abas`, `flashcard` (vira em 3D, sem girar com "reduzir movimento"), `clique` (botão que abre o balão logo abaixo, sem overlay).
+- `biografia` em três estilos: cartão, perfil de rede social e carta colecionável (raridade e atributos).
+- Os blocos dentro de itens e abas entram na validação da lição.
+- Sons de alternar nos toques; estado aberto/virado não é salvo (volta fechado).
+
 ## 0.1.0 - 2026-12-21
 
 Fundação do pacote e a página de conteúdo.
