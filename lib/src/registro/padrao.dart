@@ -16,6 +16,9 @@ import '../blocos/texto/alternante.dart';
 import '../blocos/texto/checklist.dart';
 import '../blocos/texto/lista.dart';
 import '../blocos/texto/paragrafo.dart';
+import '../blocos/dados/grafico.dart';
+import '../blocos/dados/numero.dart';
+import '../blocos/dados/tabela.dart';
 import '../blocos/quadrinhos/animacao.dart';
 import '../blocos/quadrinhos/personagem.dart';
 import '../blocos/quadrinhos/tirinha.dart';
@@ -47,6 +50,9 @@ const blocosPadrao = <DefinicaoDeBloco>[
   DefTirinha(),
   DefPersonagem(),
   DefAnimacao(),
+  DefTabela(),
+  DefNumero(),
+  DefGrafico(),
 ];
 
 /// Registro com todos os blocos prontos.

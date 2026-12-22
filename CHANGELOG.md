@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.0 - 2026-12-22
+
+Dados: `tabela`, `numero` e `grafico` (24 dos 42 blocos).
+
+- `tabela`: estilos simples, listrada, caderno (traço de mão, linha vermelha) e compara (true/false viram sim/não coloridos), `destacar`, rolagem lateral quando há muitas colunas.
+- `numero`: contagem animada até o valor, `casas`, `prefixo`, `sufixo`; respeita "reduzir movimento".
+- `grafico`: 10 tipos (linha, area, barras, barrasH, empilhadas, pizza, rosca, dispersao, radar, histograma) e 4 estilos (limpo, caderno, quadro, xkcd), tudo desenhado em CustomPainter. Dica ao tocar ou arrastar (linha de referência nos gráficos de linha), legenda, "Ver como tabela", anotações com seta, tendência, `inicioEmZero` (marca "eixo cortado"), histograma por `valores` e `faixas`.
+- `formatarNumero`: números em pt-BR (vírgula decimal, ponto de milhar).
+
 ## 0.4.0 - 2026-12-21
 
 Quadrinhos e personagens: 21 dos 42 blocos do catálogo.

@@ -6,13 +6,13 @@ import 'ajuda.dart';
 void main() {
   final r = registroDeBlocosPadrao();
 
-  test('registro padrão tem os 22 blocos da 0.4', () {
+  test('registro padrão tem os 25 blocos da 0.5', () {
     expect(r.todos.map((d) => d.tipo), [
       'paragrafo', 'titulo', 'lista', 'checklist', 'alternante', 'latex', 'anotacao', 'citacao', 'biografia', 'clique', 'acordeao', 'abas', 'flashcard',
-      'imagem', 'linha', 'container', 'divisor', 'interativo', 'pergunta', 'tirinha', 'personagem', 'animacao',
+      'imagem', 'linha', 'container', 'divisor', 'interativo', 'pergunta', 'tirinha', 'personagem', 'animacao', 'tabela', 'numero', 'grafico',
     ]);
     expect(r.definicao('simulacao')!.tipo, 'interativo');
-    expect(r.conhece('tabela'), isFalse);
+    expect(r.conhece('formula'), isFalse);
   });
 
   test('cada parâmetro do catálogo existe na definição do bloco', () {
@@ -48,7 +48,7 @@ void main() {
         'data': {
           'preset': 'neon',
           'blocos': [
-            {'type': 'tabela', 'data': {}},
+            {'type': 'formula', 'data': {}},
             {'type': 'titulo', 'data': {'estilo': 'gritado'}, 'tunes': {'sombra': 'longa', 'piscar': true}},
           ],
         },
@@ -57,7 +57,7 @@ void main() {
     );
     final textos = p.map((e) => e.toString()).toList();
     expect(textos, contains(startsWith('p1.x.preset')));
-    expect(textos.any((t) => t.contains('"tabela" ainda não existe')), isTrue);
+    expect(textos.any((t) => t.contains('"formula" ainda não existe')), isTrue);
     expect(textos, contains(startsWith('p1.x[1].estilo')));
     expect(textos, contains(startsWith('p1.x[1].tunes.sombra')));
     expect(textos, contains(startsWith('p1.x[1].tunes.piscar')));

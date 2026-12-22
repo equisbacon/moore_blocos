@@ -37,8 +37,8 @@ void main() {
   });
 
   testWidgets('bloco desconhecido vira aviso, sem quebrar', (t) async {
-    await t.pumpWidget(montar(bloco({'type': 'tabela', 'data': {}})));
-    expect(find.textContaining('"tabela" ainda não existe'), findsOneWidget);
+    await t.pumpWidget(montar(bloco({'type': 'formula', 'data': {}})));
+    expect(find.textContaining('"formula" ainda não existe'), findsOneWidget);
   });
 
   testWidgets('tunes: giro, largura, alinhar, opacidade e fundo', (t) async {
@@ -244,5 +244,97 @@ void testesDaInteracao() {
     await t.tap(find.byType(PersonagemInterativo));
     await t.pump(const Duration(milliseconds: 300));
     expect(find.textContaining('Que foi?'), findsOneWidget);
+  });
+
+  testWidgets('número grande conta até o valor final com vírgula e sufixo', (t) async {
+    await t.pumpWidget(montar(bloco({
+      'id': 'n',
+      'type': 'numero',
+      'data': {
+        'itens': [
+          {'valor': 1590, 'rotulo': 'cm²'},
+          {'valor': 12.5, 'casas': 1, 'sufixo': '%', 'rotulo': 'a mais'},
+        ],
+      },
+    })));
+    await t.pump(const Duration(milliseconds: 100));
+    expect(find.text('1.590'), findsNothing);
+    await t.pump(const Duration(seconds: 2));
+    expect(find.text('1.590'), findsOneWidget);
+    expect(find.text('12,5%'), findsOneWidget);
+  });
+
+  testWidgets('tabela: comparação vira sim/não e todos os estilos desenham', (t) async {
+    for (final estilo in ['simples', 'listrada', 'caderno', 'compara']) {
+      await t.pumpWidget(montar(bloco({
+        'id': 'tb$estilo',
+        'type': 'tabela',
+        'data': {
+          'estilo': estilo,
+          'cabecalho': ['', 'A', 'B'],
+          'linhas': [
+            ['x', true, false],
+            ['y', false, true],
+          ],
+          'destacar': [1],
+        },
+      })));
+      await t.pump();
+      semErros(t, 'tabela $estilo');
+      expect(find.text('sim'), findsNWidgets(2), reason: estilo);
+    }
+  });
+
+  testWidgets('gráfico: todos os tipos e estilos desenham, tocar mostra dica e a tabela abre', (t) async {
+    const pizza = [['A', 6], ['B', 3], ['C', 1]];
+    for (final tipo in tiposDeGrafico) {
+      for (final estilo in estilosDeGrafico) {
+        await t.pumpWidget(montar(bloco({
+          'id': 'g$tipo$estilo',
+          'type': 'grafico',
+          'data': {
+            'tipo': tipo,
+            'estilo': estilo,
+            'titulo': 'T',
+            'eixoX': 'x',
+            'eixoY': 'y',
+            'unidade': 'u',
+            'tendencia': true,
+            'series': tipo == 'histograma'
+                ? []
+                : [
+                    {'nome': 'S1', 'pontos': tipo == 'pizza' || tipo == 'rosca' ? pizza : [['A', 6], ['B', 3], ['C', 1], ['D', 4]]},
+                    if (tipo != 'pizza' && tipo != 'rosca') {'nome': 'S2', 'pontos': [['A', 2], ['B', 5], ['C', 2], ['D', 3]]},
+                  ],
+            if (tipo == 'histograma') 'valores': [1, 2, 2, 3, 3, 3, 4, 4, 5],
+            'anotacoes': [
+              {'x': 'B', 'y': 3, 'texto': 'nota'},
+            ],
+          },
+        }), tamanho: const Size(360, 900)));
+        await t.pump();
+        semErros(t, '$tipo/$estilo');
+      }
+    }
+    // Dispersão e linha com x numérico.
+    await t.pumpWidget(montar(bloco({
+      'id': 'gn',
+      'type': 'grafico',
+      'data': {
+        'tipo': 'linha',
+        'series': [
+          {'nome': 'a', 'pontos': [[0, 0], [1, 2], [2, 4]]},
+          {'nome': 'b', 'pontos': [[0, 1], [1, 1], [2, 3]]},
+        ],
+      },
+    }), tamanho: const Size(360, 900)));
+    await t.pump();
+    await t.tapAt(t.getCenter(find.byType(Grafico)));
+    await t.pump();
+    semErros(t, 'toque');
+    await t.tap(find.textContaining('Ver como tabela'));
+    await t.pump();
+    expect(find.text('b'), findsWidgets);
+    semErros(t, 'tabela do gráfico');
   });
 }
