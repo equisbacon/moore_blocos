@@ -5,6 +5,7 @@ import 'package:moore_motor/moore_motor.dart' show CirculoRascunho;
 
 import '../../comum/arquivos.dart';
 import '../../comum/contorno_mao.dart';
+import '../../comum/ilustracoes.dart';
 import '../../comum/moldura.dart';
 import '../../modelo/bloco.dart';
 import '../../modelo/valores.dart';
@@ -39,7 +40,7 @@ class DefImagem extends DefinicaoDeBloco {
     final svg = b['svg'];
     return Imagem(
       arquivo: lerTexto(b['arquivo'] ?? b['foto'] ?? b['url']),
-      svg: svg is List && svg.isNotEmpty ? '${svg.first}' : lerTexto(svg),
+      svg: svg,
       estilo: lerTexto(b['estilo']) ?? 'redonda',
       legenda: lerTexto(b['legenda']),
       largura: Medida.ler(b['largura']),
@@ -57,7 +58,7 @@ class Imagem extends StatelessWidget {
 
   /// Nome de uma ilustração do catálogo (ainda sem desenho no pacote:
   /// aparece o espaço reservado com o nome).
-  final String? svg;
+  final Object? svg;
   final String estilo;
   final String? legenda;
   final Medida? largura;
@@ -70,15 +71,18 @@ class Imagem extends StatelessWidget {
     final c = TemaBlocos.coresDe(context);
     final mao = TracoDoBloco.de(context);
     final corpo = DefaultTextStyle.of(context).style.fontSize ?? 17;
-    final img = imagemDe(context, arquivo ?? (svg == null ? null : 'svg:$svg'));
-    Widget foto = img == null
-        ? ImagemReservada(nome: svg ?? arquivo ?? 'imagem', proporcao: proporcao ?? (estilo == 'circulo' ? 1 : 4 / 3))
+    final nomeSvg = svg is List && (svg as List).isNotEmpty ? '${(svg as List).first}' : (svg is String ? svg as String : null);
+    final ilustracao = arquivo == null ? ilustracaoDoCatalogo(svg) : null;
+    final img = ilustracao != null ? null : imagemDe(context, arquivo ?? (nomeSvg == null ? null : 'svg:$nomeSvg'));
+    Widget foto = ilustracao ??
+        (img == null
+        ? ImagemReservada(nome: nomeSvg ?? arquivo ?? 'imagem', proporcao: proporcao ?? (estilo == 'circulo' ? 1 : 4 / 3))
         : Image(
             image: img,
             fit: estilo == 'circulo' ? BoxFit.cover : BoxFit.fitWidth,
             semanticLabel: alt ?? legenda,
             errorBuilder: (context, e, s) => ImagemReservada(nome: arquivo ?? 'imagem', proporcao: proporcao ?? 4 / 3),
-          );
+          ));
     if (estilo == 'circulo') foto = AspectRatio(aspectRatio: 1, child: foto);
     if (estilo == 'antiga') foto = ColorFiltered(colorFilter: filtroSepia, child: foto);
 

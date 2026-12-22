@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 
 import '../../comum/arquivos.dart';
+import '../../comum/icones.dart';
 import '../../comum/moldura.dart';
 import '../../modelo/bloco.dart';
 import '../../modelo/valores.dart';
@@ -123,7 +124,7 @@ class _AnimacaoState extends State<Animacao> {
             if (total > 1)
               Padding(
                 padding: const EdgeInsets.all(2),
-                child: Text(_toca ? 'II' : '▶', style: FonteBloco.titulo.estilo(tamanho: corpo * .8, cor: c.suave, peso: FontWeight.w700)),
+                child: IconeDesenhado(_toca ? TipoDeIcone.pausa : TipoDeIcone.play, cor: c.suave, tamanho: corpo * .9),
               ),
           ]),
         ),

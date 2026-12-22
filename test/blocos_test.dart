@@ -37,8 +37,8 @@ void main() {
   });
 
   testWidgets('bloco desconhecido vira aviso, sem quebrar', (t) async {
-    await t.pumpWidget(montar(bloco({'type': 'formula', 'data': {}})));
-    expect(find.textContaining('"formula" ainda não existe'), findsOneWidget);
+    await t.pumpWidget(montar(bloco({'type': 'resolvido', 'data': {}})));
+    expect(find.textContaining('"resolvido" ainda não existe'), findsOneWidget);
   });
 
   testWidgets('tunes: giro, largura, alinhar, opacidade e fundo', (t) async {
@@ -336,5 +336,128 @@ void testesDaInteracao() {
     await t.pump();
     expect(find.text('b'), findsWidgets);
     semErros(t, 'tabela do gráfico');
+  });
+
+  testWidgets('fórmula anotada: tocar numa parte mostra a explicação', (t) async {
+    await t.pumpWidget(montar(bloco({
+      'id': 'f',
+      'type': 'formula',
+      'data': {
+        'estilo': 'setas',
+        'partes': [
+          {'tex': 'A', 'rotulo': 'área', 'cor': '#8A53FF', 'explica': 'Quanto de pizza tem.'},
+          {'tex': '='},
+          {'tex': 'r^2', 'rotulo': 'raio ao quadrado', 'explica': 'Dobrou o raio?'},
+        ],
+      },
+    })));
+    await t.pump();
+    expect(find.text('Quanto de pizza tem.'), findsNothing);
+    await t.tap(find.text('área'));
+    await t.pump(const Duration(milliseconds: 300));
+    expect(find.text('Quanto de pizza tem.'), findsOneWidget);
+    semErros(t, 'formula');
+  });
+
+  testWidgets('hotspots: tocar no ponto abre o texto, nos dois modos', (t) async {
+    for (final exibir in ['abaixo', 'flutuante']) {
+      await t.pumpWidget(montar(bloco({
+        'id': 'h$exibir',
+        'type': 'hotspots',
+        'data': {
+          'svg': 'tri',
+          'exibir': exibir,
+          'pontos': [
+            {'x': 50, 'y': 50, 'titulo': 'Hipotenusa', 'texto': 'O lado comprido.'},
+            {'x': 50, 'y': 80, 'titulo': 'Cateto', 'texto': 'Um dos dois lados.'},
+          ],
+        },
+      })));
+      await t.pump();
+      await t.tap(find.text('1'));
+      await t.pump(const Duration(milliseconds: 300));
+      expect(find.text('O lado comprido.'), findsOneWidget, reason: exibir);
+      semErros(t, 'hotspots $exibir');
+    }
+  });
+
+  testWidgets('vídeo simulado: toca, para na pergunta e continua depois de responder', (t) async {
+    await t.pumpWidget(montar(bloco({
+      'id': 'v',
+      'type': 'video',
+      'data': {
+        'capa': 'sky',
+        'duracao': 10,
+        'legendas': [{'em': 0, 'texto': 'Primeira legenda'}],
+        'pausas': [
+          {'em': 2, 'pergunta': 'A Lua tem luz própria?', 'opcoes': ['Sim', 'Não'], 'correta': 1, 'seAcertar': 'Isso.', 'seErrar': 'Quase.'},
+        ],
+      },
+    })));
+    await t.pump();
+    await t.tap(find.byType(IconeDesenhado).first);
+    await t.pump(const Duration(milliseconds: 100));
+    await t.pump(const Duration(milliseconds: 2400));
+    expect(find.text('A Lua tem luz própria?'), findsOneWidget);
+    await t.tap(find.text('Não'));
+    await t.pump();
+    expect(find.text('Isso.'), findsOneWidget);
+    await t.tap(find.text('Continuar'));
+    await t.pump();
+    expect(find.text('A Lua tem luz própria?'), findsNothing);
+    // desmonta com o relógio ainda correndo: não pode sobrar timer
+    await t.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('áudio simulado: transcrição acompanha o tempo e a velocidade muda', (t) async {
+    await t.pumpWidget(montar(bloco({
+      'id': 'a',
+      'type': 'audio',
+      'data': {
+        'programa': 'Papo',
+        'titulo': 'Título',
+        'duracao': 20,
+        'transcricao': [
+          {'em': 0, 'quem': 'fernanda', 'texto': 'Fala um.'},
+          {'em': 5, 'quem': 'matheus', 'texto': 'Fala dois.'},
+        ],
+      },
+    })));
+    await t.pump();
+    await t.tap(find.text('2x'));
+    await t.tap(find.byType(IconeDesenhado).first);
+    await t.pump(const Duration(milliseconds: 100));
+    for (var i = 0; i < 30; i++) {
+      await t.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.textContaining('Fala dois.'), findsOneWidget);
+    await t.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('agamotto e antes/depois respondem ao toque', (t) async {
+    await t.pumpWidget(montar(bloco({
+      'id': 'ag',
+      'type': 'agamotto',
+      'data': {
+        'passos': [
+          {'svg': ['slices', 4], 'rotulo': '4', 'texto': 'Quatro fatias.'},
+          {'svg': ['slices', 8], 'rotulo': '8', 'texto': 'Oito fatias.'},
+        ],
+      },
+    })));
+    await t.pump();
+    expect(find.text('Quatro fatias.'), findsOneWidget);
+    await t.tap(find.text('8'));
+    await t.pump(const Duration(milliseconds: 400));
+    expect(find.text('Oito fatias.'), findsOneWidget);
+    await t.pumpWidget(montar(bloco({
+      'id': 'ad',
+      'type': 'antesDepois',
+      'data': {'antes': ['sky', 1], 'depois': ['sky', 0], 'rotuloAntes': 'noite', 'rotuloDepois': 'dia'},
+    })));
+    await t.pump();
+    await t.dragFrom(t.getCenter(find.byType(AntesDepois)), const Offset(80, 0));
+    await t.pump();
+    semErros(t, 'antesDepois');
   });
 }

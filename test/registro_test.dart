@@ -6,13 +6,13 @@ import 'ajuda.dart';
 void main() {
   final r = registroDeBlocosPadrao();
 
-  test('registro padrão tem os 25 blocos da 0.5', () {
+  test('registro padrão tem os 32 blocos da 0.6', () {
     expect(r.todos.map((d) => d.tipo), [
       'paragrafo', 'titulo', 'lista', 'checklist', 'alternante', 'latex', 'anotacao', 'citacao', 'biografia', 'clique', 'acordeao', 'abas', 'flashcard',
-      'imagem', 'linha', 'container', 'divisor', 'interativo', 'pergunta', 'tirinha', 'personagem', 'animacao', 'tabela', 'numero', 'grafico',
+      'imagem', 'linha', 'container', 'divisor', 'interativo', 'pergunta', 'tirinha', 'personagem', 'animacao', 'tabela', 'numero', 'grafico', 'formula', 'seta', 'hotspots', 'antesDepois', 'agamotto', 'video', 'audio',
     ]);
     expect(r.definicao('simulacao')!.tipo, 'interativo');
-    expect(r.conhece('formula'), isFalse);
+    expect(r.conhece('resolvido'), isFalse);
   });
 
   test('cada parâmetro do catálogo existe na definição do bloco', () {
@@ -48,7 +48,7 @@ void main() {
         'data': {
           'preset': 'neon',
           'blocos': [
-            {'type': 'formula', 'data': {}},
+            {'type': 'resolvido', 'data': {}},
             {'type': 'titulo', 'data': {'estilo': 'gritado'}, 'tunes': {'sombra': 'longa', 'piscar': true}},
           ],
         },
@@ -57,7 +57,7 @@ void main() {
     );
     final textos = p.map((e) => e.toString()).toList();
     expect(textos, contains(startsWith('p1.x.preset')));
-    expect(textos.any((t) => t.contains('"formula" ainda não existe')), isTrue);
+    expect(textos.any((t) => t.contains('"resolvido" ainda não existe')), isTrue);
     expect(textos, contains(startsWith('p1.x[1].estilo')));
     expect(textos, contains(startsWith('p1.x[1].tunes.sombra')));
     expect(textos, contains(startsWith('p1.x[1].tunes.piscar')));
@@ -68,7 +68,7 @@ void main() {
     final l = Licao.deJson(lerFixture('pizza-escondida-v2.json'));
     final p = r.validarLicao(l);
     final faltam = {for (final e in p) if (e.mensagem.contains('ainda não existe')) RegExp(r'"(\w+)"').firstMatch(e.mensagem)![1]};
-    expect(faltam, {'resolvido', 'formula', 'dicas'});
+    expect(faltam, {'resolvido', 'dicas'});
     expect(p.where((e) => !e.mensagem.contains('ainda não existe')), isEmpty, reason: '$p');
   });
 }

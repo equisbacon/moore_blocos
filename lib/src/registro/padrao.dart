@@ -19,6 +19,13 @@ import '../blocos/texto/paragrafo.dart';
 import '../blocos/dados/grafico.dart';
 import '../blocos/dados/numero.dart';
 import '../blocos/dados/tabela.dart';
+import '../blocos/layout/seta.dart';
+import '../blocos/matematica/formula.dart';
+import '../blocos/midia/agamotto.dart';
+import '../blocos/midia/antes_depois.dart';
+import '../blocos/midia/audio.dart';
+import '../blocos/midia/hotspots.dart';
+import '../blocos/midia/video.dart';
 import '../blocos/quadrinhos/animacao.dart';
 import '../blocos/quadrinhos/personagem.dart';
 import '../blocos/quadrinhos/tirinha.dart';
@@ -53,6 +60,13 @@ const blocosPadrao = <DefinicaoDeBloco>[
   DefTabela(),
   DefNumero(),
   DefGrafico(),
+  DefFormula(),
+  DefSeta(),
+  DefHotspots(),
+  DefAntesDepois(),
+  DefAgamotto(),
+  DefVideo(),
+  DefAudio(),
 ];
 
 /// Registro com todos os blocos prontos.

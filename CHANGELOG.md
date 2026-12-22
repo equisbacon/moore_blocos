@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.6.0 - 2026-12-22
+
+Mídia e fórmulas: `formula`, `seta`, `hotspots`, `antesDepois`, `agamotto`, `video`, `audio` (32 dos 42 blocos).
+
+- `formula`: partes com cor, rótulo e explicação ao tocar; estilos `toque`, `setas` (seta curva por parte) e `chamadas` (etiqueta com seta); `papel: caderno` com fonte de mão.
+- `seta`: modo `entre` (reta, curva ou dupla) e modo `mapa` (nós numa grade de 3 colunas, ligações com rótulo, tracejado, curva, seta dupla e cor).
+- `hotspots`: pontos numerados sobre a imagem, texto abaixo ou flutuante.
+- `antesDepois`: divisória arrastável com rótulos; `agamotto`: controle por passos com imagem e texto.
+- `video` e `audio`: sem arquivo de mídia, simulam a linha do tempo (legendas, pausas com pergunta, transcrição que acompanha, velocidades). Reprodução real fica para o app.
+- Ilustrações do catálogo desenhadas no pacote (`pizza`, `slices`, `tri`, `sky`, `plane`, `apple`, `shape`, `phoneShot`), também usadas pelo bloco `imagem` (`svg`).
+- `IconeDesenhado`: play, pausa, repetir e setas desenhados (o navegador trocava ▶ por emoji).
+
 ## 0.5.0 - 2026-12-22
 
 Dados: `tabela`, `numero` e `grafico` (24 dos 42 blocos).

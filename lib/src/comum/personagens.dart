@@ -52,3 +52,11 @@ class ImagemDoPersonagem extends StatelessWidget {
     return Image.asset(a, package: pacoteMotor, width: largura, fit: BoxFit.contain, semanticLabel: '$quem ${expressao ?? ''}'.trim());
   }
 }
+
+/// Cor de destaque de cada personagem (balões, nomes em transcrições).
+Color corDoPersonagem(String quem, Color padrao) => switch (quem.toLowerCase()) {
+      'fernanda' => const Color(0xFFD9577A),
+      'matheus' => const Color(0xFFC79200),
+      'moore' => const Color(0xFF2E9E62),
+      _ => padrao,
+    };
