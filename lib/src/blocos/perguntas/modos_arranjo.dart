@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:flutter/gestures.dart' show DragStartBehavior;
 import 'package:flutter/widgets.dart';
 import 'package:moore_motor/moore_motor.dart' show Efeito;
 
@@ -28,7 +29,7 @@ class ModoOrdenar extends ModoDePergunta {
   @override
   String get nome => 'Colocar em ordem';
   @override
-  String get descricao => 'Arraste os itens pelos pontinhos para pôr em ordem (segurar a linha toda também arrasta); as setas ao lado de cada item também movem.';
+  String get descricao => 'Arraste cada linha para pôr em ordem: as outras abrem espaço onde ela vai cair. As setas ao lado de cada item também movem.';
   @override
   List<ParametroDeBloco> get parametros => const [
         ParametroDeBloco('itens', TipoDeCampo.lista, obrigatorio: true, nota: 'texto[] na ordem correta'),
@@ -47,10 +48,21 @@ class _Ordenar extends StatefulWidget {
   State<_Ordenar> createState() => _OrdenarState();
 }
 
-class _OrdenarState extends State<_Ordenar> {
+class _OrdenarState extends State<_Ordenar> with SingleTickerProviderStateMixin {
   late final List<String> _itens = [for (final i in lerLista(widget.d['itens'])) lerTexto(i) ?? ''];
   late List<int> _ordem; // posição -> índice original
   List<bool>? _res;
+  late final List<GlobalKey> _chaves = [for (var i = 0; i < _itens.length; i++) GlobalKey()];
+  final _pilha = GlobalKey();
+
+  // Arrasto: a linha pega sai do fluxo e acompanha o dedo; as outras escorregam
+  // para abrir o espaço onde ela vai cair.
+  late final AnimationController _anim = AnimationController(vsync: this, duration: const Duration(milliseconds: 170));
+  int? _de; // posição da linha pega
+  int _alvo = 0; // posição onde ela cairia agora
+  double _y0 = 0, _dy = 0, _dyAoSoltar = 0, _dyDoEspaco = 0;
+  bool _soltando = false;
+  List<double> _topos = const [], _alturas = const [];
 
   @override
   void initState() {
@@ -64,6 +76,10 @@ class _OrdenarState extends State<_Ordenar> {
     widget.c.verificar = _verificar;
     widget.c.revelar = () => setState(() => _ordem = [for (var i = 0; i < n; i++) i]);
     widget.c.addListener(_recarrega);
+    _anim.addListener(() => setState(() {}));
+    _anim.addStatusListener((s) {
+      if (s == AnimationStatus.dismissed && _soltando) _termina();
+    });
   }
 
   void _recarrega() => setState(() {});
@@ -71,6 +87,7 @@ class _OrdenarState extends State<_Ordenar> {
   @override
   void dispose() {
     widget.c.removeListener(_recarrega);
+    _anim.dispose();
     super.dispose();
   }
 
@@ -81,6 +98,81 @@ class _OrdenarState extends State<_Ordenar> {
       final x = _ordem.removeAt(de);
       _ordem.insert(para, x);
       _res = null;
+    });
+  }
+
+  void _pega(int pos, DragStartDetails d) {
+    if (widget.c.travado || _de != null) return;
+    final pilha = _pilha.currentContext?.findRenderObject() as RenderBox?;
+    if (pilha == null || !pilha.attached) return;
+    final topos = <double>[], alturas = <double>[];
+    for (final idx in _ordem) {
+      final rb = _chaves[idx].currentContext?.findRenderObject() as RenderBox?;
+      if (rb == null || !rb.attached) return;
+      topos.add(rb.localToGlobal(Offset.zero, ancestor: pilha).dy);
+      alturas.add(rb.size.height);
+    }
+    AmbienteDaLicao.tocar(context, Efeito.pegar);
+    setState(() {
+      _topos = topos;
+      _alturas = alturas;
+      _de = pos;
+      _alvo = pos;
+      _y0 = d.globalPosition.dy;
+      _dy = 0;
+      _soltando = false;
+    });
+    _anim.forward(from: 0);
+  }
+
+  void _arrasta(DragUpdateDetails d) {
+    final de = _de;
+    if (de == null || _soltando) return;
+    final fim = _topos.last + _alturas.last;
+    final dy = (d.globalPosition.dy - _y0).clamp(-_topos[de], math.max(0.0, fim - _topos[de] - _alturas[de])).toDouble();
+    // Passa por uma linha quando a borda da pega que vai na frente cruza o centro dela.
+    final topo = _topos[de] + dy, base = topo + _alturas[de] - 8;
+    double centro(int p) => _topos[p] + (_alturas[p] - 8) / 2;
+    var alvo = de;
+    for (var p = de + 1; p < _ordem.length; p++) {
+      if (base > centro(p)) alvo = p;
+    }
+    for (var p = de - 1; p >= 0; p--) {
+      if (topo < centro(p)) alvo = p;
+    }
+    if (alvo != _alvo) AmbienteDaLicao.tocar(context, Efeito.passo);
+    setState(() {
+      _dy = dy;
+      _alvo = alvo;
+    });
+  }
+
+  /// Topo do espaço aberto para a linha pega, no sistema da pilha.
+  double _topoDoEspaco(int de, int alvo) => alvo > de ? _topos[alvo] + _alturas[alvo] - _alturas[de] : (alvo < de ? _topos[alvo] : _topos[de]);
+
+  void _solta() {
+    final de = _de;
+    if (de == null || _soltando) return;
+    _dyDoEspaco = _topoDoEspaco(de, _alvo) - _topos[de];
+    _dyAoSoltar = _dy;
+    _soltando = true;
+    _anim.reverse();
+  }
+
+  void _termina() {
+    final de = _de;
+    if (de == null || !mounted) return;
+    final alvo = _alvo;
+    if (alvo != de) AmbienteDaLicao.tocar(context, Efeito.encaixar);
+    setState(() {
+      if (alvo != de) {
+        final x = _ordem.removeAt(de);
+        _ordem.insert(alvo, x);
+        _res = null;
+      }
+      _de = null;
+      _soltando = false;
+      _dy = 0;
     });
   }
 
@@ -111,63 +203,127 @@ class _OrdenarState extends State<_Ordenar> {
             ),
           ),
         );
+
+    Widget cartao(int pos, {bool comSetas = true, int? numero}) {
+      final r = _res?[pos];
+      return Moldura(
+        fundo: r == null ? c.cartao : (r ? c.ok : c.ruim),
+        borda: _borda(c, r, c.linha),
+        larguraBorda: r == null ? 1.6 : 2.4,
+        raio: 14,
+        semente: widget.d.semente + _ordem[pos],
+        padding: const EdgeInsets.fromLTRB(10, 2, 2, 2),
+        child: Row(children: [
+          Container(
+            width: 26,
+            height: 26,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(shape: BoxShape.circle, color: c.roxo.withValues(alpha: .14)),
+            child: Text('${numero ?? pos + 1}', style: FonteBloco.titulo.estilo(tamanho: corpo * .8, cor: c.roxoTexto, peso: FontWeight.w700, altura: 1)),
+          ),
+          const SizedBox(width: 10),
+          Expanded(child: Padding(padding: const EdgeInsets.symmetric(vertical: 8), child: TextoRico(_itens[_ordem[pos]]))),
+          if (!widget.c.travado && comSetas) ...[
+            seta(true, pos == 0 ? null : () => _mover(pos, pos - 1), 'subir'),
+            seta(false, pos == _ordem.length - 1 ? null : () => _mover(pos, pos + 1), 'descer'),
+          ],
+          if (!widget.c.travado) SizedBox(width: 38, height: 44, child: Center(child: IconeDesenhado(TipoDeIcone.arrastar, cor: c.roxoTexto, tamanho: corpo * 1.1))),
+        ]),
+      );
+    }
+
+    final de = _de;
+    final t = Curves.easeOut.transform(_anim.value);
+    // Quanto cada linha escorrega para abrir espaço (a pega sai do lugar e vai para _alvo).
+    double desloca(int p) {
+      if (de == null) return 0;
+      final h = _alturas[de];
+      if (p > de && p <= _alvo) return -h;
+      if (p < de && p >= _alvo) return h;
+      return 0;
+    }
+
+    // O número de cada linha acompanha o lugar que ela vai ocupar.
+    int numeroDe(int p) {
+      if (de == null) return p + 1;
+      if (p > de && p <= _alvo) return p;
+      if (p < de && p >= _alvo) return p + 2;
+      return p + 1;
+    }
+
+    final dyDaPega = _soltando ? _dyDoEspaco + (_dyAoSoltar - _dyDoEspaco) * t : _dy;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Text('Arraste cada linha para pôr em ordem. As setas também movem.', style: TextStyle(fontSize: corpo * .8, color: c.suave)),
       const SizedBox(height: 8),
-      for (var pos = 0; pos < _ordem.length; pos++)
-        DragTarget<int>(
-          onAcceptWithDetails: (d) => _mover(d.data, pos),
-          builder: (context, candidatos, _) {
-            final r = _res?[pos];
-            Widget linha({bool arrastando = false}) => Padding(
-                  padding: const EdgeInsets.only(bottom: 8),
-                  child: Moldura(
-                    fundo: r == null ? c.cartao : (r ? c.ok : c.ruim),
-                    borda: candidatos.isNotEmpty ? c.roxo : _borda(c, r, c.linha),
-                    larguraBorda: r == null && candidatos.isEmpty ? 1.6 : 2.4,
-                    raio: 14,
-                    rascunho: arrastando ? false : null,
-                    semente: widget.d.semente + _ordem[pos],
-                    padding: const EdgeInsets.fromLTRB(10, 2, 2, 2),
-                    child: Row(children: [
-                      Container(
-                        width: 26,
-                        height: 26,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(shape: BoxShape.circle, color: c.roxo.withValues(alpha: .14)),
-                        child: Text('${pos + 1}', style: FonteBloco.titulo.estilo(tamanho: corpo * .8, cor: c.roxoTexto, peso: FontWeight.w700, altura: 1)),
-                      ),
-                      const SizedBox(width: 10),
-                      Expanded(child: Padding(padding: const EdgeInsets.symmetric(vertical: 8), child: TextoRico(_itens[_ordem[pos]]))),
-                      if (!widget.c.travado && !arrastando) ...[
-                        seta(true, pos == 0 ? null : () => _mover(pos, pos - 1), 'subir'),
-                        seta(false, pos == _ordem.length - 1 ? null : () => _mover(pos, pos + 1), 'descer'),
-                      ],
-                      if (!widget.c.travado) SizedBox(width: 38, height: 44, child: Center(child: IconeDesenhado(TipoDeIcone.arrastar, cor: c.roxoTexto, tamanho: corpo * 1.1))),
-                    ]),
-                  ),
-                );
-            if (widget.c.travado) return linha();
-            final largura = (context.findRenderObject() as RenderBox?)?.size.width;
-            Widget feedback() => DefaultTextStyle(
-                  style: DefaultTextStyle.of(context).style,
-                  child: Transform.rotate(
-                    angle: -.012,
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(borderRadius: BorderRadius.circular(16), boxShadow: const [BoxShadow(color: Color(0x40000000), blurRadius: 14, offset: Offset(0, 6))]),
-                      child: SizedBox(width: largura ?? 280, child: linha(arrastando: true)),
+      Stack(
+        key: _pilha,
+        clipBehavior: Clip.none,
+        fit: StackFit.passthrough,
+        children: [
+          if (de != null)
+            Positioned(
+              left: 0,
+              right: 0,
+              top: _topoDoEspaco(de, _alvo),
+              height: _alturas[de] - 8,
+              child: Moldura(
+                fundo: c.roxo.withValues(alpha: .06),
+                borda: c.roxo.withValues(alpha: .55),
+                estilo: EstiloBorda.tracejada,
+                larguraBorda: 2,
+                raio: 14,
+                semente: widget.d.semente + 77,
+                child: const SizedBox.expand(),
+              ),
+            ),
+          Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            for (var pos = 0; pos < _ordem.length; pos++)
+              KeyedSubtree(
+                key: _chaves[_ordem[pos]],
+                child: AnimatedContainer(
+                  duration: de == null ? Duration.zero : const Duration(milliseconds: 190),
+                  curve: Curves.easeOutCubic,
+                  transform: Matrix4.translationValues(0, desloca(pos), 0),
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    dragStartBehavior: DragStartBehavior.down,
+                    onVerticalDragStart: widget.c.travado ? null : (d) => _pega(pos, d),
+                    onVerticalDragUpdate: widget.c.travado ? null : _arrasta,
+                    onVerticalDragEnd: widget.c.travado ? null : (_) => _solta(),
+                    onVerticalDragCancel: widget.c.travado ? null : _solta,
+                    child: Opacity(
+                      opacity: de == pos ? 0 : 1,
+                      child: Padding(padding: const EdgeInsets.only(bottom: 8), child: cartao(pos, numero: numeroDe(pos))),
                     ),
                   ),
-                );
-            // A linha inteira arrasta na hora (mouse e dedo); os pontinhos só indicam isso.
-            return Draggable<int>(
-              data: pos,
-              feedback: feedback(),
-              childWhenDragging: Opacity(opacity: .3, child: linha()),
-              child: linha(),
-            );
-          },
-        ),
+                ),
+              ),
+          ]),
+          if (de != null)
+            Positioned(
+              left: 0,
+              right: 0,
+              top: _topos[de] + dyDaPega,
+              child: IgnorePointer(
+                child: ExcludeSemantics(
+                  child: Transform.rotate(
+                    angle: -.035 * t,
+                    child: Transform.scale(
+                      scale: 1 + .03 * t,
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(16),
+                          boxShadow: [BoxShadow(color: Color.fromRGBO(0, 0, 0, .26 * t), blurRadius: 16 * t, offset: Offset(0, 8 * t))],
+                        ),
+                        child: cartao(de, comSetas: false, numero: _alvo + 1),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
     ]);
   }
 }

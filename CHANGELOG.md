@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.3 - 2026-12-23
+
+- `pergunta` (`ordenar`): arrasto refeito. A linha pega sai do fluxo, gira um pouco e ganha sombra enquanto acompanha o dedo; as outras escorregam para abrir espaço e uma vaga tracejada mostra onde ela vai cair; os números das linhas acompanham o lugar novo. Ao soltar, a linha assenta na vaga. As setas continuam valendo.
+
 ## 0.6.2 - 2026-12-23
 
 Segundo feedback da vitrine.

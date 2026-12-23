@@ -313,11 +313,20 @@ void testesDosModosAvancados() {
   testWidgets('ordenar e classificar aceitam arrastar e soltar', (t) async {
     await t.pumpWidget(montar(bloco(pergunta({'modo': 'ordenar', 'enunciado': 'Ordem:', 'itens': ['um', 'dois', 'três']}, id: 'dd1'))));
     // Os itens começam embaralhados: pega a primeira linha e leva até a última.
-    List<String> fila() => ['um', 'dois', 'três']..sort((a, b) => t.getCenter(find.text(a)).dy.compareTo(t.getCenter(find.text(b)).dy));
+    double yDe(String x) => t.getCenter(find.text(x).first).dy;
+    List<String> fila() => ['um', 'dois', 'três']..sort((a, b) => yDe(a).compareTo(yDe(b)));
     final antes = fila();
-    final alca = find.byType(Draggable<int>).first;
-    await t.drag(alca, Offset(0, t.getCenter(find.text(antes.last)).dy - t.getCenter(find.text(antes.first)).dy));
+    final passo = yDe(antes[1]) - yDe(antes[0]);
+    final g = await t.startGesture(t.getCenter(find.text(antes.first)));
+    await g.moveBy(Offset(0, passo * 2));
+    await t.pump(const Duration(milliseconds: 300));
+    // Durante o arrasto as outras linhas já abriram espaço (subiram uma linha) e há uma cópia no ar.
+    expect(find.text(antes.first), findsNWidgets(2));
+    expect(yDe(antes[2]), lessThan(passo * 3 + 1000));
+    expect(find.text(antes[1]), findsOneWidget);
+    await g.up();
     await t.pumpAndSettle();
+    expect(find.text(antes.first), findsOneWidget);
     expect(fila(), [antes[1], antes[2], antes[0]], reason: 'a primeira linha desceu para o fim');
 
     await t.pumpWidget(montar(bloco(pergunta({

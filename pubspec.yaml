@@ -1,6 +1,6 @@
 name: moore_blocos
 description: "Blocos, páginas, perguntas e fundos das lições do Moore Learning, lidos do JSON estilo editor.js do catálogo."
-version: 0.6.2
+version: 0.6.3
 publish_to: none
 
 environment:
