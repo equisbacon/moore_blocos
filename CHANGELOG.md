@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.8.0 - 2026-12-23
+
+Últimos cinco blocos do catálogo: agora são 42 de 42.
+
+- `resolvido`: enunciado com a solução escondida. O aluno abre um passo por vez ou tudo de uma vez; cada passo aceita qualquer bloco. O quanto foi aberto fica salvo e o evento `revelou` avisa a lição.
+- `dicas`: botão "Quero uma dica (N disponíveis)" que passa a "Mais uma dica (N restantes)" e termina em "Acabaram as dicas". Salva o progresso e emite `abriu-dica`.
+- `codigo`: cabeçalho com a linguagem e botão Copiar, numeração, linhas destacadas (`destacar` aceita números e faixas como `"2-4"`) e rolagem de lado em linha longa. Fonte JetBrains Mono (OFL, `fonts/OFL-jetbrains-mono.txt`), sem ligaduras.
+- `html` e `incorporar`: o pacote não traz WebView. O app liga o que usa com `AmbienteDaLicao.construtorDeWeb` (recebe uma `PaginaIncorporada` com html, js, url, altura e `aoResultado`). Sem isso aparece um quadro tracejado que descreve o conteúdo. Resultado avisado pela página vira feedback ("Acertou!" ou "Ainda não.") e o evento `resultado`.
+- `BotaoDeBloco`: botão em traço de mão compartilhado pelos blocos de atividade. `nomeDoNivel` agora é público.
+- Vitrine: iframe de verdade nos blocos `html` e `incorporar` (via `package:web`), com exemplos novos de resolvido, html e código. A lição da pizza valida sem aviso nenhum. 94 testes.
+
 ## 0.7.0 - 2026-12-23
 
 Gêneros falsos: cinco blocos novos, 37 dos 42 do catálogo.

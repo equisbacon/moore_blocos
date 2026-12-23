@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import 'package:flutter/services.dart' show SystemChannels;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:moore_blocos/moore_blocos.dart';
 import 'package:moore_motor/moore_motor.dart' show CaixaRascunho;
@@ -37,8 +38,8 @@ void main() {
   });
 
   testWidgets('bloco desconhecido vira aviso, sem quebrar', (t) async {
-    await t.pumpWidget(montar(bloco({'type': 'resolvido', 'data': {}})));
-    expect(find.textContaining('"resolvido" ainda não existe'), findsOneWidget);
+    await t.pumpWidget(montar(bloco({'type': 'hologramaQuantico', 'data': {}})));
+    expect(find.textContaining('"hologramaQuantico" ainda não existe'), findsOneWidget);
   });
 
   testWidgets('seta entre blocos: posição esquerda, centro e direita', (t) async {
@@ -601,6 +602,144 @@ void testesDaInteracao() {
       expect(find.text('Gazeta de Woolsthorpe'), findsOneWidget);
       expect(find.text('1 PÊNI'), findsOneWidget);
       semErros(t, 'manchete');
+    });
+  });
+
+  group('atividades e código', () {
+    testWidgets('resolvido: mostra um passo por vez, "mostrar tudo" abre o resto e o estado fica salvo', (t) async {
+      final estado = EstadoDaLicao();
+      final json = {
+        'id': 'res1',
+        'type': 'resolvido',
+        'data': {
+          'nivel': 'intermediario',
+          'enunciado': 'Quanto custa a pizza de 30 cm?',
+          'passos': [
+            {'titulo': 'Tamanhos', 'blocos': [{'type': 'paragrafo', 'data': {'texto': 'Razão 0,75.'}}]},
+            {'titulo': 'Área', 'blocos': [{'type': 'paragrafo', 'data': {'texto': 'Quadrado: 0,5625.'}}]},
+            {'blocos': [{'type': 'paragrafo', 'data': {'texto': 'Preço: 36.'}}]},
+          ],
+        },
+      };
+      await t.pumpWidget(montar(bloco(json), estado: estado));
+      await t.pump();
+      expect(find.text('Intermediário'), findsOneWidget);
+      expect(find.text('Razão 0,75.', findRichText: true), findsNothing);
+      await t.tap(find.text('Mostrar passo 1'));
+      await t.pump(const Duration(milliseconds: 500));
+      expect(find.text('Passo 1: Tamanhos'), findsOneWidget);
+      expect(find.text('Passo 2: Área'), findsNothing);
+      expect(find.text('Mostrar passo 2'), findsOneWidget);
+      await t.tap(find.text('Mostrar tudo'));
+      await t.pump(const Duration(milliseconds: 500));
+      expect(find.text('Passo 2: Área'), findsOneWidget);
+      expect(find.text('Passo 3'), findsOneWidget);
+      expect(find.text('Pronto'), findsOneWidget);
+      expect(estado.salvo('res1')!['vistos'], 3);
+      expect(estado.historico.map((e) => e.tipo), contains('revelou'));
+      // Voltar à página: o que já foi aberto continua aberto.
+      await t.pumpWidget(const SizedBox());
+      await t.pumpWidget(montar(bloco(json), estado: estado));
+      await t.pump(const Duration(milliseconds: 500));
+      expect(find.text('Passo 3'), findsOneWidget);
+      semErros(t, 'resolvido');
+    });
+
+    testWidgets('dicas: o botão conta as dicas e apaga no fim', (t) async {
+      final estado = EstadoDaLicao();
+      await t.pumpWidget(montar(bloco({
+        'id': 'd1',
+        'type': 'dicas',
+        'data': {'problema': 'Quantas médias cabem na gigante?', 'dicas': ['Compare áreas.', 'Razão 1,5.']},
+      }), estado: estado));
+      await t.pump();
+      expect(find.text('Quero uma dica (2 disponíveis)'), findsOneWidget);
+      await t.tap(find.text('Quero uma dica (2 disponíveis)'));
+      await t.pump(const Duration(milliseconds: 400));
+      expect(find.text('Compare áreas.'), findsOneWidget);
+      expect(find.text('Mais uma dica (1 restante)'), findsOneWidget);
+      await t.tap(find.text('Mais uma dica (1 restante)'));
+      await t.pump(const Duration(milliseconds: 400));
+      expect(find.text('Razão 1,5.'), findsOneWidget);
+      expect(find.text('Acabaram as dicas'), findsOneWidget);
+      expect(estado.historico.where((e) => e.tipo == 'abriu-dica').length, 2);
+      semErros(t, 'dicas');
+    });
+
+    testWidgets('código: numera, destaca faixas e copia para a área de transferência', (t) async {
+      String? copiado;
+      t.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+        if (call.method == 'Clipboard.setData') copiado = (call.arguments as Map)['text'] as String?;
+        return null;
+      });
+      addTearDown(() => t.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, null));
+      await t.pumpWidget(montar(bloco({
+        'id': 'cod1',
+        'type': 'codigo',
+        'data': {'linguagem': 'python', 'destacar': [2, '3-4'], 'codigo': 'a = 1\nb = 2\nc = 3\nprint(a + b + c)\n'},
+      })));
+      await t.pump();
+      expect(find.text('python'), findsOneWidget);
+      expect(find.text('print(a + b + c)'), findsOneWidget);
+      expect(find.text('4'), findsOneWidget);
+      expect(find.text('5'), findsNothing, reason: 'a quebra de linha final não vira linha');
+      expect(linhasDestacadas([2, '3-4', 'x']), {2, 3, 4});
+      await t.tap(find.text('Copiar'));
+      await t.pump();
+      expect(copiado, startsWith('a = 1'));
+      expect(find.text('Copiado'), findsOneWidget);
+      await t.pump(const Duration(seconds: 2));
+      expect(find.text('Copiar'), findsOneWidget);
+      await t.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('html e incorporar: sem WebView mostram o quadro; com o construtor do app, entregam a página e o resultado vira feedback', (t) async {
+      await t.pumpWidget(montar(bloco({
+        'id': 'inc1',
+        'type': 'incorporar',
+        'data': {'servico': 'GeoGebra', 'url': 'https://exemplo.org/pendulo', 'altura': 300},
+      })));
+      await t.pump();
+      expect(find.text('GeoGebra'), findsOneWidget);
+      expect(find.text('https://exemplo.org/pendulo'), findsOneWidget);
+      semErros(t, 'incorporar sem webview');
+
+      PaginaIncorporada? recebida;
+      final estado = EstadoDaLicao();
+      await t.pumpWidget(Directionality(
+        textDirection: TextDirection.ltr,
+        child: MediaQuery(
+          data: const MediaQueryData(size: Size(400, 900)),
+          child: AmbienteDaLicao(
+            registro: registroDeBlocosPadrao(),
+            estado: estado,
+            construtorDeWeb: (context, p) {
+              recebida = p;
+              return const SizedBox.expand(key: ValueKey('webview'));
+            },
+            child: TemaBlocos.padrao(
+              child: DefaultTextStyle(
+                style: FonteBloco.leitura.estilo(),
+                child: BlocoView(Bloco.deJson({
+                  'id': 'h1',
+                  'type': 'html',
+                  'data': {'altura': 170, 'html': '<p>oi</p>', 'js': 'x()', 'conta': true},
+                })),
+              ),
+            ),
+          ),
+        ),
+      ));
+      await t.pump();
+      expect(find.byKey(const ValueKey('webview')), findsOneWidget);
+      expect(recebida!.html, '<p>oi</p>');
+      expect(recebida!.altura, 170);
+      recebida!.aoResultado!(true);
+      await t.pump();
+      expect(find.text('Acertou!'), findsOneWidget);
+      final e = estado.historico.last;
+      expect((e.tipo, e.correto, e.valores['conta']), ('resultado', true, true));
+      semErros(t, 'html');
     });
   });
 }

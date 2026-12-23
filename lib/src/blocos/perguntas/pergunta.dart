@@ -73,7 +73,8 @@ class DefPergunta extends DefinicaoDeBloco {
   }
 }
 
-String _nivel(String s) => switch (normalizar(s)) {
+/// Nome de exibição do nível (`basico` vira "Básico"); texto livre passa direto.
+String nomeDoNivel(String s) => switch (normalizar(s)) {
       'basico' => 'Básico',
       'intermediario' => 'Intermediário',
       'aprofundado' => 'Aprofundado',
@@ -308,7 +309,7 @@ class _PerguntaViewState extends State<PerguntaView> {
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
                 decoration: BoxDecoration(color: c.roxo.withValues(alpha: .14), borderRadius: BorderRadius.circular(10)),
-                child: Text(_nivel(nivel), style: FonteBloco.titulo.estilo(tamanho: corpo * .72, cor: c.roxoTexto, peso: FontWeight.w700)),
+                child: Text(nomeDoNivel(nivel), style: FonteBloco.titulo.estilo(tamanho: corpo * .72, cor: c.roxoTexto, peso: FontWeight.w700)),
               ),
             ),
           ),

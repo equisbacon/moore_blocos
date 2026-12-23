@@ -6,13 +6,14 @@ import 'ajuda.dart';
 void main() {
   final r = registroDeBlocosPadrao();
 
-  test('registro padrão tem os 37 blocos da 0.7', () {
+  test('registro padrão tem os 42 blocos do catálogo', () {
     expect(r.todos.map((d) => d.tipo), [
       'paragrafo', 'titulo', 'lista', 'checklist', 'alternante', 'latex', 'anotacao', 'citacao', 'biografia', 'clique', 'acordeao', 'abas', 'flashcard',
-      'imagem', 'linha', 'container', 'divisor', 'interativo', 'pergunta', 'tirinha', 'personagem', 'animacao', 'tabela', 'numero', 'grafico', 'formula', 'seta', 'hotspots', 'antesDepois', 'agamotto', 'video', 'audio', 'piu', 'fotogram', 'chat', 'notificacao', 'manchete',
+      'imagem', 'linha', 'container', 'divisor', 'interativo', 'pergunta', 'tirinha', 'personagem', 'animacao', 'tabela', 'numero', 'grafico', 'formula', 'seta', 'hotspots', 'antesDepois', 'agamotto', 'video', 'audio', 'piu', 'fotogram', 'chat', 'notificacao', 'manchete', 'resolvido', 'dicas', 'html', 'incorporar', 'codigo',
     ]);
     expect(r.definicao('simulacao')!.tipo, 'interativo');
-    expect(r.conhece('resolvido'), isFalse);
+    expect(r.conhece('resolvido'), isTrue);
+    expect(r.conhece('hologramaQuantico'), isFalse);
   });
 
   test('cada parâmetro do catálogo existe na definição do bloco', () {
@@ -48,7 +49,7 @@ void main() {
         'data': {
           'preset': 'neon',
           'blocos': [
-            {'type': 'resolvido', 'data': {}},
+            {'type': 'hologramaQuantico', 'data': {}},
             {'type': 'titulo', 'data': {'estilo': 'gritado'}, 'tunes': {'sombra': 'longa', 'piscar': true}},
           ],
         },
@@ -57,18 +58,16 @@ void main() {
     );
     final textos = p.map((e) => e.toString()).toList();
     expect(textos, contains(startsWith('p1.x.preset')));
-    expect(textos.any((t) => t.contains('"resolvido" ainda não existe')), isTrue);
+    expect(textos.any((t) => t.contains('"hologramaQuantico" ainda não existe')), isTrue);
     expect(textos, contains(startsWith('p1.x[1].estilo')));
     expect(textos, contains(startsWith('p1.x[1].tunes.sombra')));
     expect(textos, contains(startsWith('p1.x[1].tunes.piscar')));
     expect(textos.any((t) => t.contains('texto: obrigatório')), isTrue);
   });
 
-  test('lição da pizza: só faltam os blocos das próximas versões', () {
+  test('lição da pizza: todos os blocos existem e validam', () {
     final l = Licao.deJson(lerFixture('pizza-escondida-v2.json'));
     final p = r.validarLicao(l);
-    final faltam = {for (final e in p) if (e.mensagem.contains('ainda não existe')) RegExp(r'"(\w+)"').firstMatch(e.mensagem)![1]};
-    expect(faltam, {'resolvido', 'dicas'});
-    expect(p.where((e) => !e.mensagem.contains('ainda não existe')), isEmpty, reason: '$p');
+    expect(p, isEmpty, reason: '$p');
   });
 }

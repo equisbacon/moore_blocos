@@ -47,6 +47,77 @@ class _PaginaBlocosState extends State<PaginaBlocos> {
 
   /// Exemplos a mais para a vitrine (variações que o catálogo HTML não mostrava).
   static final _exemplosAlemDoCatalogo = <String, List<Map<String, Object?>>>{
+    'resolvido': [
+      {
+        'rotulo': 'Básico, com fórmula e figura nos passos',
+        'bloco': {
+          'id': 'res-figura',
+          'type': 'resolvido',
+          'data': {
+            'nivel': 'basico',
+            'enunciado': 'Em quantas fatias iguais a pizza foi cortada se cada fatia vale <b>45°</b>?',
+            'passos': [
+              {
+                'titulo': 'O círculo todo',
+                'blocos': [
+                  {'type': 'paragrafo', 'data': {'texto': 'Uma volta completa tem 360°.'}},
+                  {'type': 'imagem', 'data': {'svg': ['pizza', 8, 200], 'legenda': 'Uma pizza inteira, uma volta.'}},
+                ],
+              },
+              {
+                'titulo': 'Dividir',
+                'blocos': [
+                  {'type': 'latex', 'data': {'expr': '360 \\div 45 = 8', 'estilo': 'caixa'}},
+                ],
+              },
+              {
+                'titulo': 'Resposta',
+                'blocos': [
+                  {'type': 'anotacao', 'data': {'estilo': 'dica', 'texto': 'São 8 fatias.'}},
+                ],
+              },
+            ],
+          },
+        },
+      },
+    ],
+    'html': [
+      {
+        'rotulo': 'Simulação própria: o diâmetro muda a área',
+        'bloco': {
+          'id': 'html-area',
+          'type': 'html',
+          'data': {
+            'altura': 150,
+            'titulo': 'Área pelo diâmetro',
+            'html': '<label>Diâmetro: <input id="d" type="range" min="10" max="60" value="30" style="width:60%"> <b id="v">30</b> cm</label><p>Área: <b id="a">707</b> cm²</p><p style="color:#777">Dobrar o diâmetro quadruplica a área.</p>',
+            'js': "d.oninput=()=>{v.textContent=d.value;a.textContent=Math.round(Math.PI*Math.pow(d.value/2,2))}",
+          },
+        },
+      },
+    ],
+    'codigo': [
+      {
+        'rotulo': 'Faixa destacada e linha longa (rola de lado)',
+        'bloco': {
+          'id': 'cod-js',
+          'type': 'codigo',
+          'data': {
+            'linguagem': 'javascript',
+            'destacar': ['2-3'],
+            'codigo': 'const area = (d) => Math.PI * (d / 2) ** 2;\nconst gigante = area(45);\nconst media = area(30);\nconsole.log(`A gigante tem \${(gigante / media).toFixed(2)} vezes a área da média, mas só \${(45 / 30).toFixed(2)} vezes o diâmetro.`);\n',
+          },
+        },
+      },
+      {
+        'rotulo': 'Sem números de linha',
+        'bloco': {
+          'id': 'cod-sh',
+          'type': 'codigo',
+          'data': {'linguagem': 'terminal', 'numeros': false, 'codigo': 'dart pub get\nflutter test'},
+        },
+      },
+    ],
     'piu': [
       {
         'rotulo': 'Perfil novo, sem imagem (apelido y)',

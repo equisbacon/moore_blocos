@@ -5,7 +5,12 @@
 /// mão como padrão nos desenhos e os interativos do moore_motor.
 library;
 
+export 'src/blocos/atividades/codigo.dart';
+export 'src/blocos/atividades/dicas.dart';
 export 'src/blocos/atividades/interativo.dart';
+export 'src/blocos/atividades/resolvido.dart';
+export 'src/blocos/atividades/web.dart';
+export 'src/comum/botao.dart';
 export 'src/blocos/destaques/anotacao.dart';
 export 'src/blocos/destaques/biografia.dart';
 export 'src/blocos/destaques/citacao.dart';

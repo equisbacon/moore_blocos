@@ -68,7 +68,7 @@ void main() {
     }
   }
 
-  testWidgets('páginas da lição da pizza desenham (blocos futuros viram aviso)', (t) async {
+  testWidgets('páginas da lição da pizza desenham', (t) async {
     final l = Licao.deJson(lerFixture('pizza-escondida-v2.json'));
     for (final escuro in [false, true]) {
       for (final p in l.paginas) {

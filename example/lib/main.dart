@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:moore_blocos/moore_blocos.dart';
 import 'package:moore_motor/moore_motor.dart' show Sons, registroPadrao, saidaPadrao;
 
+import 'iframe_web.dart';
 import 'pagina_blocos.dart';
 import 'pagina_licao.dart';
 
@@ -69,6 +70,7 @@ class _VitrineState extends State<Vitrine> {
         motores: motores,
         sons: sons,
         estado: estado,
+        construtorDeWeb: construirWeb,
         termos: const {
           'hipotenusa': TermoWiki(id: 'hipotenusa', titulo: 'Hipotenusa', texto: 'O lado maior do triângulo retângulo, de frente para o ângulo reto.'),
           'inercia': TermoWiki(id: 'inercia', titulo: 'Inércia', texto: 'A teimosia das coisas: parado quer ficar parado, andando quer continuar andando.'),

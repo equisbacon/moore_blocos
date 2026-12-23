@@ -55,6 +55,9 @@ class FonteBloco {
   static const jornalTitulo = FonteBloco('Playfair Display', pacote: pacoteBlocos, altura: 1.05);
   static const jornalTexto = FonteBloco('EB Garamond', pacote: pacoteBlocos, altura: 1.4);
 
+  /// Código: cabeçalho e linhas do bloco `codigo`.
+  static const codigo = FonteBloco('JetBrains Mono', pacote: pacoteBlocos, altura: 1.55);
+
   /// Fonte pelo nome usado no JSON (`tunes.fonte`, `container.fonte`).
   /// Null em `padrao`, vazio ou nome que não existe.
   static FonteBloco? porNome(String? nome) => switch (nome?.trim().toLowerCase()) {
