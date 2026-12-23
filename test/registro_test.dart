@@ -6,10 +6,10 @@ import 'ajuda.dart';
 void main() {
   final r = registroDeBlocosPadrao();
 
-  test('registro padrão tem os 32 blocos da 0.6', () {
+  test('registro padrão tem os 37 blocos da 0.7', () {
     expect(r.todos.map((d) => d.tipo), [
       'paragrafo', 'titulo', 'lista', 'checklist', 'alternante', 'latex', 'anotacao', 'citacao', 'biografia', 'clique', 'acordeao', 'abas', 'flashcard',
-      'imagem', 'linha', 'container', 'divisor', 'interativo', 'pergunta', 'tirinha', 'personagem', 'animacao', 'tabela', 'numero', 'grafico', 'formula', 'seta', 'hotspots', 'antesDepois', 'agamotto', 'video', 'audio',
+      'imagem', 'linha', 'container', 'divisor', 'interativo', 'pergunta', 'tirinha', 'personagem', 'animacao', 'tabela', 'numero', 'grafico', 'formula', 'seta', 'hotspots', 'antesDepois', 'agamotto', 'video', 'audio', 'piu', 'fotogram', 'chat', 'notificacao', 'manchete',
     ]);
     expect(r.definicao('simulacao')!.tipo, 'interativo');
     expect(r.conhece('resolvido'), isFalse);

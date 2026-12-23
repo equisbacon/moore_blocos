@@ -47,6 +47,89 @@ class _PaginaBlocosState extends State<PaginaBlocos> {
 
   /// Exemplos a mais para a vitrine (variações que o catálogo HTML não mostrava).
   static final _exemplosAlemDoCatalogo = <String, List<Map<String, Object?>>>{
+    'piu': [
+      {
+        'rotulo': 'Perfil novo, sem imagem (apelido y)',
+        'bloco': {
+          'id': 'y-novo',
+          'type': 'y',
+          'data': {
+            'quem': 'Dona Cida',
+            'usuario': '@cida_da_padaria',
+            'quando': '5 min',
+            'texto': 'Quem disse que <b>pizza</b> não é <i>matemática</i>? Hoje cortei em 12 e sobrou só 1. Alguém explica?',
+            'curtidas': 1280,
+            'repiu': '96',
+            'views': '12 mil',
+          },
+        },
+      },
+    ],
+    'fotogram': [
+      {
+        'rotulo': 'Uma foto só, sem local (apelido insta)',
+        'bloco': {
+          'id': 'insta-uma',
+          'type': 'insta',
+          'data': {
+            'quem': 'matheus',
+            'imagens': [['pizza', 6, 300]],
+            'curtidas': 12,
+            'legenda': 'A parte maior é <b>minha</b>.',
+          },
+        },
+      },
+    ],
+    'chat': [
+      {
+        'rotulo': 'Conversa de dois, sem cabeçalho',
+        'bloco': {
+          'id': 'chat-dupla',
+          'type': 'chat',
+          'data': {
+            'eu': 'matheus',
+            'mensagens': [
+              {'quem': 'fernanda', 'hora': '21:40', 'texto': 'Você conferiu o <b>raio</b> da pizza grande?'},
+              {'quem': 'matheus', 'hora': '21:41', 'texto': 'Conferi. 22,5 cm.'},
+              {'quem': 'fernanda', 'hora': '21:41', 'texto': 'Então a área dá \$\\pi \\cdot 22{,}5^2\$.'},
+              {'quem': 'matheus', 'hora': '21:42', 'texto': 'Eu só queria saber se enche.'},
+            ],
+          },
+        },
+      },
+    ],
+    'notificacao': [
+      {
+        'rotulo': 'Duas notificações empilhadas',
+        'bloco': {
+          'id': 'notif-duas',
+          'type': 'container',
+          'data': {
+            'preset': 'nenhum',
+            'blocos': [
+              {'id': 'nt1', 'type': 'notificacao', 'data': {'app': 'Banco do Raio', 'cor': '#1F6FB2', 'titulo': 'Compra aprovada', 'texto': 'R\$ 62,00 em Pizzaria do Raio.', 'quando': '20:14'}},
+              {'id': 'nt2', 'type': 'notificacao', 'data': {'app': 'Mensagens', 'cor': '#127A43', 'titulo': 'Fernanda', 'texto': 'Chegou a pizza?', 'quando': '20:15'}},
+            ],
+          },
+        },
+      },
+    ],
+    'manchete': [
+      {
+        'rotulo': 'Com marcação no texto (uma coluna)',
+        'bloco': {
+          'id': 'manchete-marca',
+          'type': 'manchete',
+          'data': {
+            'jornal': 'O Diário da Fração',
+            'data': 'Domingo, 22 de dezembro',
+            'preco': 'R\$ 2,00',
+            'titulo': 'Pizza de <b>45 cm</b> vale mais que duas de 30',
+            'texto': 'A conta é simples: a área vale \$\\pi r^2\$, então dobrar o diâmetro <b>quadruplica</b> a pizza. Duas pizzas de 30 cm somam <i>1 414 cm²</i>; a de 45 cm tem <i>1 590 cm²</i>.',
+          },
+        },
+      },
+    ],
     'paragrafo': [
       {
         'rotulo': 'Todos os recursos de texto',

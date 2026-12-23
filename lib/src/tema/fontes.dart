@@ -47,6 +47,14 @@ class FonteBloco {
   /// Serifada para papel velho e citações antigas.
   static const serifa = FonteBloco('Lora', pacote: pacoteMotor, altura: 1.5);
 
+  /// Interface das redes e do chat (Inter).
+  static const rede = FonteBloco('Inter', pacote: pacoteBlocos, altura: 1.4);
+
+  /// Recorte de jornal: nome do jornal, manchete e texto.
+  static const jornalNome = FonteBloco('UnifrakturMaguntia', pacote: pacoteBlocos);
+  static const jornalTitulo = FonteBloco('Playfair Display', pacote: pacoteBlocos, altura: 1.05);
+  static const jornalTexto = FonteBloco('EB Garamond', pacote: pacoteBlocos, altura: 1.4);
+
   /// Fonte pelo nome usado no JSON (`tunes.fonte`, `container.fonte`).
   /// Null em `padrao`, vazio ou nome que não existe.
   static FonteBloco? porNome(String? nome) => switch (nome?.trim().toLowerCase()) {

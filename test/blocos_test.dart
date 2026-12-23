@@ -477,4 +477,130 @@ void testesDaInteracao() {
     await t.pump();
     semErros(t, 'antesDepois');
   });
+
+  group('gêneros falsos', () {
+    testWidgets('Y: curtir soma um, tocar de novo desfaz, y e piu são o mesmo bloco', (t) async {
+      for (final tipo in ['piu', 'y']) {
+        await t.pumpWidget(montar(bloco({
+          'id': 'p1',
+          'type': tipo,
+          'data': {'quem': 'matheus', 'quando': '2 h', 'texto': 'Pizza é fração.', 'curtidas': 41, 'respostas': [
+            {'quem': 'fernanda', 'quando': '1 h', 'texto': 'Isso aí.'},
+          ]},
+        })));
+        await t.pump();
+        expect(find.text('41'), findsOneWidget, reason: tipo);
+        expect(find.text('Isso aí.'), findsOneWidget);
+        await t.tap(find.byKey(const ValueKey('curtir')));
+        await t.pump();
+        expect(find.text('42'), findsOneWidget);
+        await t.tap(find.byKey(const ValueKey('curtir')));
+        await t.pump();
+        expect(find.text('41'), findsOneWidget);
+        semErros(t, tipo);
+      }
+    });
+
+    testWidgets('Insta: passa o carrossel pelas setas e curte', (t) async {
+      for (final tipo in ['fotogram', 'insta']) {
+        await t.pumpWidget(montar(bloco({
+          'id': 'f1',
+          'type': tipo,
+          'data': {
+            'quem': 'fernanda',
+            'local': 'Cozinha da vó',
+            'imagens': [['pizza', 8, 300], ['slices', 16]],
+            'curtidas': '87',
+            'legenda': 'Domingo.',
+            'comentarios': [{'quem': 'matheus', 'texto': 'Quero!'}],
+          },
+        })));
+        await t.pump();
+        final sem = t.ensureSemantics();
+        expect(find.bySemanticsLabel(RegExp('Foto 1 de 2')), findsOneWidget, reason: tipo);
+        await t.tap(find.byKey(const ValueKey('proxima')));
+        await t.pumpAndSettle();
+        expect(find.bySemanticsLabel(RegExp('Foto 2 de 2')), findsOneWidget);
+        sem.dispose();
+        await t.tap(find.byKey(const ValueKey('curtir')));
+        await t.pump();
+        semErros(t, tipo);
+      }
+    });
+
+    testWidgets('chat: enquete mostra porcentagem depois do voto e áudio troca play por pausa', (t) async {
+      await t.pumpWidget(montar(bloco({
+        'id': 'c1',
+        'type': 'chat',
+        'data': {
+          'grupo': 'Turma da pizza',
+          'eu': 'fernanda',
+          'mensagens': [
+            {'quem': 'matheus', 'hora': '10:01', 'audio': {'duracao': 14, 'transcricao': 'Gente, olha isso.'}},
+            {'quem': 'fernanda', 'hora': '10:02', 'texto': 'Chego já.'},
+            {'quem': 'matheus', 'hora': '10:03', 'enquete': {'pergunta': 'Quem come mais?', 'opcoes': ['Eu', 'Moore'], 'votos': [3, 1]}},
+          ],
+        },
+      })));
+      await t.pump();
+      expect(find.text('Gente, olha isso.'), findsOneWidget);
+      expect(find.text('Toque para votar'), findsOneWidget);
+      await t.tap(find.byKey(const ValueKey('opcao1')));
+      await t.pump(const Duration(milliseconds: 700));
+      expect(find.text('5 votos'), findsOneWidget);
+      expect(find.text('40%'), findsOneWidget);
+      await t.tap(find.byKey(const ValueKey('audio')));
+      await t.pump(const Duration(milliseconds: 400));
+      semErros(t, 'chat');
+      await t.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('chat em sequência: mensagens entram uma a uma e o fim da animação não deixa nada pendente', (t) async {
+      await t.pumpWidget(montar(bloco({
+        'id': 'c2',
+        'type': 'chat',
+        'data': {
+          'sequencia': true,
+          'digitando': 'geraldo',
+          'mensagens': [
+            {'quem': 'ivone', 'hora': '8:00', 'texto': 'Bom dia'},
+            {'quem': 'antonio', 'hora': '8:01', 'texto': 'Bom dia, gente'},
+          ],
+        },
+      })));
+      await t.pump();
+      await t.pump(const Duration(seconds: 5));
+      expect(find.text('Bom dia, gente'), findsOneWidget);
+      semErros(t, 'chat sequência');
+      await t.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('notificação e manchete mostram o conteúdo', (t) async {
+      await t.pumpWidget(montar(bloco({
+        'id': 'n1',
+        'type': 'notificacao',
+        'data': {'app': 'Pizzaria do Raio', 'cor': '#C0392B', 'titulo': 'Promoção relâmpago', 'texto': 'Metade do preço.'},
+      })));
+      await t.pump(const Duration(milliseconds: 700));
+      expect(find.text('Pizzaria do Raio'), findsOneWidget);
+      expect(find.text('agora'), findsOneWidget);
+      expect(find.text('P'), findsOneWidget);
+      semErros(t, 'notificação');
+      await t.pumpWidget(montar(bloco({
+        'id': 'm1',
+        'type': 'manchete',
+        'data': {
+          'jornal': 'Gazeta de Woolsthorpe',
+          'data': 'Outono de 1666',
+          'preco': '1 pêni',
+          'titulo': 'Maçã cai; ninguém se machuca',
+          'texto': 'Um jovem de Cambridge, em visita à mãe, afirma ter visto uma maçã cair da árvore. A maçã, ouvida pela reportagem, confirmou o relato e disse que não houve dor nem prejuízo para as partes.',
+        },
+      })));
+      await t.pump();
+      expect(find.text('Gazeta de Woolsthorpe'), findsOneWidget);
+      expect(find.text('1 PÊNI'), findsOneWidget);
+      semErros(t, 'manchete');
+    });
+  });
 }

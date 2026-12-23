@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.7.0 - 2026-12-23
+
+Gêneros falsos: cinco blocos novos, 37 dos 42 do catálogo.
+
+- `piu` (apelido `y`): post curto no estilo Y, com avatar, selo de verificado, imagem, números, respostas e coração que curte e desfaz. Os ícones de ação encolhem em celular estreito.
+- `fotogram` (apelido `insta`): post de foto com carrossel (setas, arrasto e pontinhos), coração e marcador que alternam, legenda e comentários.
+- `chat`: conversa de grupo ou dupla com bolhas de texto, áudio (simulado, com transcrição), imagem e enquete que mostra a porcentagem depois do voto. `sequencia` faz as mensagens chegarem uma a uma e `digitando` mostra os pontinhos de quem está escrevendo; com "reduzir movimento" tudo aparece de uma vez.
+- `notificacao`: aviso de celular que cai de cima, com ícone colorido pela inicial do app.
+- `manchete`: recorte de jornal antigo (nome em letra gótica, filete duplo, título serifado), com o texto em duas colunas justificadas quando cabe e em uma coluna quando há marcação no texto.
+- `AvatarDePessoa` e `pessoaDe`: rostos da Fernanda, do Matheus e do Moore vêm do `moore_motor`; Teo, Seu Antônio, Dona Ivone, Tio Geraldo e Newton são WebP novos de 192 px em `assets/personagens/avatares/`. Nome livre vira inicial colorida.
+- Fontes novas (licença OFL, texto em `fonts/OFL-redes-e-jornal.txt`): Inter, UnifrakturMaguntia, Playfair Display e EB Garamond. Em `FonteBloco`: `rede`, `jornalNome`, `jornalTitulo`, `jornalTexto`.
+- `TipoDeIcone` ganhou comentário, repostar, coração (vazio e cheio), visualizações, compartilhar, verificado, mais, enviar, salvar (vazio e cheio), setas laterais e enquete.
+- Vitrine: exemplos extras para cada bloco novo. 90 testes.
+
 ## 0.6.3 - 2026-12-23
 
 - `pergunta` (`ordenar`): arrasto refeito. A linha pega sai do fluxo, gira um pouco e ganha sombra enquanto acompanha o dedo; as outras escorregam para abrir espaço e uma vaga tracejada mostra onde ela vai cair; os números das linhas acompanham o lugar novo. Ao soltar, a linha assenta na vaga. As setas continuam valendo.

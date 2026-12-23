@@ -45,4 +45,4 @@ Publicada em https://testes.moore.app.br/blocos/ . Parâmetros: `?bloco=anotacao
 
 ## Roteiro
 
-0.1 fundação e 12 blocos básicos · 0.2 alternante, interação simples e biografia (feito) · 0.3 perguntas (19 de 19 modos, feito) · 0.4 quadrinhos (feito) · 0.5 dados (feito) · 0.6 mídia e fórmulas (feito) · 0.7 gêneros falsos (Y, Insta) · 0.8 e 0.9 páginas especiais · 1.0 lição da pizza inteira.
+0.1 fundação e 12 blocos básicos · 0.2 alternante, interação simples e biografia (feito) · 0.3 perguntas (19 de 19 modos, feito) · 0.4 quadrinhos (feito) · 0.5 dados (feito) · 0.6 mídia e fórmulas (feito) · 0.7 gêneros falsos (Y, Insta, chat, notificação, manchete; feito) · 0.8 e 0.9 páginas especiais · 1.0 lição da pizza inteira.

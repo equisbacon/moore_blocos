@@ -27,6 +27,11 @@ import '../blocos/midia/audio.dart';
 import '../blocos/midia/hotspots.dart';
 import '../blocos/midia/video.dart';
 import '../blocos/quadrinhos/animacao.dart';
+import '../blocos/redes/chat.dart';
+import '../blocos/redes/fotogram.dart';
+import '../blocos/redes/manchete.dart';
+import '../blocos/redes/notificacao.dart';
+import '../blocos/redes/piu.dart';
 import '../blocos/quadrinhos/personagem.dart';
 import '../blocos/quadrinhos/tirinha.dart';
 import '../blocos/texto/titulo.dart';
@@ -67,6 +72,11 @@ const blocosPadrao = <DefinicaoDeBloco>[
   DefAgamotto(),
   DefVideo(),
   DefAudio(),
+  DefPiu(),
+  DefFotogram(),
+  DefChat(),
+  DefNotificacao(),
+  DefManchete(),
 ];
 
 /// Registro com todos os blocos prontos.

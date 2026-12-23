@@ -1,0 +1,9 @@
+Fontes da 0.7 (redes, chat, notificação e manchete), todas sob a SIL Open Font License 1.1
+(https://openfontlicense.org):
+
+- Inter (Rasmus Andersson e contribuidores) - Inter-Regular.ttf, Inter-Bold.ttf
+- UnifrakturMaguntia (J. Victor Gaultney, Hamburg Typemakers) - UnifrakturMaguntia-Book.ttf
+- Playfair Display (Claus Eggers Sørensen) - PlayfairDisplay-Bold.ttf
+- EB Garamond (Georg Duffner, Octavio Pardo) - EBGaramond-Regular.ttf
+
+Baixadas do Google Fonts. Os arquivos acompanham o pacote e não são modificados.
