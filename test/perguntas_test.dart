@@ -303,11 +303,38 @@ void testesDosModosAvancados() {
       final atual = [...certa]..sort((a, b) => ys[a]!.compareTo(ys[b]!));
       final i = [for (var k = 0; k < 3; k++) k].firstWhere((k) => atual[k] != certa[k], orElse: () => -1);
       if (i < 0) break;
-      await t.tap(find.text('↑').at(atual.indexOf(certa[i])));
+      await t.tap(find.byKey(const ValueKey('subir')).at(atual.indexOf(certa[i])));
       await t.pumpAndSettle();
     }
     await tocar(t, 'Verificar');
     expect(tem('3 de 3 na posição certa.') || tem('Isso!'), isTrue);
+  });
+
+  testWidgets('ordenar e classificar aceitam arrastar e soltar', (t) async {
+    await t.pumpWidget(montar(bloco(pergunta({'modo': 'ordenar', 'enunciado': 'Ordem:', 'itens': ['um', 'dois', 'três']}, id: 'dd1'))));
+    // Os itens começam embaralhados: pega a primeira linha e leva até a última.
+    List<String> fila() => ['um', 'dois', 'três']..sort((a, b) => t.getCenter(find.text(a)).dy.compareTo(t.getCenter(find.text(b)).dy));
+    final antes = fila();
+    final alca = find.byType(Draggable<int>).first;
+    await t.drag(alca, Offset(0, t.getCenter(find.text(antes.last)).dy - t.getCenter(find.text(antes.first)).dy));
+    await t.pumpAndSettle();
+    expect(fila(), [antes[1], antes[2], antes[0]], reason: 'a primeira linha desceu para o fim');
+
+    await t.pumpWidget(montar(bloco(pergunta({
+      'modo': 'classificar',
+      'enunciado': 'Grupos:',
+      'grupos': ['como r', 'como r2'],
+      'itens': [{'t': 'borda', 'g': 0}, {'t': 'área', 'g': 1}],
+    }, id: 'dd2'))));
+    final alvo = t.getCenter(find.text('como r2'));
+    await t.drag(find.text('área'), alvo - t.getCenter(find.text('área')) + const Offset(0, 30));
+    await t.pumpAndSettle();
+    final alvo0 = t.getCenter(find.text('como r').first);
+    await t.drag(find.text('borda'), alvo0 - t.getCenter(find.text('borda')) + const Offset(0, 30));
+    await t.pumpAndSettle();
+    expect(find.text('Todos os itens estão nos grupos.'), findsOneWidget);
+    await tocar(t, 'Verificar');
+    expect(tem('Isso!'), isTrue);
   });
 
   testWidgets('ligar, classificar e ponto no gráfico', (t) async {

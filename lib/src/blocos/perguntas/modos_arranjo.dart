@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:moore_motor/moore_motor.dart' show Efeito;
 
 import '../../comum/arquivos.dart';
+import '../../comum/icones.dart';
 import '../../comum/moldura.dart';
 import '../../licao/ambiente.dart';
 import '../../modelo/valores.dart';
@@ -26,7 +27,7 @@ class ModoOrdenar extends ModoDePergunta {
   @override
   String get nome => 'Colocar em ordem';
   @override
-  String get descricao => 'Arraste os itens para pôr em ordem; as setas ao lado de cada item também movem.';
+  String get descricao => 'Arraste os itens pelos pontinhos para pôr em ordem (segurar a linha toda também arrasta); as setas ao lado de cada item também movem.';
   @override
   List<ParametroDeBloco> get parametros => const [
         ParametroDeBloco('itens', TipoDeCampo.lista, obrigatorio: true, nota: 'texto[] na ordem correta'),
@@ -93,23 +94,31 @@ class _OrdenarState extends State<_Ordenar> {
   Widget build(BuildContext context) {
     final c = TemaBlocos.coresDe(context);
     final corpo = DefaultTextStyle.of(context).style.fontSize ?? 17;
-    Widget seta(String t, VoidCallback? aoTocar, String rotulo) => Semantics(
+    Widget seta(bool cima, VoidCallback? aoTocar, String rotulo) => Semantics(
           button: true,
           label: rotulo,
           child: GestureDetector(
+            key: ValueKey(cima ? 'subir' : 'descer'),
             onTap: aoTocar,
-            child: SizedBox(width: 32, height: 40, child: Center(child: Text(t, style: TextStyle(fontSize: corpo, color: aoTocar == null ? c.linha : c.roxoTexto, fontWeight: FontWeight.w700)))),
+            behavior: HitTestBehavior.opaque,
+            child: SizedBox(
+              width: 32,
+              height: 44,
+              child: Center(
+                child: Transform.rotate(angle: cima ? 3.14159 : 0, child: IconeDesenhado(TipoDeIcone.chevron, cor: aoTocar == null ? c.linha : c.roxoTexto, tamanho: corpo * 1.15)),
+              ),
+            ),
           ),
         );
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Text('Segure um item e arraste, ou use as setas.', style: TextStyle(fontSize: corpo * .8, color: c.suave)),
+      Text('Arraste pelos pontinhos para pôr em ordem. As setas também movem.', style: TextStyle(fontSize: corpo * .8, color: c.suave)),
       const SizedBox(height: 8),
       for (var pos = 0; pos < _ordem.length; pos++)
         DragTarget<int>(
           onAcceptWithDetails: (d) => _mover(d.data, pos),
           builder: (context, candidatos, _) {
             final r = _res?[pos];
-            Widget linha({bool arrastando = false}) => Padding(
+            Widget linha({bool arrastando = false, Widget? pegador}) => Padding(
                   padding: const EdgeInsets.only(bottom: 8),
                   child: Moldura(
                     fundo: r == null ? c.cartao : (r ? c.ok : c.ruim),
@@ -118,7 +127,7 @@ class _OrdenarState extends State<_Ordenar> {
                     raio: 14,
                     rascunho: arrastando ? false : null,
                     semente: widget.d.semente + _ordem[pos],
-                    padding: const EdgeInsets.fromLTRB(10, 4, 4, 4),
+                    padding: const EdgeInsets.fromLTRB(10, 2, 2, 2),
                     child: Row(children: [
                       Container(
                         width: 26,
@@ -128,22 +137,39 @@ class _OrdenarState extends State<_Ordenar> {
                         child: Text('${pos + 1}', style: FonteBloco.titulo.estilo(tamanho: corpo * .8, cor: c.roxoTexto, peso: FontWeight.w700, altura: 1)),
                       ),
                       const SizedBox(width: 10),
-                      Expanded(child: TextoRico(_itens[_ordem[pos]])),
+                      Expanded(child: Padding(padding: const EdgeInsets.symmetric(vertical: 8), child: TextoRico(_itens[_ordem[pos]]))),
                       if (!widget.c.travado && !arrastando) ...[
-                        seta('↑', pos == 0 ? null : () => _mover(pos, pos - 1), 'subir'),
-                        seta('↓', pos == _ordem.length - 1 ? null : () => _mover(pos, pos + 1), 'descer'),
-                        SizedBox(width: 30, height: 40, child: Center(child: Text('≡', style: TextStyle(fontSize: corpo * 1.2, color: c.suave)))),
+                        seta(true, pos == 0 ? null : () => _mover(pos, pos - 1), 'subir'),
+                        seta(false, pos == _ordem.length - 1 ? null : () => _mover(pos, pos + 1), 'descer'),
                       ],
+                      if (!widget.c.travado) pegador ?? SizedBox(width: 38, height: 44, child: Center(child: IconeDesenhado(TipoDeIcone.arrastar, cor: c.roxoTexto, tamanho: corpo * 1.1))),
                     ]),
                   ),
                 );
             if (widget.c.travado) return linha();
             final largura = (context.findRenderObject() as RenderBox?)?.size.width;
+            Widget feedback() => DefaultTextStyle(
+                  style: DefaultTextStyle.of(context).style,
+                  child: Transform.rotate(
+                    angle: -.012,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(borderRadius: BorderRadius.circular(16), boxShadow: const [BoxShadow(color: Color(0x40000000), blurRadius: 14, offset: Offset(0, 6))]),
+                      child: SizedBox(width: largura ?? 280, child: linha(arrastando: true)),
+                    ),
+                  ),
+                );
+            // Os pontinhos arrastam na hora (mouse e dedo); segurar a linha toda também arrasta.
+            final pegador = Draggable<int>(
+              data: pos,
+              feedback: feedback(),
+              childWhenDragging: const SizedBox(width: 38, height: 44),
+              child: SizedBox(width: 38, height: 44, child: Center(child: IconeDesenhado(TipoDeIcone.arrastar, cor: c.roxoTexto, tamanho: corpo * 1.1))),
+            );
             return LongPressDraggable<int>(
               data: pos,
-              feedback: DefaultTextStyle(style: DefaultTextStyle.of(context).style, child: SizedBox(width: largura ?? 280, child: linha(arrastando: true))),
+              feedback: feedback(),
               childWhenDragging: Opacity(opacity: .3, child: linha()),
-              child: linha(),
+              child: linha(pegador: pegador),
             );
           },
         ),
@@ -343,7 +369,7 @@ class ModoClassificar extends ModoDePergunta {
   @override
   String get nome => 'Classificar em grupos';
   @override
-  String get descricao => 'Arraste (ou toque) cada item para a caixa do grupo.';
+  String get descricao => 'Arraste (ou toque) cada item para a caixa do grupo. O que já foi colocado também se arrasta, de um grupo para outro ou de volta ao banco.';
   @override
   List<ParametroDeBloco> get parametros => const [
         ParametroDeBloco('grupos', TipoDeCampo.lista, obrigatorio: true, nota: 'texto[]'),
@@ -428,25 +454,58 @@ class _ClassificarState extends State<_Classificar> {
           child: Text('${_itens[i]['t'] ?? ''}', style: FonteBloco.titulo.estilo(tamanho: corpo * .9, cor: c.tinta, peso: FontWeight.w700)),
         );
     final solta = [for (final i in _ordem) if (!_onde.containsKey(i)) i];
-    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      if (solta.isNotEmpty)
-        Wrap(spacing: 8, runSpacing: 8, children: [
-          for (final i in solta)
-            LongPressDraggable<int>(
-              data: i,
-              feedback: DefaultTextStyle(style: DefaultTextStyle.of(context).style, child: ficha(i, selecionada: true)),
-              childWhenDragging: Opacity(opacity: .3, child: ficha(i)),
-              child: GestureDetector(
-                onTap: widget.c.travado
-                    ? null
-                    : () {
-                        AmbienteDaLicao.tocar(context, Efeito.pegar);
-                        setState(() => _sel = _sel == i ? null : i);
-                      },
-                child: ficha(i, selecionada: _sel == i),
-              ),
+    Widget arrastavel(int i, {bool? ok, bool pegavel = true}) {
+      Widget voa() => DefaultTextStyle(
+            style: DefaultTextStyle.of(context).style,
+            child: DecoratedBox(
+              decoration: BoxDecoration(borderRadius: BorderRadius.circular(12), boxShadow: const [BoxShadow(color: Color(0x40000000), blurRadius: 10, offset: Offset(0, 4))]),
+              child: ficha(i, selecionada: true),
             ),
-        ]),
+          );
+      return Draggable<int>(
+        data: i,
+        maxSimultaneousDrags: widget.c.travado ? 0 : 1,
+        feedback: voa(),
+        childWhenDragging: Opacity(opacity: .3, child: ficha(i, ok: ok)),
+        child: GestureDetector(
+          onTap: widget.c.travado
+              ? null
+              : () {
+                  AmbienteDaLicao.tocar(context, Efeito.pegar);
+                  setState(() {
+                    if (_onde.containsKey(i)) {
+                      _onde.remove(i);
+                      _res = null;
+                    } else {
+                      _sel = _sel == i ? null : i;
+                    }
+                  });
+                },
+          child: ficha(i, selecionada: _sel == i, ok: ok),
+        ),
+      );
+    }
+
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      // O banco também recebe: soltar um item aqui o tira do grupo.
+      DragTarget<int>(
+        onAcceptWithDetails: (d) {
+          if (widget.c.travado) return;
+          setState(() {
+            _onde.remove(d.data);
+            _res = null;
+          });
+        },
+        builder: (context, candidatos, _) => AnimatedContainer(
+          duration: const Duration(milliseconds: 120),
+          constraints: const BoxConstraints(minHeight: 46),
+          padding: const EdgeInsets.all(4),
+          decoration: BoxDecoration(color: candidatos.isNotEmpty ? c.roxo.withValues(alpha: .08) : null, borderRadius: BorderRadius.circular(14)),
+          child: solta.isEmpty
+              ? Center(child: Text('Todos os itens estão nos grupos.', style: TextStyle(fontSize: corpo * .85, color: c.suave)))
+              : Wrap(spacing: 8, runSpacing: 8, children: [for (final i in solta) arrastavel(i)]),
+        ),
+      ),
       const SizedBox(height: 12),
       LayoutBuilder(builder: (context, k) {
         final colunas = _grupos.length > 2 && k.maxWidth >= 360 ? 2 : 1;
@@ -475,11 +534,7 @@ class _ClassificarState extends State<_Classificar> {
                         const SizedBox(height: 6),
                         Wrap(spacing: 6, runSpacing: 6, children: [
                           for (final e in _onde.entries)
-                            if (e.value == g)
-                              GestureDetector(
-                                onTap: widget.c.travado ? null : () => setState(() => _onde.remove(e.key)),
-                                child: ficha(e.key, ok: _res?[e.key]),
-                              ),
+                            if (e.value == g) arrastavel(e.key, ok: _res?[e.key]),
                         ]),
                       ]),
                     ),
@@ -490,7 +545,7 @@ class _ClassificarState extends State<_Classificar> {
         ]);
       }),
       const SizedBox(height: 6),
-      Text('Toque num item e depois no grupo, ou segure e arraste. Toque num item já colocado para tirar.', style: TextStyle(fontSize: corpo * .8, color: c.suave)),
+      Text('Arraste cada item até o grupo (ou toque no item e depois no grupo). Arraste de volta ou toque num item colocado para tirar.', style: TextStyle(fontSize: corpo * .8, color: c.suave)),
     ]);
   }
 }

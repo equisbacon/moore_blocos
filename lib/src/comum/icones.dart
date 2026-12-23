@@ -3,7 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/widgets.dart';
 
 /// Ícones de reprodução desenhados (o navegador troca ▶ e ↺ por emoji).
-enum TipoDeIcone { play, pausa, repetir, setas }
+enum TipoDeIcone { play, pausa, repetir, setas, chevron, olho, arrastar }
 
 class IconeDesenhado extends StatelessWidget {
   const IconeDesenhado(this.tipo, {super.key, this.cor = const Color(0xFFFFFFFF), this.tamanho = 20});
@@ -47,6 +47,22 @@ class _PintorDeIcone extends CustomPainter {
         canvas.drawArc(r, -math.pi / 2 + .5, math.pi * 1.6, false, traco);
         final fim = Offset(w / 2 + math.cos(-math.pi / 2 + .5) * r.width / 2, h / 2 + math.sin(-math.pi / 2 + .5) * r.height / 2);
         canvas.drawPath(Path()..moveTo(fim.dx + w * .02, fim.dy - h * .2)..lineTo(fim.dx, fim.dy)..lineTo(fim.dx + w * .2, fim.dy + h * .04), traco);
+      case TipoDeIcone.chevron:
+        canvas.drawPath(Path()..moveTo(w * .2, h * .36)..lineTo(w * .5, h * .66)..lineTo(w * .8, h * .36), traco..strokeWidth = w * .14);
+      case TipoDeIcone.olho:
+        final olho = Path()
+          ..moveTo(w * .06, h * .5)
+          ..quadraticBezierTo(w * .5, h * .06, w * .94, h * .5)
+          ..quadraticBezierTo(w * .5, h * .94, w * .06, h * .5)
+          ..close();
+        canvas.drawPath(olho, traco..strokeWidth = w * .09);
+        canvas.drawCircle(Offset(w * .5, h * .5), w * .16, cheio);
+      case TipoDeIcone.arrastar:
+        for (final x in [.36, .64]) {
+          for (final y in [.22, .5, .78]) {
+            canvas.drawCircle(Offset(w * x, h * y), w * .075, cheio);
+          }
+        }
       case TipoDeIcone.setas:
         canvas.drawPath(Path()..moveTo(w * .36, h * .26)..lineTo(w * .12, h * .5)..lineTo(w * .36, h * .74), traco);
         canvas.drawPath(Path()..moveTo(w * .64, h * .26)..lineTo(w * .88, h * .5)..lineTo(w * .64, h * .74), traco);

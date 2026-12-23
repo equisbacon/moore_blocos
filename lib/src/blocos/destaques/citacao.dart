@@ -1,6 +1,9 @@
+import 'dart:math' as math;
+
 import 'package:flutter/widgets.dart';
 
 import '../../comum/moldura.dart';
+import '../../comum/rascunho.dart';
 import '../../modelo/bloco.dart';
 import '../../modelo/valores.dart';
 import '../../registro/definicao.dart';
@@ -67,21 +70,25 @@ class Citacao extends StatelessWidget {
           ]),
         );
       case 'manuscrita':
-        return DecoratedBox(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(4),
-            gradient: const RadialGradient(colors: [Color(0xFFF4ECD8), Color(0xFFF4ECD8), Color(0xFFE3D1AC)], stops: [0, .55, 1], radius: 1.1),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(22, 20, 22, 20),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-              TextoRico(texto, estilo: FonteBloco.caneta.estilo(tamanho: corpo * 26 / 17 / 1.25, cor: const Color(0xFF3B2A14))),
-              if (assinatura != null)
-                Padding(
-                  padding: const EdgeInsets.only(top: 8),
-                  child: TextoRico(assinatura, estilo: FonteBloco.serifa.estilo(tamanho: corpo * 15 / 17, cor: const Color(0xFF6B5232), italico: FontStyle.italic)),
-                ),
-            ]),
+        // Bilhete em papel rasgado, com fita e sombra: sem degradê de "pergaminho".
+        return Padding(
+          padding: const EdgeInsets.fromLTRB(4, 12, 4, 8),
+          child: Transform.rotate(
+            angle: ((semente % 5) - 2) * .004,
+            child: CustomPaint(
+              painter: _PintorDoBilhete(semente),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(24, 26, 24, 24),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+                  TextoRico(texto, estilo: FonteBloco.caneta.estilo(tamanho: corpo * 26 / 17 / 1.25, cor: const Color(0xFF2B2A33))),
+                  if (assinatura != null)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 8),
+                      child: TextoRico(assinatura, estilo: FonteBloco.serifa.estilo(tamanho: corpo * 15 / 17, cor: const Color(0xFF5C5560), italico: FontStyle.italic)),
+                    ),
+                ]),
+              ),
+            ),
           ),
         );
       default:
@@ -105,4 +112,55 @@ class Citacao extends StatelessWidget {
         ]);
     }
   }
+}
+
+/// Folha rasgada em cima e embaixo, com sombra curta e um pedaço de fita.
+class _PintorDoBilhete extends CustomPainter {
+  _PintorDoBilhete(this.semente);
+  final int semente;
+
+  Path _folha(Size s) {
+    final r = math.Random(semente);
+    final pts = <Offset>[];
+    double j(double amp) => (r.nextDouble() - .5) * 2 * amp;
+    // Topo (rasgado), direita, fundo (rasgado) e esquerda, a cada ~7 px.
+    for (var x = 0.0; x < s.width; x += 7) {
+      pts.add(Offset(x, 6 + j(2.6)));
+    }
+    for (var y = 6.0; y < s.height - 6; y += 14) {
+      pts.add(Offset(s.width - 1 + j(1.2), y));
+    }
+    for (var x = s.width; x > 0; x -= 7) {
+      pts.add(Offset(x, s.height - 6 + j(3.2)));
+    }
+    for (var y = s.height - 6; y > 6; y -= 14) {
+      pts.add(Offset(1 + j(1.2), y));
+    }
+    return Path()..addPolygon(pts, true);
+  }
+
+  @override
+  void paint(Canvas canvas, Size s) {
+    final folha = _folha(s);
+    canvas.drawPath(folha.shift(const Offset(2, 3.5)), Paint()..color = const Color(0x26000000));
+    canvas.drawPath(folha, Paint()..color = const Color(0xFFFAF6EC));
+    // Linhas de caderno bem fracas, só para dar chão à letra.
+    final pauta = Paint()..color = const Color(0x1F5B6B9A)..strokeWidth = 1;
+    canvas.save();
+    canvas.clipPath(folha);
+    for (var y = 40.0; y < s.height - 10; y += 30) {
+      canvas.drawLine(Offset(0, y), Offset(s.width, y), pauta);
+    }
+    canvas.restore();
+    // Fita no topo.
+    canvas.save();
+    canvas.translate(s.width / 2, 8);
+    canvas.rotate(-.05);
+    final fita = tremer(Path()..addRect(Rect.fromCenter(center: Offset.zero, width: 74, height: 22)), amp: .5, semente: semente);
+    canvas.drawPath(fita, Paint()..color = const Color(0x99F1C24A));
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_PintorDoBilhete o) => o.semente != semente;
 }

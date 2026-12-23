@@ -216,13 +216,16 @@ void testesDaInteracao() {
         ],
       },
     })));
+    final sem = t.ensureSemantics();
     await t.pump(const Duration(milliseconds: 400));
-    expect(find.textContaining('Primeira fala'), findsOneWidget);
-    expect(find.textContaining('Segunda fala'), findsNothing);
+    // Os balões são desenhados no canvas; o texto fica no rótulo de semântica.
+    expect(find.bySemanticsLabel(RegExp('Primeira fala')), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp('Segunda fala')), findsNothing);
     await t.tap(find.byType(QuadroDeHQ));
     await t.pump(const Duration(milliseconds: 400));
-    expect(find.textContaining('Segunda fala'), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp('Segunda fala')), findsOneWidget);
     semErros(t, 'tirinha');
+    sem.dispose();
   });
 
   testWidgets('personagem: cada toque passa para a fala seguinte e volta ao início', (t) async {
@@ -234,16 +237,19 @@ void testesDaInteracao() {
         'falas': [{'texto': 'Que foi?'}, {'texto': 'Chega.'}],
       },
     })));
-    expect(find.textContaining('Que foi?'), findsNothing);
+    final sem = t.ensureSemantics();
+    final fala1 = find.bySemanticsLabel(RegExp(r'Que foi\?')), fala2 = find.bySemanticsLabel(RegExp('Chega'));
+    expect(fala1, findsNothing);
     await t.tap(find.byType(PersonagemInterativo));
     await t.pump(const Duration(milliseconds: 300));
-    expect(find.textContaining('Que foi?'), findsOneWidget);
+    expect(fala1, findsOneWidget);
     await t.tap(find.byType(PersonagemInterativo));
     await t.pump(const Duration(milliseconds: 300));
-    expect(find.textContaining('Chega.'), findsOneWidget);
+    expect(fala2, findsOneWidget);
     await t.tap(find.byType(PersonagemInterativo));
     await t.pump(const Duration(milliseconds: 300));
-    expect(find.textContaining('Que foi?'), findsOneWidget);
+    expect(fala1, findsOneWidget);
+    sem.dispose();
   });
 
   testWidgets('número grande conta até o valor final com vírgula e sufixo', (t) async {

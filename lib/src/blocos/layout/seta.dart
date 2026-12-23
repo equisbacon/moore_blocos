@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/widgets.dart';
 
 import '../../comum/moldura.dart';
+import '../../comum/seta_mao.dart';
 import '../../modelo/bloco.dart';
 import '../../modelo/valores.dart';
 import '../../registro/definicao.dart';
@@ -53,7 +54,7 @@ class SetaEntre extends StatelessWidget {
     final c = TemaBlocos.coresDe(context);
     return Semantics(
       label: dupla ? 'seta nos dois sentidos' : 'seta para baixo',
-      child: Center(child: SizedBox(width: curva ? 56 : 28, height: 44, child: CustomPaint(painter: _PintorSetaEntre(c.roxo, dupla, curva)))),
+      child: Center(child: SizedBox(width: curva ? 70 : 34, height: 60, child: CustomPaint(painter: _PintorSetaEntre(c.roxo, dupla, curva)))),
     );
   }
 }
@@ -65,23 +66,17 @@ class _PintorSetaEntre extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size s) {
-    final p = Paint()
-      ..color = cor
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 3.2
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round;
     final x = s.width / 2;
-    final path = Path()..moveTo(x, dupla ? 8 : 2);
+    final ini = Offset(x, dupla ? 15 : 4), fim = Offset(x, s.height - (dupla ? 15 : 4));
+    final haste = Path()..moveTo(ini.dx, ini.dy);
     if (curva) {
-      path.cubicTo(s.width - 2, s.height * .3, 2, s.height * .7, x, s.height - 8);
+      // Arco largo para o lado, como a seta que a gente rabisca entre dois blocos.
+      haste.cubicTo(s.width - 4, s.height * .18, s.width - 4, s.height * .82, fim.dx + 3, fim.dy);
     } else {
-      path.lineTo(x, s.height - 8);
+      // Quase reta, com leve barriga: reta perfeita parece de régua.
+      haste.cubicTo(x + 4, s.height * .35, x - 4, s.height * .65, fim.dx, fim.dy);
     }
-    canvas.drawPath(path, p);
-    final a = curva ? 0.0 : 0.0;
-    canvas.drawPath(Path()..moveTo(x - 8 + a, s.height - 16)..lineTo(x, s.height - 6)..lineTo(x + 8 - a, s.height - 16), p);
-    if (dupla) canvas.drawPath(Path()..moveTo(x - 8, 16)..lineTo(x, 6)..lineTo(x + 8, 16), p);
+    desenharSetaMao(canvas, haste, cor: cor, largura: 3.4, semente: dupla ? 4 : 2, pontaNoInicio: dupla, tamanhoDaPonta: 15);
   }
 
   @override
@@ -196,32 +191,15 @@ class _PintorDoMapa extends CustomPainter {
     return a + d * math.min(sx, sy);
   }
 
-  void _ponta(Canvas canvas, Offset ponta, Offset de, Paint p) {
-    final ang = math.atan2(ponta.dy - de.dy, ponta.dx - de.dx);
-    canvas.drawPath(
-      Path()
-        ..moveTo(ponta.dx - math.cos(ang - .5) * 11, ponta.dy - math.sin(ang - .5) * 11)
-        ..lineTo(ponta.dx, ponta.dy)
-        ..lineTo(ponta.dx - math.cos(ang + .5) * 11, ponta.dy - math.sin(ang + .5) * 11),
-      p,
-    );
-  }
-
   @override
   void paint(Canvas canvas, Size size) {
     for (final l in ligacoes) {
       final a = centros[l.de]!, b = centros[l.para]!;
       final cor = c.ler(l.cor) ?? c.roxo;
-      final p = Paint()
-        ..color = cor
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2.6
-        ..strokeCap = StrokeCap.round
-        ..strokeJoin = StrokeJoin.round;
       final mid = Offset.lerp(a, b, .5)!;
       final d = b - a;
       final norm = d.distance == 0 ? Offset.zero : Offset(-d.dy, d.dx) / d.distance;
-      final ctrl = l.curva ? mid + norm * 36 : mid;
+      final ctrl = l.curva ? mid + norm * 40 : mid;
       final ini = _borda(a, l.curva ? ctrl : b), fim = _borda(b, l.curva ? ctrl : a);
       final path = Path()..moveTo(ini.dx, ini.dy);
       if (l.curva) {
@@ -229,26 +207,16 @@ class _PintorDoMapa extends CustomPainter {
       } else {
         path.lineTo(fim.dx, fim.dy);
       }
-      var desenho = path;
-      if (l.tracejada) {
-        desenho = Path();
-        for (final m in path.computeMetrics()) {
-          for (var s = 0.0; s < m.length; s += 12) {
-            desenho.addPath(m.extractPath(s, math.min(m.length, s + 7)), Offset.zero);
-          }
-        }
-      }
-      canvas.drawPath(desenho, p);
-      _ponta(canvas, fim, l.curva ? ctrl : ini, p);
-      if (l.dupla) _ponta(canvas, ini, l.curva ? ctrl : fim, p);
+      desenharSetaMao(canvas, path, cor: cor, largura: 2.8, semente: l.de.length * 7 + l.para.length * 3 + 1, pontaNoInicio: l.dupla, tracejada: l.tracejada, tamanhoDaPonta: 12);
       if (l.rotulo != null && l.rotulo!.isNotEmpty) {
         final pos = l.curva ? Offset((ini.dx + 2 * ctrl.dx + fim.dx) / 4, (ini.dy + 2 * ctrl.dy + fim.dy) / 4) : mid;
         final tp = TextPainter(
           text: TextSpan(text: l.rotulo, style: FonteBloco.titulo.estilo(tamanho: corpo * .76, cor: cor, peso: FontWeight.w700)),
           textDirection: TextDirection.ltr,
         )..layout();
-        final r = RRect.fromRectAndRadius(Rect.fromCenter(center: pos, width: tp.width + 12, height: tp.height + 4), const Radius.circular(8));
+        final r = RRect.fromRectAndRadius(Rect.fromCenter(center: pos, width: tp.width + 16, height: tp.height + 6), const Radius.circular(9));
         canvas.drawRRect(r, Paint()..color = c.fundo);
+        canvas.drawRRect(r, Paint()..color = cor..style = PaintingStyle.stroke..strokeWidth = 1.5);
         tp.paint(canvas, pos - Offset(tp.width / 2, tp.height / 2));
       }
     }

@@ -19,6 +19,11 @@ const _apelidos = {
   'moopreo': 'preocupado',
   'mootedio': 'tedio',
   'moofome': 'fome',
+  // Quadros do exemplo de animação do catálogo (Moore mudando de expressão).
+  'moof0': 'feliz',
+  'moof1': 'surpreso',
+  'moof2': 'desconfiado',
+  'moof3': 'planejando',
 };
 
 /// Caminho do PNG de [quem] com [expressao]; null se não houver.

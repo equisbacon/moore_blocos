@@ -47,6 +47,198 @@ class _PaginaBlocosState extends State<PaginaBlocos> {
 
   /// Exemplos a mais para a vitrine (variações que o catálogo HTML não mostrava).
   static final _exemplosAlemDoCatalogo = <String, List<Map<String, Object?>>>{
+    'paragrafo': [
+      {
+        'rotulo': 'Todos os recursos de texto',
+        'bloco': {
+          'id': 'par-todos',
+          'type': 'paragrafo',
+          'data': {
+            'texto': 'A pizza gigante tem <b>45 cm</b> de diâmetro e as duas médias, <i>30 cm</i> cada. O <span data-tip="Metade do diâmetro. Toque de novo para fechar.">raio</span> da gigante é 22,5 cm; a palavra <a data-wiki="hipotenusa">hipotenusa</a> nem aparece aqui, mas a <a data-wiki="inercia">inércia</a> do Matheus faz ele pedir a maior. '
+                'A área é \$\\pi r^2\$, ou seja, \$\\pi \\cdot 22{,}5^2 \\approx 1\\,590\\ \\text{cm}^2\$. Quem somou os diâmetros fez <s>30 + 30 = 60</s> <span data-estilo="riscado">60 cm de pizza</span>, e a conta não fecha. '
+                '<span data-fala="fernanda">Fernanda</span> sublinha o que importa: <mark><u>área cresce com o quadrado</u></mark>. <span data-fala="matheus">Matheus</span> só quer comer. <span data-fala="moore">Moore</span> dorme em cima do cálculo. '
+                'Em letra de <span data-estilo="mao">mão</span> também vale. Marcas: <mark>amarelo</mark>, <mark data-cor="verde">verde</mark>, <mark data-cor="roxo">roxo</mark>, <mark data-cor="vermelho">vermelho</mark>. '
+                'No código, <code>area(45)</code> e <kbd>Enter</kbd>. Medidas: H<sub>2</sub>O, cm<sup>2</sup>.',
+          },
+        },
+      },
+      {
+        'rotulo': 'Capitular com dica e termo da wiki',
+        'bloco': {
+          'id': 'par-cap',
+          'type': 'paragrafo',
+          'data': {
+            'capitular': true,
+            'texto': 'Era uma vez uma pizza de 45 centímetros e duas de 30. Mesmo preço. O Matheus já tinha escolhido antes de alguém terminar a <span data-tip="Dizer em voz alta o que está pensando.">frase</span>, e a Fernanda abriu o caderno para calcular o <a data-wiki="raio">raio</a> de cada uma.',
+          },
+        },
+      },
+    ],
+    'tirinha': [
+      {
+        'rotulo': 'Pizza em quatro quadros',
+        'bloco': {
+          'id': 'tir-pizza',
+          'type': 'tirinha',
+          'data': {
+            'quadros': [
+              {
+                'cenario': 'sala',
+                'variante': 1,
+                'personagens': [
+                  {'quem': 'fernanda', 'pose': 'normal'},
+                  {'quem': 'matheus', 'pose': 'celular'},
+                ],
+                'baloes': [
+                  {'quem': 'matheus', 'texto': 'Achei uma promoção. A gigante custa o mesmo que duas médias.'},
+                ],
+              },
+              {
+                'cenario': 'sala',
+                'variante': 1,
+                'personagens': [
+                  {'quem': 'fernanda', 'pose': 'desconfiada'},
+                  {'quem': 'matheus', 'pose': 'convencido'},
+                ],
+                'baloes': [
+                  {'quem': 'fernanda', 'texto': 'Isso é pizza ou pegadinha?'},
+                  {'quem': 'matheus', 'texto': 'As duas.'},
+                ],
+              },
+              {
+                'cenario': 'almofada',
+                'personagens': [
+                  {'quem': 'moore', 'pose': 'dormindo', 'animado': 'respirar', 'aoTocar': 'espiando'},
+                ],
+                'baloes': [
+                  {'quem': 'moore', 'texto': 'Pizza é redonda. Eu também, quando durmo.'},
+                ],
+                'efeitos': [
+                  {'tipo': 'zz'},
+                ],
+                'toque': true,
+              },
+              {
+                'cenario': 'foco',
+                'personagens': [
+                  {'quem': 'fernanda', 'pose': 'apontando'},
+                  {'quem': 'matheus', 'pose': 'gritando'},
+                ],
+                'baloes': [
+                  {'quem': 'fernanda', 'texto': 'Me dá cinco minutos!'},
+                  {'quem': 'matheus', 'texto': 'O motoboy não espera!', 'tipo': 'grito'},
+                ],
+                'efeitos': [
+                  {'tipo': 'suor', 'quem': 'fernanda'},
+                  {'tipo': 'ono', 'texto': 'TOC TOC', 'quem': 'matheus'},
+                ],
+              },
+            ],
+          },
+        },
+      },
+      {
+        'rotulo': 'Entregador e narração',
+        'bloco': {
+          'id': 'tir-porta',
+          'type': 'tirinha',
+          'data': {
+            'quadros': [
+              {
+                'cenario': 'porta',
+                'personagens': [
+                  {'quem': 'entregador', 'pose': 'caixa', 'x': .62},
+                  {'quem': 'moore', 'pose': 'alerta', 'x': .22},
+                ],
+                'baloes': [
+                  {'quem': '', 'texto': 'Às 20h07, alguém bateu na porta.', 'tipo': 'narracao'},
+                  {'quem': 'entregador', 'texto': 'Pizza gigante para o Matheus!'},
+                  {'quem': 'moore', 'texto': 'Gigante quer dizer que sobra pra mim?', 'tipo': 'pensamento'},
+                ],
+                'efeitos': [
+                  {'tipo': 'exclamacao', 'quem': 'moore'},
+                ],
+              },
+              {
+                'cenario': 'noite',
+                'personagens': [
+                  {'quem': 'matheus', 'pose': 'sorrindo', 'x': .3},
+                  {'quem': 'fernanda', 'pose': 'pensando', 'x': .74},
+                ],
+                'baloes': [
+                  {'quem': 'matheus', 'texto': 'Chegou! Quarenta e cinco centímetros de felicidade.'},
+                  {'quem': 'fernanda', 'texto': 'Falta conferir se são mesmo.', 'tipo': 'sussurro'},
+                ],
+                'efeitos': [
+                  {'tipo': 'brilho', 'quem': 'matheus'},
+                ],
+              },
+            ],
+          },
+        },
+      },
+      {
+        'rotulo': 'Cenários e variantes',
+        'bloco': {
+          'id': 'tir-cenarios',
+          'type': 'tirinha',
+          'data': {
+            'sequencia': false,
+            'quadros': [
+              for (final (cen, v, pose, quem, fala) in [
+                ('sala', 0, 'feliz', 'moore', 'Sala, janela de noite.'),
+                ('sala', 2, 'planejando', 'moore', 'Sala, outra parede.'),
+                ('quarto', 0, 'feliz', 'moore', 'Quarto.'),
+                ('cozinha', 0, 'fome', 'moore', 'Cozinha. Tem fome aqui.'),
+                ('rua', 0, 'alerta', 'moore', 'Rua.'),
+                ('escola', 0, 'planejando', 'moore', 'Escola.'),
+                ('laboratorio', 0, 'feliz', 'moore', 'Laboratório.'),
+                ('tom', 1, 'feliz', 'moore', 'Fundo de cor com retícula.'),
+              ])
+                {
+                  'cenario': cen,
+                  'variante': v,
+                  'personagens': [
+                    {'quem': quem, 'pose': pose},
+                  ],
+                  'baloes': [
+                    {'quem': quem, 'texto': fala, 'tipo': 'fala'},
+                  ],
+                },
+            ],
+          },
+        },
+      },
+    ],
+    'animacao': [
+      {
+        'rotulo': 'Moore em corpo inteiro',
+        'bloco': {
+          'id': 'anim-moore',
+          'type': 'animacao',
+          'data': {
+            'quadros': ['hq:moore:planejando', 'hq:moore:alerta', 'hq:moore:fome', 'hq:moore:feliz'],
+            'ms': 800,
+            'legenda': 'Quatro poses, 800 ms cada. Toque para pausar.',
+            'descricao': 'Moore mudando de pose',
+            'largura': '60%',
+          },
+        },
+      },
+      {
+        'rotulo': 'Fernanda reagindo',
+        'bloco': {
+          'id': 'anim-fer',
+          'type': 'animacao',
+          'data': {
+            'quadros': ['hq:fernanda:normal', 'hq:fernanda:desconfiada', 'hq:fernanda:pensando', 'hq:fernanda:sorrindo', 'hq:fernanda:rindo'],
+            'ms': 700,
+            'legenda': 'Cinco quadros, 700 ms.',
+            'largura': '50%',
+          },
+        },
+      },
+    ],
     'biografia': [
       for (final (r, nome, foto) in [('comum', 'Moore', 'moore-dormindo'), ('rara', 'Fernanda', 'fernanda-feliz'), ('epica', 'Matheus', 'matheus-rindo'), ('lendaria', 'Moore, o gato', 'moore-feliz')])
         {

@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:moore_motor/moore_motor.dart' show Efeito;
 
 import '../../comum/moldura.dart';
+import '../../comum/rascunho.dart';
 import '../../licao/ambiente.dart';
 import '../../modelo/bloco.dart';
 import '../../modelo/valores.dart';
@@ -87,43 +88,48 @@ class _FormulaAnotadaState extends State<FormulaAnotada> {
       final p = widget.partes[i];
       final cor = p.anotada ? _cor(p, c) : tinta;
       final marcada = _sel == i;
+      final texto = FormulaTex(p.tex, tamanho: tam, cor: cor, mao: cad);
+      // No estilo toque a parte ganha fundo suave e sublinhado à mão; nos outros
+      // ela fica limpa e o rótulo faz o papel de anotação.
       final tex = SizedBox(
         height: altTex,
         child: Align(
           widthFactor: 1,
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              color: marcada ? cor.withValues(alpha: .16) : (p.anotada && st == 'toque' ? cor.withValues(alpha: .07) : null),
-              borderRadius: BorderRadius.circular(10),
-              border: p.anotada && st == 'toque' ? Border(bottom: BorderSide(color: cor, width: marcada ? 3 : 2)) : null,
-            ),
-            child: Padding(padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2), child: FormulaTex(p.tex, tamanho: tam, cor: p.anotada ? cor : tinta, mao: cad)),
-          ),
+          child: st == 'toque' && p.anotada
+              ? CustomPaint(
+                  painter: _PintorDoSublinhado(cor, marcada: marcada, semente: widget.semente + i),
+                  child: Padding(padding: const EdgeInsets.fromLTRB(7, 2, 7, 6), child: texto),
+                )
+              : Padding(padding: const EdgeInsets.symmetric(horizontal: 4), child: texto),
         ),
       );
-      final rot = p.anotada
-          ? Text(p.rotulo!, textAlign: TextAlign.center, style: fonteRotulo.estilo(tamanho: corpo * (cad ? .8 : .72), cor: cor, peso: FontWeight.w700))
-          : null;
+      Widget rotulo(double maxW) => ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: maxW),
+            child: Text(p.rotulo!, textAlign: TextAlign.center, style: fonteRotulo.estilo(tamanho: corpo * (cad ? .82 : .72), cor: cor, peso: FontWeight.w700, altura: 1.15)),
+          );
       Widget col;
       switch (st) {
         case 'setas':
+          // A seta nasce embaixo do rótulo e sobe curvando até a parte.
           col = Column(mainAxisSize: MainAxisSize.min, children: [
-            tex,
-            SizedBox(height: 34, width: 56, child: p.anotada ? CustomPaint(painter: _PintorDeSeta(cor, curva: true, semente: widget.semente + i)) : null),
-            if (rot != null) rot else SizedBox(height: corpo),
+            CustomPaint(
+              painter: p.anotada ? _PintorDeSeta(cor, curva: true, semente: widget.semente + i, altTex: altTex) : null,
+              child: Column(mainAxisSize: MainAxisSize.min, children: [tex, SizedBox(height: p.anotada ? 30 : 0)]),
+            ),
+            if (p.anotada) Padding(padding: const EdgeInsets.only(top: 2), child: rotulo(84)),
           ]);
         case 'chamadas':
           col = Column(mainAxisSize: MainAxisSize.min, children: [
-            if (rot != null)
+            if (p.anotada)
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                decoration: BoxDecoration(color: cor.withValues(alpha: .12), borderRadius: BorderRadius.circular(8), border: Border.all(color: cor, width: 1.6)),
-                child: rot,
-              )
-            else
-              SizedBox(height: corpo * 1.5),
-            SizedBox(height: 18, width: 20, child: p.anotada ? CustomPaint(painter: _PintorDeSeta(cor, curva: false, semente: widget.semente + i)) : null),
-            tex,
+                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
+                decoration: BoxDecoration(color: cor.withValues(alpha: .12), borderRadius: BorderRadius.circular(9), border: Border.all(color: cor, width: 1.6)),
+                child: rotulo(92),
+              ),
+            CustomPaint(
+              painter: p.anotada ? _PintorDeSeta(cor, curva: false, semente: widget.semente + i, altTex: altTex) : null,
+              child: Column(mainAxisSize: MainAxisSize.min, children: [SizedBox(height: p.anotada ? 20 : 0), tex]),
+            ),
           ]);
         default:
           col = tex;
@@ -150,9 +156,9 @@ class _FormulaAnotadaState extends State<FormulaAnotada> {
     Widget miolo = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Wrap(
         alignment: WrapAlignment.center,
-        crossAxisAlignment: WrapCrossAlignment.start,
-        spacing: 4,
-        runSpacing: 6,
+        crossAxisAlignment: st == 'chamadas' ? WrapCrossAlignment.end : WrapCrossAlignment.start,
+        spacing: st == 'toque' ? 2 : 6,
+        runSpacing: 10,
         children: [for (var i = 0; i < widget.partes.length; i++) parte(i)],
       ),
       AnimatedSize(
@@ -216,12 +222,35 @@ class _Pauta extends CustomPainter {
   bool shouldRepaint(_Pauta o) => false;
 }
 
-/// Seta do rótulo até a parte: curva (setas) ou reta (chamadas).
+/// Sublinhado à mão com fundo suave sob a parte colorida (estilo toque).
+class _PintorDoSublinhado extends CustomPainter {
+  _PintorDoSublinhado(this.cor, {required this.marcada, required this.semente});
+  final Color cor;
+  final bool marcada;
+  final int semente;
+
+  @override
+  void paint(Canvas canvas, Size s) {
+    final caixa = RRect.fromRectAndRadius(Offset.zero & s, const Radius.circular(10));
+    canvas.drawRRect(caixa, Paint()..color = cor.withValues(alpha: marcada ? .18 : .08));
+    final y = s.height - 3.5;
+    final linha = tremerPontos([Offset(5, y), Offset(s.width - 5, y)], fechado: false, amp: 1.1, semente: semente, passo: 6);
+    canvas.drawPath(linha, Paint()..color = cor..style = PaintingStyle.stroke..strokeWidth = marcada ? 3.2 : 2.4..strokeCap = StrokeCap.round);
+  }
+
+  @override
+  bool shouldRepaint(_PintorDoSublinhado o) => o.cor != cor || o.marcada != marcada || o.semente != semente;
+}
+
+/// Seta de anotação. Curva (setas): sai de baixo do rótulo e sobe até a parte,
+/// numa curva em "S" à mão. Reta (chamadas): desce do rótulo até a parte.
+/// O painter cobre só a parte e o vão da seta, e a seta fica no centro.
 class _PintorDeSeta extends CustomPainter {
-  _PintorDeSeta(this.cor, {required this.curva, required this.semente});
+  _PintorDeSeta(this.cor, {required this.curva, required this.semente, required this.altTex});
   final Color cor;
   final bool curva;
   final int semente;
+  final double altTex;
 
   @override
   void paint(Canvas canvas, Size s) {
@@ -231,22 +260,23 @@ class _PintorDeSeta extends CustomPainter {
       ..strokeWidth = 2.2
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round;
-    final topo = Offset(s.width / 2, 2);
+    final cx = s.width / 2;
     if (curva) {
       final lado = semente.isEven ? 1.0 : -1.0;
-      final ini = Offset(s.width / 2 + 8 * lado, s.height - 1);
-      final path = Path()
-        ..moveTo(ini.dx, ini.dy)
-        ..quadraticBezierTo(s.width / 2 + 22 * lado, s.height * .45, topo.dx, topo.dy + 2);
-      canvas.drawPath(path, p);
-      canvas.drawPath(Path()..moveTo(topo.dx - 6, topo.dy + 9)..lineTo(topo.dx, topo.dy + 1)..lineTo(topo.dx + 6, topo.dy + 9), p);
+      final topo = Offset(cx, altTex - 4), base = Offset(cx + 14 * lado, s.height - 1);
+      final caminho = Path()
+        ..moveTo(base.dx, base.dy)
+        ..cubicTo(base.dx + 12 * lado, base.dy - 8, cx - 12 * lado, topo.dy + 18, topo.dx, topo.dy + 3);
+      canvas.drawPath(tremer(caminho, amp: .6, semente: semente, passo: 4), p);
+      // Ponta: dois traços curtos que acompanham a chegada da curva.
+      canvas.drawPath(Path()..moveTo(topo.dx - 6.5, topo.dy + 10)..lineTo(topo.dx, topo.dy + 2)..lineTo(topo.dx + 6.5, topo.dy + 9), p);
     } else {
-      final x = s.width / 2;
-      canvas.drawLine(Offset(x, 0), Offset(x, s.height - 2), p);
-      canvas.drawPath(Path()..moveTo(x - 5, s.height - 8)..lineTo(x, s.height - 1)..lineTo(x + 5, s.height - 8), p);
+      final topo = Offset(cx, 1), base = Offset(cx, s.height - altTex - 3);
+      canvas.drawPath(tremerPontos([topo, base], fechado: false, amp: .8, semente: semente, passo: 5), p);
+      canvas.drawPath(Path()..moveTo(base.dx - 6, base.dy - 7)..lineTo(base.dx, base.dy)..lineTo(base.dx + 6, base.dy - 7), p);
     }
   }
 
   @override
-  bool shouldRepaint(_PintorDeSeta o) => o.cor != cor || o.curva != curva;
+  bool shouldRepaint(_PintorDeSeta o) => o.cor != cor || o.curva != curva || o.semente != semente || o.altTex != altTex;
 }

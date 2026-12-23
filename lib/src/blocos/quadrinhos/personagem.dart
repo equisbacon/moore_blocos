@@ -9,6 +9,7 @@ import '../../registro/definicao.dart';
 import '../../tema/fontes.dart';
 import '../../tema/tema_blocos.dart';
 import 'balao_hq.dart';
+import 'poses.dart';
 import 'tirinha.dart';
 
 class DefPersonagem extends DefinicaoDeBloco {
@@ -54,6 +55,12 @@ class PersonagemInterativo extends StatefulWidget {
 class _PersonagemInterativoState extends State<PersonagemInterativo> {
   int _i = -1;
 
+  Widget _corpo(String? pose) {
+    final chave = chaveDaPose(widget.quem, pose);
+    if (chave == null) return ImagemDoPersonagem(key: ValueKey(pose), quem: widget.quem, expressao: expressaoDaPose(widget.quem, pose), largura: widget.largura);
+    return PoseNaMoldura(key: ValueKey(chave), chave: chave, largura: widget.largura * 1.25);
+  }
+
   @override
   Widget build(BuildContext context) {
     final c = TemaBlocos.coresDe(context);
@@ -79,13 +86,13 @@ class _PersonagemInterativoState extends State<PersonagemInterativo> {
                     padding: const EdgeInsets.only(bottom: 2),
                     child: ConstrainedBox(
                       constraints: const BoxConstraints(maxWidth: 320),
-                      child: BalaoHQ(texto: lerTexto(fala['texto']) ?? '', tipo: lerTexto(fala['tipo']) ?? 'fala', cor: c.tinta),
+                      child: BalaoHQ(texto: lerTexto(fala['texto']) ?? '', tipo: lerTexto(fala['tipo']) ?? (widget.quem == 'moore' ? 'pensamento' : 'fala'), quem: widget.quem),
                     ),
                   ),
           ),
           AnimatedSwitcher(
             duration: const Duration(milliseconds: 160),
-            child: ImagemDoPersonagem(key: ValueKey(pose), quem: widget.quem, expressao: expressaoDaPose(widget.quem, pose), largura: widget.largura),
+            child: _corpo(pose),
           ),
           Text(widget.dica, style: FonteBloco.mao.estilo(tamanho: corpo * .8, cor: c.suave)),
         ]),

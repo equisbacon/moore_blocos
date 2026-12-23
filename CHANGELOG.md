@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.6.1 - 2026-12-23
+
+Ajustes a partir do feedback da vitrine.
+
+- `tirinha`: refeita. Personagens de corpo inteiro (42 poses em `assets/personagens/hq/`, WebP sem perda, gerado por `tool/personagens_hq`), 14 cenários pintados com traço de mão (sala com papel de parede e sofá, noite, porta, mesa, cozinha, rua, escola, laboratório, foco), balões no mesmo desenho do catálogo (elipse ajustada ao texto, contorno de tinta com segundo traço, fala/pensamento/grito/sussurro/eletrônico, balões do mesmo personagem se juntam, sem colisão), narração em caixa, efeitos (`ono`, `zz`, `suor`, `brilho`, `exclamacao`, `interrogacao`, `raios`, `vibra`) e rough em quadro, personagens e cenário. `QuadroDeHQ` e `PlanoDoQuadro` ficam públicos.
+- `personagem`: usa as poses de corpo inteiro e o balão novo.
+- `animacao`: os quadros `mooF0` a `mooF3` apontavam para a mesma imagem, por isso a animação ficava parada. Agora cada um tem a sua pose e aceita `hq:c_happy` ou `hq:moore:feliz` para usar as poses de corpo inteiro.
+- `formula`: estilo `toque` sem a borda quebrada (sublinhado à mão), rótulos de `setas` e `chamadas` com largura máxima e quebra de linha, setas desenhadas à mão.
+- `seta`: ponta e haste desenhadas à mão, rótulo com borda (`desenharSetaMao`).
+- `citacao` (manuscrita): bilhete de papel rasgado com fita, linhas fracas e leve inclinação, no lugar do fundo artificial.
+- `acordeao`: seta que gira desenhada, cartão aberto com destaque; o spoiler ganha capa de lápis tracejada, "toque para revelar" e a etiqueta "resposta".
+- `abas`: orelhas de pasta (a ativa se une ao conteúdo), rolagem lateral quando os títulos não cabem.
+- `pergunta`: `ordenar` arrasta pelos pontinhos (ou segura a linha) e mantém as setas; `classificar` arrasta cada item para o grupo (ou de volta ao banco); `arrastar` (lacunas) arrasta na hora, sem segurar.
+- `rascunho.dart` e `seta_mao.dart` em `lib/src/comum/`: tremor, tracejado e seta à mão reutilizáveis.
+- Vitrine: exemplos novos do parágrafo (todos os recursos de texto), da tirinha e da animação.
+
 ## 0.6.0 - 2026-12-22
 
 Mídia e fórmulas: `formula`, `seta`, `hotspots`, `antesDepois`, `agamotto`, `video`, `audio` (32 dos 42 blocos).

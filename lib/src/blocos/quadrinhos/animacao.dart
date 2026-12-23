@@ -12,6 +12,7 @@ import '../../tema/fontes.dart';
 import '../../tema/tema_blocos.dart';
 import '../../texto/texto_rico.dart';
 import '../midia/imagem.dart';
+import 'poses.dart';
 
 class DefAnimacao extends DefinicaoDeBloco {
   const DefAnimacao();
@@ -22,7 +23,7 @@ class DefAnimacao extends DefinicaoDeBloco {
   @override
   String get grupo => 'Quadrinhos e personagens';
   @override
-  String get descricao => 'Sequência de imagens em loop, estilo GIF, com pausa ao toque. Lottie ainda não é desenhado: aparece o aviso.';
+  String get descricao => 'Sequência de imagens em loop, estilo GIF, com pausa ao toque. Cada quadro é um id de imagem ou uma pose de corpo inteiro (hq:moore:feliz). Lottie ainda não é desenhado: aparece o aviso.';
   @override
   List<ParametroDeBloco> get parametros => const [
         ParametroDeBloco('quadros', TipoDeCampo.lista, nota: 'ids de imagem em ordem'),
@@ -81,6 +82,17 @@ class _AnimacaoState extends State<Animacao> {
     }
   }
 
+  /// `hq:c_happy` (chave de corpo inteiro) ou `hq:moore:feliz` (quem e pose).
+  String? _poseDe(String id) {
+    if (!id.startsWith('hq:')) return null;
+    final r = id.substring(3);
+    if (r.contains(':')) {
+      final i = r.indexOf(':');
+      return chaveDaPose(r.substring(0, i), r.substring(i + 1));
+    }
+    return posesHQ.containsKey(r) ? r : null;
+  }
+
   @override
   void dispose() {
     _t?.cancel();
@@ -96,10 +108,13 @@ class _AnimacaoState extends State<Animacao> {
       miolo = ImagemReservada(nome: widget.lottie != null ? 'lottie: ${widget.lottie}' : 'animação', proporcao: 4 / 3);
     } else {
       final id = widget.quadros[_i % widget.quadros.length];
-      final img = imagemDe(context, id);
-      miolo = img == null
-          ? ImagemReservada(nome: id, proporcao: 4 / 3)
-          : Image(image: img, fit: BoxFit.contain, gaplessPlayback: true, errorBuilder: (_, e, s) => ImagemReservada(nome: id, proporcao: 4 / 3));
+      final pose = _poseDe(id);
+      final img = pose == null ? imagemDe(context, id) : null;
+      miolo = pose != null
+          ? FittedBox(fit: BoxFit.contain, child: PoseNaMoldura(chave: pose, largura: 260))
+          : img == null
+              ? ImagemReservada(nome: id, proporcao: 4 / 3)
+              : Image(image: img, fit: BoxFit.contain, gaplessPlayback: true, errorBuilder: (_, e, s) => ImagemReservada(nome: id, proporcao: 4 / 3));
     }
     final total = widget.quadros.length;
     final tela = Semantics(

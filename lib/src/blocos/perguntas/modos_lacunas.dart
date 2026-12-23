@@ -408,15 +408,16 @@ class _ArrastarState extends State<_Arrastar> {
       Wrap(spacing: 8, runSpacing: 8, children: [
         for (final j in _ordem)
           if (!_nas.containsValue(j))
-            LongPressDraggable<int>(
+            Draggable<int>(
               data: j,
-              feedback: Opacity(opacity: .9, child: DefaultTextStyle(style: DefaultTextStyle.of(context).style, child: palavra(_banco[j]))),
+              maxSimultaneousDrags: widget.c.travado ? 0 : 1,
+              feedback: Opacity(opacity: .92, child: DefaultTextStyle(style: DefaultTextStyle.of(context).style, child: DecoratedBox(decoration: BoxDecoration(borderRadius: BorderRadius.circular(12), boxShadow: const [BoxShadow(color: Color(0x40000000), blurRadius: 10, offset: Offset(0, 4))]), child: palavra(_banco[j])))),
               childWhenDragging: Opacity(opacity: .3, child: palavra(_banco[j])),
               child: GestureDetector(onTap: () => _por(j), child: palavra(_banco[j])),
             ),
       ]),
       const SizedBox(height: 6),
-      Text('Toque numa palavra (ela vai para a próxima lacuna) ou segure e arraste.', style: TextStyle(fontSize: corpo * .8, color: c.suave)),
+      Text('Arraste a palavra até a lacuna, ou toque nela (vai para a próxima lacuna vazia).', style: TextStyle(fontSize: corpo * .8, color: c.suave)),
     ]);
   }
 }
