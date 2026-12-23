@@ -37,18 +37,18 @@ void desenharSetaMao(
     }
   }
 
-  for (final m in haste.computeMetrics()) {
-    if (m.length < 4) continue;
-    if (pontaNoFim) {
-      final t = m.getTangentForOffset(m.length)!;
-      final antes = m.getTangentForOffset(math.max(0, m.length - 6))!;
-      ponta(t.position, t.position - antes.position, semente);
-    }
-    if (pontaNoInicio) {
-      final t = m.getTangentForOffset(0)!;
-      final depois = m.getTangentForOffset(math.min(m.length, 6))!;
-      ponta(t.position, t.position - depois.position, semente + 20);
-    }
-    break;
+  // A ponta segue a direção do caminho original, não a da haste tremida:
+  // em hastes curtas o tremor entortava o V.
+  final limpo = caminho.computeMetrics().first;
+  final tremida = haste.computeMetrics().first;
+  if (limpo.length < 4 || tremida.length < 4) return;
+  final recuo = math.min(limpo.length, 12.0);
+  if (pontaNoFim) {
+    final a = limpo.getTangentForOffset(limpo.length)!.position, b = limpo.getTangentForOffset(limpo.length - recuo)!.position;
+    ponta(tremida.getTangentForOffset(tremida.length)!.position, a - b, semente);
+  }
+  if (pontaNoInicio) {
+    final a = limpo.getTangentForOffset(0)!.position, b = limpo.getTangentForOffset(recuo)!.position;
+    ponta(tremida.getTangentForOffset(0)!.position, a - b, semente + 20);
   }
 }

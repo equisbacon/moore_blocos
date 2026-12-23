@@ -74,6 +74,27 @@ class _PaginaBlocosState extends State<PaginaBlocos> {
         },
       },
     ],
+    'seta': [
+      {
+        'rotulo': 'Entre blocos: esquerda, centro e direita',
+        'bloco': {
+          'id': 'seta-posicoes',
+          'type': 'container',
+          'data': {
+            'estilo': 'cor',
+            'blocos': [
+              {'id': 's-t1', 'type': 'paragrafo', 'data': {'texto': 'Diâmetro dobra'}},
+              {'id': 's-a1', 'type': 'seta', 'data': {'modo': 'entre', 'posicao': 'esquerda'}},
+              {'id': 's-t2', 'type': 'paragrafo', 'data': {'texto': 'O raio dobra também'}},
+              {'id': 's-a2', 'type': 'seta', 'data': {'modo': 'entre', 'posicao': 'centro'}},
+              {'id': 's-t3', 'type': 'paragrafo', 'data': {'texto': 'Área fica 4 vezes maior'}},
+              {'id': 's-a3', 'type': 'seta', 'data': {'modo': 'entre', 'posicao': 'direita', 'curva': true}},
+              {'id': 's-t4', 'type': 'paragrafo', 'data': {'texto': 'E o comprimento da borda, só 2 vezes'}},
+            ],
+          },
+        },
+      },
+    ],
     'tirinha': [
       {
         'rotulo': 'Pizza em quatro quadros',

@@ -201,19 +201,6 @@ class _PintorDaOrelha extends CustomPainter {
         Rect.fromLTWH(2, s.height - 2, s.width - 4, 5),
         Paint()..color = papel,
       );
-      canvas.drawPath(
-        tremerPontos(
-          [Offset(12, 3.5), Offset(s.width - 12, 3.5)],
-          fechado: false,
-          amp: .6,
-          semente: semente,
-        ),
-        Paint()
-          ..color = cor
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 3
-          ..strokeCap = StrokeCap.round,
-      );
     }
   }
 

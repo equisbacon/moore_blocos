@@ -27,6 +27,7 @@ class DefSeta extends DefinicaoDeBloco {
         ParametroDeBloco('modo', TipoDeCampo.opcao, padrao: 'entre', opcoes: ['entre', 'mapa']),
         ParametroDeBloco('dupla', TipoDeCampo.bool, padrao: false, nota: 'modo entre'),
         ParametroDeBloco('curva', TipoDeCampo.bool, padrao: false, nota: 'modo entre'),
+        ParametroDeBloco('posicao', TipoDeCampo.opcao, padrao: 'centro', opcoes: ['esquerda', 'centro', 'direita'], nota: 'modo entre: onde a seta fica na largura'),
         ParametroDeBloco('nos', TipoDeCampo.lista, nota: '{id, texto, col?, lin?, destaque?}[]; grade de 3 colunas (modo mapa)'),
         ParametroDeBloco('ligacoes', TipoDeCampo.lista, nota: '{de, para, dupla?, curva?, tracejada?, rotulo?, cor?}[] (modo mapa)'),
       ];
@@ -40,47 +41,64 @@ class DefSeta extends DefinicaoDeBloco {
         semente: sementeDe(b.id),
       );
     }
-    return SetaEntre(dupla: lerBool(b['dupla']), curva: lerBool(b['curva']));
+    return SetaEntre(dupla: lerBool(b['dupla']), curva: lerBool(b['curva']), posicao: lerTexto(b['posicao']) ?? 'centro');
   }
 }
 
-/// Seta solta entre o bloco de cima e o de baixo.
+/// Seta solta entre o bloco de cima e o de baixo. [posicao]: esquerda, centro
+/// ou direita (na esquerda e na direita ela alinha com o texto dos blocos).
 class SetaEntre extends StatelessWidget {
-  const SetaEntre({super.key, this.dupla = false, this.curva = false});
+  const SetaEntre({super.key, this.dupla = false, this.curva = false, this.posicao = 'centro'});
   final bool dupla, curva;
+  final String posicao;
 
   @override
   Widget build(BuildContext context) {
     final c = TemaBlocos.coresDe(context);
+    final esquerda = posicao == 'esquerda', direita = posicao == 'direita';
+    final largura = curva ? 52.0 : 30.0;
     return Semantics(
       label: dupla ? 'seta nos dois sentidos' : 'seta para baixo',
-      child: Center(child: SizedBox(width: curva ? 70 : 34, height: 60, child: CustomPaint(painter: _PintorSetaEntre(c.roxo, dupla, curva)))),
+      child: Align(
+        alignment: esquerda ? Alignment.centerLeft : (direita ? Alignment.centerRight : Alignment.center),
+        heightFactor: 1,
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: esquerda || direita ? 6 : 0, vertical: 2),
+          child: SizedBox(
+            width: largura,
+            height: 46,
+            child: CustomPaint(painter: _PintorSetaEntre(c.roxo, dupla, curva, direita)),
+          ),
+        ),
+      ),
     );
   }
 }
 
 class _PintorSetaEntre extends CustomPainter {
-  _PintorSetaEntre(this.cor, this.dupla, this.curva);
+  _PintorSetaEntre(this.cor, this.dupla, this.curva, this.espelhar);
   final Color cor;
-  final bool dupla, curva;
+  final bool dupla, curva, espelhar;
 
   @override
   void paint(Canvas canvas, Size s) {
-    final x = s.width / 2;
-    final ini = Offset(x, dupla ? 15 : 4), fim = Offset(x, s.height - (dupla ? 15 : 4));
+    // Seta reta: a haste fica no meio da caixa. Curva: a haste começa e termina
+    // na borda do lado oposto ao arco.
+    final x = curva ? (espelhar ? s.width - 6.0 : 6.0) : s.width / 2;
+    final margem = dupla ? 13.0 : 3.0;
+    final ini = Offset(x, margem), fim = Offset(x, s.height - margem);
     final haste = Path()..moveTo(ini.dx, ini.dy);
     if (curva) {
-      // Arco largo para o lado, como a seta que a gente rabisca entre dois blocos.
-      haste.cubicTo(s.width - 4, s.height * .18, s.width - 4, s.height * .82, fim.dx + 3, fim.dy);
+      final lado = espelhar ? -1.0 : 1.0;
+      haste.cubicTo(x + lado * 30, s.height * .2, x + lado * 30, s.height * .8, fim.dx, fim.dy);
     } else {
-      // Quase reta, com leve barriga: reta perfeita parece de régua.
-      haste.cubicTo(x + 4, s.height * .35, x - 4, s.height * .65, fim.dx, fim.dy);
+      haste.lineTo(fim.dx, fim.dy);
     }
-    desenharSetaMao(canvas, haste, cor: cor, largura: 3.4, semente: dupla ? 4 : 2, pontaNoInicio: dupla, tamanhoDaPonta: 15);
+    desenharSetaMao(canvas, haste, cor: cor, largura: 3.4, semente: dupla ? 4 : 2, pontaNoInicio: dupla, tamanhoDaPonta: 13);
   }
 
   @override
-  bool shouldRepaint(_PintorSetaEntre o) => o.cor != cor || o.dupla != dupla || o.curva != curva;
+  bool shouldRepaint(_PintorSetaEntre o) => o.cor != cor || o.dupla != dupla || o.curva != curva || o.espelhar != espelhar;
 }
 
 class NoDoMapa {

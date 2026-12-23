@@ -169,7 +169,7 @@ class _FormulaAnotadaState extends State<FormulaAnotada> {
                 padding: const EdgeInsets.only(top: 10),
                 child: Container(
                   padding: const EdgeInsets.fromLTRB(12, 8, 12, 10),
-                  decoration: BoxDecoration(color: selCor!.withValues(alpha: .1), borderRadius: BorderRadius.circular(12), border: Border(left: BorderSide(color: selCor, width: 4))),
+                  decoration: BoxDecoration(color: selCor!.withValues(alpha: .1), borderRadius: BorderRadius.circular(12)),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
                     Text(sel.rotulo ?? '', style: fonteRotulo.estilo(tamanho: corpo * .85, cor: selCor, peso: FontWeight.w700)),
                     const SizedBox(height: 2),

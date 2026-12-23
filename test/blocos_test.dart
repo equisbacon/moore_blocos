@@ -41,6 +41,17 @@ void main() {
     expect(find.textContaining('"resolvido" ainda não existe'), findsOneWidget);
   });
 
+  testWidgets('seta entre blocos: posição esquerda, centro e direita', (t) async {
+    Future<double> centroX(String posicao) async {
+      await t.pumpWidget(montar(bloco({'id': 'sp$posicao', 'type': 'seta', 'data': {'modo': 'entre', 'posicao': posicao}})));
+      return t.getCenter(find.byWidgetPredicate((w) => w is CustomPaint && w.painter.runtimeType.toString() == '_PintorSetaEntre')).dx;
+    }
+
+    final e = await centroX('esquerda'), c = await centroX('centro'), d = await centroX('direita');
+    expect(e < c && c < d, isTrue, reason: 'esquerda < centro < direita');
+    expect(c, closeTo((e + d) / 2, 1), reason: 'o centro fica no meio da largura');
+  });
+
   testWidgets('tunes: giro, largura, alinhar, opacidade e fundo', (t) async {
     await t.pumpWidget(montar(bloco({
       'id': 'a',

@@ -385,13 +385,12 @@ void pintarBalao(
     escreve();
     return;
   }
-  for (final p in [corpo, cauda]) {
-    canvas.drawPath(p, ink..style = PaintingStyle.fill);
-    canvas.drawPath(p, ink..style = PaintingStyle.stroke);
-  }
-  canvas.drawPath(corpo, tinta);
-  canvas.drawPath(cauda, tinta);
-  esboco(corpo, semente);
+  // Balão e cauda viram um caminho só: um contorno, uma tinta, sem linha na base da cauda.
+  final todo = Path.combine(PathOperation.union, corpo, cauda);
+  canvas.drawPath(todo, ink..style = PaintingStyle.fill);
+  canvas.drawPath(todo, ink..style = PaintingStyle.stroke);
+  canvas.drawPath(todo, tinta);
+  esboco(todo, semente);
   escreve();
 }
 

@@ -6,6 +6,7 @@ import 'package:moore_motor/moore_motor.dart' show Efeito;
 import '../../comum/arquivos.dart';
 import '../../comum/icones.dart';
 import '../../comum/moldura.dart';
+import '../../comum/rascunho.dart' show tracejar;
 import '../../licao/ambiente.dart';
 import '../../modelo/valores.dart';
 import '../../registro/definicao.dart';
@@ -111,14 +112,14 @@ class _OrdenarState extends State<_Ordenar> {
           ),
         );
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Text('Arraste pelos pontinhos para pôr em ordem. As setas também movem.', style: TextStyle(fontSize: corpo * .8, color: c.suave)),
+      Text('Arraste cada linha para pôr em ordem. As setas também movem.', style: TextStyle(fontSize: corpo * .8, color: c.suave)),
       const SizedBox(height: 8),
       for (var pos = 0; pos < _ordem.length; pos++)
         DragTarget<int>(
           onAcceptWithDetails: (d) => _mover(d.data, pos),
           builder: (context, candidatos, _) {
             final r = _res?[pos];
-            Widget linha({bool arrastando = false, Widget? pegador}) => Padding(
+            Widget linha({bool arrastando = false}) => Padding(
                   padding: const EdgeInsets.only(bottom: 8),
                   child: Moldura(
                     fundo: r == null ? c.cartao : (r ? c.ok : c.ruim),
@@ -142,7 +143,7 @@ class _OrdenarState extends State<_Ordenar> {
                         seta(true, pos == 0 ? null : () => _mover(pos, pos - 1), 'subir'),
                         seta(false, pos == _ordem.length - 1 ? null : () => _mover(pos, pos + 1), 'descer'),
                       ],
-                      if (!widget.c.travado) pegador ?? SizedBox(width: 38, height: 44, child: Center(child: IconeDesenhado(TipoDeIcone.arrastar, cor: c.roxoTexto, tamanho: corpo * 1.1))),
+                      if (!widget.c.travado) SizedBox(width: 38, height: 44, child: Center(child: IconeDesenhado(TipoDeIcone.arrastar, cor: c.roxoTexto, tamanho: corpo * 1.1))),
                     ]),
                   ),
                 );
@@ -158,18 +159,12 @@ class _OrdenarState extends State<_Ordenar> {
                     ),
                   ),
                 );
-            // Os pontinhos arrastam na hora (mouse e dedo); segurar a linha toda também arrasta.
-            final pegador = Draggable<int>(
-              data: pos,
-              feedback: feedback(),
-              childWhenDragging: const SizedBox(width: 38, height: 44),
-              child: SizedBox(width: 38, height: 44, child: Center(child: IconeDesenhado(TipoDeIcone.arrastar, cor: c.roxoTexto, tamanho: corpo * 1.1))),
-            );
-            return LongPressDraggable<int>(
+            // A linha inteira arrasta na hora (mouse e dedo); os pontinhos só indicam isso.
+            return Draggable<int>(
               data: pos,
               feedback: feedback(),
               childWhenDragging: Opacity(opacity: .3, child: linha()),
-              child: linha(pegador: pegador),
+              child: linha(),
             );
           },
         ),
@@ -186,7 +181,7 @@ class ModoLigar extends ModoDePergunta {
   @override
   String get nome => 'Ligar colunas';
   @override
-  String get descricao => 'Toque num item da esquerda e no da direita: uma linha liga os dois.';
+  String get descricao => 'Arraste de um item até o par dele (ou toque num e depois no outro): uma linha liga os dois.';
   @override
   List<ParametroDeBloco> get parametros => const [
         ParametroDeBloco('pares', TipoDeCampo.lista, obrigatorio: true, nota: '[esquerda, direita][]'),
@@ -217,6 +212,8 @@ class _LigarState extends State<_Ligar> {
   late final _dir = [for (var i = 0; i < _pares.length; i++) GlobalKey()];
   final _caixa = GlobalKey();
   List<(Offset, Offset, int)> _linhas = [];
+  (Offset, Offset)? _elastico; // linha esticada enquanto o dedo arrasta
+  Offset? _origem; // onde ela começa (medido antes de o item sair do lugar)
 
   @override
   void initState() {
@@ -285,6 +282,45 @@ class _LigarState extends State<_Ligar> {
     _depois();
   }
 
+  /// Soltar um item de um lado sobre um item do outro liga os dois.
+  void _ligar(int esq, int dir) {
+    if (widget.c.travado) return;
+    AmbienteDaLicao.tocar(context, Efeito.encaixar);
+    setState(() {
+      _liga.removeWhere((k, v) => k == esq || v == dir);
+      _liga[esq] = dir;
+      _atual = null;
+      _res = null;
+      _elastico = null;
+    });
+    _depois();
+  }
+
+  void _comecaArrasto(bool esquerda, int i) {
+    final base = _caixa.currentContext?.findRenderObject() as RenderBox?;
+    final caixa = (esquerda ? _esq[i] : _dir[i]).currentContext?.findRenderObject() as RenderBox?;
+    if (base != null && caixa != null && base.attached && caixa.attached) {
+      _origem = base.globalToLocal(caixa.localToGlobal(Offset(esquerda ? caixa.size.width : 0, caixa.size.height / 2)));
+    }
+    setState(() {
+      if (esquerda) {
+        _liga.remove(i);
+      } else {
+        _liga.removeWhere((_, v) => v == i);
+      }
+      _atual = null;
+      _res = null;
+    });
+    _depois();
+  }
+
+  void _moveArrasto(Offset global) {
+    final base = _caixa.currentContext?.findRenderObject() as RenderBox?;
+    final origem = _origem;
+    if (base == null || origem == null || !base.attached) return;
+    setState(() => _elastico = (origem, base.globalToLocal(global)));
+  }
+
   ResultadoDaPergunta _verificar() {
     if (_liga.length < _pares.length) return const ResultadoDaPergunta.faltou('Ligue todos os pares.');
     final res = {for (final e in _liga.entries) e.key: e.key == e.value};
@@ -296,49 +332,87 @@ class _LigarState extends State<_Ligar> {
   @override
   Widget build(BuildContext context) {
     final c = TemaBlocos.coresDe(context);
-    Widget item(GlobalKey k, String t, {required bool ativo, bool? ok, bool ligado = false, required VoidCallback aoTocar, int semente = 1}) => GestureDetector(
+    Widget item(GlobalKey k, String t, {required bool ativo, bool? ok, bool ligado = false, int semente = 1}) => ConstrainedBox(
           key: k,
-          behavior: HitTestBehavior.opaque,
-          onTap: aoTocar,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 48),
-            child: Moldura(
-              fundo: ok == null ? (ativo ? c.roxo.withValues(alpha: .14) : c.cartao) : (ok ? c.ok : c.ruim),
-              borda: ok == null ? (ativo || ligado ? c.roxo : c.linha) : _borda(c, ok, c.linha),
-              larguraBorda: ativo ? 2.4 : 1.8,
-              raio: 12,
-              semente: semente,
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-              child: Center(child: TextoRico(t, alinhar: TextAlign.center)),
-            ),
+          constraints: const BoxConstraints(minHeight: 48),
+          child: Moldura(
+            fundo: ok == null ? (ativo ? c.roxo.withValues(alpha: .14) : c.cartao) : (ok ? c.ok : c.ruim),
+            borda: ok == null ? (ativo || ligado ? c.roxo : c.linha) : _borda(c, ok, c.linha),
+            larguraBorda: ativo ? 2.4 : 1.8,
+            raio: 12,
+            semente: semente,
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            child: Center(child: TextoRico(t, alinhar: TextAlign.center)),
           ),
         );
+    // Cada item é origem (arrasta na hora) e destino (recebe o item do outro lado).
+    Widget lado(bool esquerda, int i, {required bool ativo, bool? ok, required bool ligado, required VoidCallback aoTocar, required int semente}) {
+      final k = esquerda ? _esq[i] : _dir[i];
+      final texto = _pares[i][esquerda ? 0 : 1];
+      return DragTarget<(bool, int)>(
+        onWillAcceptWithDetails: (d) => !widget.c.travado && d.data.$1 != esquerda,
+        onAcceptWithDetails: (d) => esquerda ? _ligar(i, d.data.$2) : _ligar(d.data.$2, i),
+        builder: (context, candidatos, _) => Draggable<(bool, int)>(
+          data: (esquerda, i),
+          maxSimultaneousDrags: widget.c.travado ? 0 : 1,
+          dragAnchorStrategy: (_, _, _) => const Offset(12, 12),
+          onDragStarted: () => _comecaArrasto(esquerda, i),
+          onDragUpdate: (d) => _moveArrasto(d.globalPosition),
+          onDragEnd: (_) {
+            _origem = null;
+            setState(() => _elastico = null);
+            _depois();
+          },
+          feedback: Container(
+            width: 24,
+            height: 24,
+            decoration: BoxDecoration(shape: BoxShape.circle, color: c.roxo, boxShadow: const [BoxShadow(color: Color(0x40000000), blurRadius: 8, offset: Offset(0, 3))]),
+          ),
+          childWhenDragging: Opacity(opacity: .55, child: item(GlobalKey(), texto, ativo: true, semente: semente)),
+          child: GestureDetector(
+            key: ValueKey('ligar-${esquerda ? 'e' : 'd'}$i'),
+            behavior: HitTestBehavior.opaque,
+            onTap: aoTocar,
+            child: item(k, texto, ativo: ativo || candidatos.isNotEmpty, ok: ok, ligado: ligado, semente: semente),
+          ),
+        ),
+      );
+    }
+
+    final corpo = DefaultTextStyle.of(context).style.fontSize ?? 17;
     return Stack(key: _caixa, children: [
-      Positioned.fill(child: IgnorePointer(child: CustomPaint(painter: _PintorDeLigacoes(_linhas, c, _res)))),
-      Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Expanded(
-          child: Column(children: [
-            for (var i = 0; i < _pares.length; i++)
-              Padding(padding: const EdgeInsets.only(bottom: 10), child: item(_esq[i], _pares[i][0], ativo: _atual == i, ok: _res?[i], ligado: _liga.containsKey(i), aoTocar: () => _tocarEsq(i), semente: widget.d.semente + i)),
-          ]),
+      Positioned.fill(child: IgnorePointer(child: CustomPaint(painter: _PintorDeLigacoes(_linhas, c, _res, _elastico)))),
+      Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: Text('Arraste de um item até o par dele, ou toque num e depois no outro.', style: TextStyle(fontSize: corpo * .8, color: c.suave)),
         ),
-        const SizedBox(width: 56),
-        Expanded(
-          child: Column(children: [
-            for (final j in _direita)
-              Padding(padding: const EdgeInsets.only(bottom: 10), child: item(_dir[j], _pares[j][1], ativo: false, ligado: _liga.containsValue(j), aoTocar: () => _tocarDir(j), semente: widget.d.semente + 20 + j)),
-          ]),
-        ),
+        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Expanded(
+            child: Column(children: [
+              for (var i = 0; i < _pares.length; i++)
+                Padding(padding: const EdgeInsets.only(bottom: 10), child: lado(true, i, ativo: _atual == i, ok: _res?[i], ligado: _liga.containsKey(i), aoTocar: () => _tocarEsq(i), semente: widget.d.semente + i)),
+            ]),
+          ),
+          const SizedBox(width: 56),
+          Expanded(
+            child: Column(children: [
+              for (final j in _direita)
+                Padding(padding: const EdgeInsets.only(bottom: 10), child: lado(false, j, ativo: false, ligado: _liga.containsValue(j), aoTocar: () => _tocarDir(j), semente: widget.d.semente + 20 + j)),
+            ]),
+          ),
+        ]),
       ]),
     ]);
   }
 }
 
 class _PintorDeLigacoes extends CustomPainter {
-  _PintorDeLigacoes(this.linhas, this.c, this.res);
+  _PintorDeLigacoes(this.linhas, this.c, this.res, [this.elastico]);
   final List<(Offset, Offset, int)> linhas;
   final CoresBlocos c;
   final Map<int, bool>? res;
+  final (Offset, Offset)? elastico;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -354,10 +428,21 @@ class _PintorDeLigacoes extends CustomPainter {
       canvas.drawCircle(a, 4, Paint()..color = p.color);
       canvas.drawCircle(b, 4, Paint()..color = p.color);
     }
+    final e = elastico;
+    if (e != null) {
+      final (a, b) = e;
+      final p = Paint()
+        ..color = c.roxo.withValues(alpha: .75)
+        ..strokeWidth = 3.2
+        ..strokeCap = StrokeCap.round
+        ..style = PaintingStyle.stroke;
+      canvas.drawPath(tracejar(Path()..moveTo(a.dx, a.dy)..lineTo(b.dx, b.dy), traco: 7, vao: 5), p);
+      canvas.drawCircle(a, 4, Paint()..color = c.roxo);
+    }
   }
 
   @override
-  bool shouldRepaint(_PintorDeLigacoes o) => o.linhas != linhas || o.res != res || o.c != c;
+  bool shouldRepaint(_PintorDeLigacoes o) => o.linhas != linhas || o.res != res || o.c != c || o.elastico != elastico;
 }
 
 // -------------------------------------------------------------- classificar

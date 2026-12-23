@@ -337,6 +337,27 @@ void testesDosModosAvancados() {
     expect(tem('Isso!'), isTrue);
   });
 
+  testWidgets('ligar aceita arrastar de um item até o par', (t) async {
+    await t.pumpWidget(montar(bloco(pergunta({
+      'modo': 'ligar',
+      'enunciado': 'Ligue:',
+      'pares': [['Área', 'pi r2'], ['Borda', '2 pi r']],
+    }, id: 'lg2'))));
+    Future<void> arrasta(String de, String ate) async {
+      final g = await t.startGesture(t.getCenter(find.text(de)));
+      await g.moveBy(const Offset(12, 0));
+      await g.moveTo(t.getCenter(find.text(ate)));
+      await g.up();
+      await t.pumpAndSettle();
+    }
+
+    await arrasta('Área', 'pi r2');
+    // Do lado direito para o esquerdo também vale.
+    await arrasta('2 pi r', 'Borda');
+    await tocar(t, 'Verificar');
+    expect(tem('Isso!'), isTrue);
+  });
+
   testWidgets('ligar, classificar e ponto no gráfico', (t) async {
     await t.pumpWidget(montar(bloco(pergunta({
       'modo': 'ligar',

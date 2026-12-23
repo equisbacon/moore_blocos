@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.2 - 2026-12-23
+
+Segundo feedback da vitrine.
+
+- `tirinha`: balão e cauda são um caminho só (contorno e traço de lápis sem a linha que fechava o círculo na base da cauda).
+- `seta` (modo `entre`): haste reta com a ponta alinhada à direção da haste (o tremor entortava o V) e parâmetro `posicao` (`esquerda`, `centro`, `direita`); `curva` abre o arco para o lado de dentro.
+- `abas`: sem o risco roxo na aba selecionada.
+- `formula`: a explicação da parte selecionada não tem mais borda lateral esquerda.
+- `pergunta`: `ordenar` arrasta pela linha inteira (não só pelos pontinhos); `ligar` aceita arrastar de um item até o par, de qualquer lado, com uma linha tracejada que acompanha o dedo (o toque continua valendo).
+
 ## 0.6.1 - 2026-12-23
 
 Ajustes a partir do feedback da vitrine.
