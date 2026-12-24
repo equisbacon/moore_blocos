@@ -1,5 +1,5 @@
 {
- "origem": "catalogo/codigo (data.js, data2.js, pagesdata.js)",
+ "origem": "catalogo/codigo (data.js, data2.js, pagesdata.js, pages3.js)",
  "blocos": [
   {
    "tipo": "paragrafo",
@@ -5632,6 +5632,8 @@
   {
    "tipo": "conteudo",
    "nome": "Só conteúdo",
+   "subtitulo": "a página padrão",
+   "descricao": "Blocos empilhados. Opção de mostrar tudo de uma vez ou um bloco por vez (o botão \"Continuar\" revela o próximo, como no Brilliant). Aceita todos os fundos.",
    "parametros": [
     {
      "nome": "fundo",
@@ -5657,11 +5659,75 @@
      "padrao": "—",
      "nota": ""
     }
-   ]
+   ],
+   "exemplo": {
+    "tipo": "conteudo",
+    "fundo": "padrao",
+    "revelar": "bloco",
+    "blocos": [
+     {
+      "type": "titulo",
+      "data": {
+       "nivel": 2,
+       "texto": "A Lua está caindo",
+       "chapeu": "Lição 5 · Gravidade"
+      }
+     },
+     {
+      "type": "paragrafo",
+      "data": {
+       "texto": "Solte uma maçã: ela cai. Agora jogue a maçã para a frente: ela cai <i>mais longe</i>. Jogue com muita força e ela cai mais longe ainda."
+      }
+     },
+     {
+      "type": "paragrafo",
+      "data": {
+       "texto": "Newton imaginou um canhão no alto de uma montanha, atirando cada vez mais forte. Em algum momento a bala <mark>cai e erra o chão</mark>, porque a Terra é redonda e vai \"fugindo\" embaixo dela."
+      }
+     },
+     {
+      "type": "imagem",
+      "data": {
+       "svg": [
+        "plane"
+       ]
+      }
+     },
+     {
+      "type": "anotacao",
+      "data": {
+       "estilo": "moore",
+       "texto": "Cair e errar o chão para sempre. Tem nome: órbita."
+      }
+     },
+     {
+      "type": "pergunta",
+      "data": {
+       "modo": "unica",
+       "enunciado": "Então a Lua…",
+       "opcoes": [
+        {
+         "texto": "está parada lá em cima"
+        },
+        {
+         "texto": "está caindo o tempo todo, e errando"
+        },
+        {
+         "texto": "é empurrada pelo Sol"
+        }
+       ],
+       "correta": 1,
+       "seAcertar": "Isso. Cai e erra, sem parar."
+      }
+     }
+    ]
+   }
   },
   {
    "tipo": "cartas",
    "nome": "Swipe cards",
+   "subtitulo": "baralho de cartas",
+   "descricao": "Cartas empilhadas, uma ideia por carta. Arrasta para o lado ou usa os botões. Bom para revisão rápida, resumo e flashcards.",
    "parametros": [
     {
      "nome": "titulo",
@@ -5687,11 +5753,45 @@
      "padrao": "padrao",
      "nota": ""
     }
-   ]
+   ],
+   "exemplo": {
+    "tipo": "cartas",
+    "fundo": "pontilhado",
+    "titulo": "Resumo em 5 cartas",
+    "cartas": [
+     {
+      "titulo": "Raio",
+      "texto": "Do centro até a borda. Metade do diâmetro.",
+      "cor": "#FFF1B8"
+     },
+     {
+      "titulo": "Área",
+      "texto": "$A=\\pi r^2$. Quanto de pizza tem.",
+      "cor": "#DDFBE8"
+     },
+     {
+      "titulo": "Borda",
+      "texto": "$C=2\\pi r$. Quanto de borda tem.",
+      "cor": "#FFE4DC"
+     },
+     {
+      "titulo": "Escala",
+      "texto": "Ampliou k vezes? Área fica k² vezes maior.",
+      "cor": "#E5DAFF"
+     },
+     {
+      "titulo": "Na pizzaria",
+      "texto": "Uma gigante de 45 vale 2,25 médias de 30.",
+      "cor": "#D6E6FF"
+     }
+    ]
+   }
   },
   {
    "tipo": "livro",
    "nome": "Livro antigo",
+   "subtitulo": "gênero falso: Principia",
+   "descricao": "Página amarelada que vira como folha de livro, fonte romana antiga, capitular e ornamentos. Os blocos comuns mudam de cara: título vira título de época, citação vira caixa de lei, anotação vira nota de margem.",
    "parametros": [
     {
      "nome": "folhas",
@@ -5717,11 +5817,123 @@
      "padrao": "1687",
      "nota": "proposta: outras épocas"
     }
-   ]
+   ],
+   "exemplo": {
+    "tipo": "livro",
+    "cabecalho": "PRINCIPIA",
+    "cabecalhoDir": "edição do Moore",
+    "folhas": [
+     [
+      {
+       "type": "titulo",
+       "data": {
+        "nivel": 1,
+        "texto": "Philosophiæ Naturalis Principia Mathematica"
+       }
+      },
+      {
+       "type": "paragrafo",
+       "data": {
+        "centro": 1,
+        "texto": "Os Princípios Matemáticos da Filosofia Natural"
+       }
+      },
+      {
+       "type": "divisor"
+      },
+      {
+       "type": "paragrafo",
+       "data": {
+        "centro": 1,
+        "texto": "por Is. Newton<br>Londres, 1687<br><br>Resumido e traduzido para quem tem mais o que fazer, com notas de margem de gente que leu antes de você."
+       }
+      },
+      {
+       "type": "anotacao",
+       "data": {
+        "texto": "escrito em latim! — F."
+       }
+      }
+     ],
+     [
+      {
+       "type": "titulo",
+       "data": {
+        "nivel": 2,
+        "texto": "Axiomas, ou Leis do Movimento"
+       }
+      },
+      {
+       "type": "paragrafo",
+       "data": {
+        "capitular": 1,
+        "texto": "Toda coisa, se ninguém se meter com ela, continua fazendo o que já fazia: parada fica parada, andando continua andando, em linha reta e na mesma velocidade."
+       }
+      },
+      {
+       "type": "citacao",
+       "data": {
+        "autor": "Lei I",
+        "texto": "<i>Corpus omne perseverare in statu suo quiescendi vel movendi uniformiter in directum…</i>"
+       }
+      },
+      {
+       "type": "anotacao",
+       "data": {
+        "texto": "= inércia. O Moore no sofá é a prova."
+       }
+      },
+      {
+       "type": "paragrafo",
+       "data": {
+        "texto": "A mudança do movimento é proporcional à força aplicada, e acontece na direção em que a força empurra."
+       }
+      }
+     ],
+     [
+      {
+       "type": "titulo",
+       "data": {
+        "nivel": 2,
+        "texto": "Lei III"
+       }
+      },
+      {
+       "type": "paragrafo",
+       "data": {
+        "capitular": 1,
+        "texto": "A toda ação corresponde uma reação igual e contrária. Quem empurra a parede é empurrado pela parede, com a mesma força."
+       }
+      },
+      {
+       "type": "imagem",
+       "data": {
+        "svg": [
+         "apple"
+        ]
+       }
+      },
+      {
+       "type": "anotacao",
+       "data": {
+        "texto": "a maçã puxa a Terra também. pouquinho."
+       }
+      },
+      {
+       "type": "paragrafo",
+       "data": {
+        "texto": "Destas três leis, junto com a gravitação, segue-se o movimento dos planetas, da Lua e das marés."
+       }
+      }
+     ]
+    ]
+   }
   },
   {
    "tipo": "jornal",
    "nome": "Jornal",
+   "subtitulo": "gênero falso: notícia de época",
+   "descricao": "Página inteira de jornal: cabeçalho gótico, manchete, linha fina, gravura, duas colunas e classificados.",
    "parametros": [
     {
      "nome": "jornal, edicao, data, preco",
@@ -5759,11 +5971,30 @@
      "padrao": "—",
      "nota": ""
     }
-   ]
+   ],
+   "exemplo": {
+    "tipo": "jornal",
+    "jornal": "Gazeta de Woolsthorpe",
+    "edicao": "Edição nº 112",
+    "data": "Lincolnshire, outono de 1666",
+    "preco": "1 pêni",
+    "manchete": "Peste fecha Cambridge; estudante volta para casa e fica olhando maçãs",
+    "linhaFina": "Vizinhos relatam que o jovem Isaac passa os dias \"fazendo contas no ar\"",
+    "gravura": "tree",
+    "legenda": "A macieira em questão. A maçã segue sem dar entrevistas.",
+    "paragrafos": [
+     "Com a universidade fechada por causa da peste, o estudante Isaac Newton, de 23 anos, voltou à fazenda da família. Segundo a mãe, ele \"não ajuda com as ovelhas, mas jura que está trabalhando\".",
+     "Testemunhas contam que ele passou uma tarde inteira debaixo de uma macieira. Quando uma fruta caiu, ele teria perguntado: <i>e a Lua, por que não cai?</i>",
+     "Procurado pela reportagem, o jovem disse apenas que \"a mesma força que puxa a maçã talvez segure a Lua\". O vigário considerou a frase exagerada."
+    ],
+    "classificado": "PROCURA-SE alguém que explique por que a Lua não cai. Tratar com I. N., fundos da fazenda. Não aceita respostas sem conta."
+   }
   },
   {
    "tipo": "carta",
    "nome": "Carta",
+   "subtitulo": "gênero falso: correspondência",
+   "descricao": "Carta manuscrita em papel com selo, data, saudação e lacre. Pode ter um post-it de um personagem por cima.",
    "parametros": [
     {
      "nome": "local, data",
@@ -5795,11 +6026,27 @@
      "padrao": "—",
      "nota": "post-it por cima da carta"
     }
-   ]
+   ],
+   "exemplo": {
+    "tipo": "carta",
+    "local": "Cambridge",
+    "data": "5 de fevereiro de 1676",
+    "selo": "1 PENNY",
+    "lacre": "IN",
+    "saudacao": "Caro Sr. Hooke,",
+    "paragrafos": [
+     "Recebi sua carta e agradeço os comentários sobre meu trabalho com a luz.",
+     "O que Descartes fez foi um bom passo, e o senhor acrescentou muito. Se vi mais longe, foi por estar sobre ombros de gigantes."
+    ],
+    "despedida": "Seu humilde servo,<br>Is. Newton",
+    "ps": "Tem historiador que acha que essa frase era uma indireta: o Hooke era baixinho. Outros acham que era só educação. — Fernanda"
+   }
   },
   {
    "tipo": "blog",
    "nome": "Blog",
+   "subtitulo": "gênero falso: post de blog",
+   "descricao": "Post de blog de um personagem: capa, tags, autor, tempo de leitura, conteúdo em blocos e comentários.",
    "parametros": [
     {
      "nome": "blog, menu",
@@ -5849,11 +6096,71 @@
      "padrao": "—",
      "nota": ""
     }
-   ]
+   ],
+   "exemplo": {
+    "tipo": "blog",
+    "blog": "matheus.sla",
+    "capa": "matB",
+    "tags": [
+     "comida",
+     "experimentos",
+     "não tentem em casa"
+    ],
+    "titulo": "Testei 4 jeitos de cortar pizza e um deles deu briga",
+    "autor": "matheus",
+    "data": "12 mar",
+    "leitura": "3 min de leitura",
+    "blocos": [
+     {
+      "type": "paragrafo",
+      "data": {
+       "texto": "Sábado teve pizza gigante. A Fernanda queria cortar em 8. Eu queria cortar em quadrados. O Moore queria a caixa."
+      }
+     },
+     {
+      "type": "lista",
+      "data": {
+       "estilo": "circulo",
+       "itens": [
+        "<b>8 fatias:</b> clássico, ninguém reclama",
+        "<b>16 fatias:</b> parece mais pizza (não é)",
+        "<b>Quadrados:</b> o do meio não tem borda. Briga.",
+        "<b>Uma fatia só:</b> eu, sozinho"
+       ]
+      }
+     },
+     {
+      "type": "anotacao",
+      "data": {
+       "estilo": "atencao",
+       "texto": "Cortar em mais pedaços não muda a área. Eu sei. Mas parece."
+      }
+     }
+    ],
+    "comentarios": [
+     {
+      "quem": "fernanda",
+      "quando": "2 h",
+      "texto": "você comeu 6 das 8 fatias, Matheus"
+     },
+     {
+      "quem": "antonio",
+      "quando": "1 h",
+      "texto": "Na minha época cortava com tesoura"
+     },
+     {
+      "quem": "moore",
+      "quando": "20 min",
+      "texto": "a caixa era ótima"
+     }
+    ]
+   }
   },
   {
    "tipo": "video",
    "nome": "Vídeo",
+   "subtitulo": "gênero falso: plataforma de vídeo",
+   "descricao": "Página de vídeo completa: player com pausa-pergunta, título, canal, descrição com capítulos e comentários de personagens (com respostas).",
    "parametros": [
     {
      "nome": "video",
@@ -5891,11 +6198,89 @@
      "padrao": "—",
      "nota": ""
     }
-   ]
+   ],
+   "exemplo": {
+    "tipo": "video",
+    "titulo": "Por que a Lua não cai? (em 20 segundos)",
+    "views": "48 mil",
+    "quando": "há 2 dias",
+    "likes": "3,2 mil",
+    "canal": "moore",
+    "nomeCanal": "Moore Explica",
+    "inscritos": "120 mil",
+    "descricao": "Spoiler: ela cai. O tempo todo.",
+    "capitulos": [
+     "0:00 A maçã",
+     "0:06 Pergunta",
+     "0:12 A Lua"
+    ],
+    "video": {
+     "capa": "sky",
+     "duracao": 20,
+     "legendas": [
+      {
+       "em": 0,
+       "texto": "Toda maçã cai."
+      },
+      {
+       "em": 3,
+       "texto": "A Lua também está caindo."
+      },
+      {
+       "em": 10,
+       "texto": "Mas ela anda de lado rápido demais."
+      },
+      {
+       "em": 15,
+       "texto": "Cai e erra. Para sempre."
+      }
+     ],
+     "pausas": [
+      {
+       "em": 7,
+       "pergunta": "Se a Lua parasse de andar de lado, o que aconteceria?",
+       "opcoes": [
+        "Ficaria parada",
+        "Cairia na Terra",
+        "Sairia voando"
+       ],
+       "correta": 1,
+       "seAcertar": "Isso. Sem andar de lado, só sobra o cair.",
+       "seErrar": "Pense na maçã: parada, ela cai."
+      }
+     ]
+    },
+    "comentarios": [
+     {
+      "quem": "teo",
+      "quando": "1 dia",
+      "likes": 240,
+      "texto": "e se a lua cair na minha casa",
+      "resposta": {
+       "quem": "fernanda",
+       "texto": "não vai, Téo. ela está a 384 mil km"
+      }
+     },
+     {
+      "quem": "geraldo",
+      "quando": "1 dia",
+      "likes": 3,
+      "texto": "Isso aí é o que querem que vc acredite"
+     },
+     {
+      "quem": "ivone",
+      "quando": "5 h",
+      "likes": 12,
+      "texto": "Vídeo bom. Agora alguém tira o skate do hall."
+     }
+    ]
+   }
   },
   {
    "tipo": "curtos",
    "nome": "Vídeo curto vertical",
+   "subtitulo": "gênero falso: estilo TikTok/Reels",
+   "descricao": "Vídeos verticais de tela cheia, rolando para cima, com ícones laterais e legenda. Aqui com texto gigante e personagem no lugar do vídeo.",
    "parametros": [
     {
      "nome": "videos",
@@ -5903,11 +6288,36 @@
      "padrao": "—",
      "nota": "rola de um em um"
     }
-   ]
+   ],
+   "exemplo": {
+    "tipo": "curtos",
+    "videos": [
+     {
+      "quem": "matheus",
+      "pose": "matB",
+      "grande": "1 gigante > 2 médias",
+      "legenda": "eu descobrindo que perdi 12,5% de pizza #matematica",
+      "likes": "12 mil",
+      "coments": "340",
+      "cor": "#8A53FF"
+     },
+     {
+      "quem": "moore",
+      "pose": "mooDerruba",
+      "grande": "POV: a gravidade",
+      "legenda": "testando a 3ª lei de Newton com o copo da Fernanda",
+      "likes": "98 mil",
+      "coments": "2 mil",
+      "cor": "#D9590B"
+     }
+    ]
+   }
   },
   {
    "tipo": "stories",
    "nome": "Stories",
+   "subtitulo": "gênero falso: sequência de stories",
+   "descricao": "Sequência que passa sozinha (toque à direita avança, à esquerda volta), com barras de progresso, adesivos e enquete com resposta.",
    "parametros": [
     {
      "nome": "quem",
@@ -5927,11 +6337,59 @@
      "padrao": "—",
      "nota": ""
     }
-   ]
+   ],
+   "exemplo": {
+    "tipo": "stories",
+    "quem": "fernanda",
+    "quando": "2 h",
+    "slides": [
+     {
+      "fundo": "linear-gradient(160deg,#8A53FF,#3B1F8C)",
+      "pose": "ferB",
+      "titulo": "Dia de pizza",
+      "adesivo": "sábado de pizza"
+     },
+     {
+      "fundo": "linear-gradient(160deg,#F1C24A,#D9590B)",
+      "svg": [
+       "pizza",
+       8,
+       220
+      ],
+      "titulo": "45 cm",
+      "texto": "pelo preço de duas de 30"
+     },
+     {
+      "fundo": "linear-gradient(160deg,#1FA463,#0B4D2C)",
+      "titulo": "Responde aí",
+      "enquete": {
+       "pergunta": "Qual dá mais pizza?",
+       "opcoes": [
+        "1 de 45",
+        "2 de 30"
+       ],
+       "resultados": [
+        41,
+        59
+       ],
+       "correta": 0,
+       "depois": "A gigante. 1590 cm² contra 1413."
+      }
+     },
+     {
+      "fundo": "linear-gradient(160deg,#222,#555)",
+      "pose": "mooDorm",
+      "titulo": "Fim",
+      "texto": "o Moore não quis participar"
+     }
+    ]
+   }
   },
   {
    "tipo": "feed",
    "nome": "Feed de fotos",
+   "subtitulo": "gênero falso: estilo Instagram",
+   "descricao": "Feed com fileira de stories e posts com carrossel, curtidas e comentários.",
    "parametros": [
     {
      "nome": "stories",
@@ -5945,11 +6403,66 @@
      "padrao": "—",
      "nota": ""
     }
-   ]
+   ],
+   "exemplo": {
+    "tipo": "feed",
+    "stories": [
+     "fernanda",
+     "matheus",
+     "moore",
+     "teo",
+     "antonio",
+     "ivone"
+    ],
+    "posts": [
+     {
+      "quem": "fernanda",
+      "local": "Cozinha",
+      "imagens": [
+       [
+        "pizza",
+        16,
+        300
+       ],
+       [
+        "slices",
+        16
+       ]
+      ],
+      "curtidas": "87",
+      "legenda": "16 fatias viram (quase) um retângulo",
+      "comentarios": [
+       {
+        "quem": "matheus",
+        "texto": "e agora pode comer?"
+       }
+      ]
+     },
+     {
+      "quem": "moore",
+      "local": "Sofá",
+      "imagens": [
+       [
+        "phoneShot"
+       ]
+      ],
+      "curtidas": "4.210",
+      "legenda": "não fui eu",
+      "comentarios": [
+       {
+        "quem": "fernanda",
+        "texto": "foi"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "tipo": "chat",
    "nome": "Chat com escolhas",
+   "subtitulo": "gênero falso: conversa de mensagens",
+   "descricao": "Conversa que acontece na frente do aluno (\"digitando…\"). Em certos pontos, o aluno escolhe o que responder e a conversa segue por aquele caminho.",
    "parametros": [
     {
      "nome": "grupo, membros",
@@ -5969,11 +6482,76 @@
      "padrao": "—",
      "nota": "{quem, texto, hora} ou {opcoes:[{texto, seguir:mensagem[]}]}"
     }
-   ]
+   ],
+   "exemplo": {
+    "tipo": "chat",
+    "grupo": "Condomínio Bloco B",
+    "membros": "Ivone, Geraldo, Antônio, Fernanda",
+    "eu": "fernanda",
+    "roteiro": [
+     {
+      "quem": "ivone",
+      "texto": "Pessoal, vamos dividir a pizza da reunião. 1 gigante ou 2 médias?",
+      "hora": "19:02"
+     },
+     {
+      "quem": "geraldo",
+      "texto": "2 médias, mais pizza",
+      "hora": "19:03"
+     },
+     {
+      "quem": "antonio",
+      "texto": "Tanto faz, eu só como a borda",
+      "hora": "19:03"
+     },
+     {
+      "hora": "19:04",
+      "opcoes": [
+       {
+        "texto": "A gigante tem mais pizza",
+        "seguir": [
+         {
+          "quem": "geraldo",
+          "texto": "45 é menor que 60, Fernanda",
+          "hora": "19:04"
+         },
+         {
+          "quem": "fernanda",
+          "texto": "Área, Geraldo. 1590 cm² contra 1413.",
+          "hora": "19:05"
+         },
+         {
+          "quem": "ivone",
+          "texto": "Decidido. Gigante. E ninguém deixa caixa no hall.",
+          "hora": "19:05"
+         }
+        ]
+       },
+       {
+        "texto": "2 médias, então",
+        "seguir": [
+         {
+          "quem": "antonio",
+          "texto": "Ótimo, mais borda pra mim",
+          "hora": "19:04"
+         },
+         {
+          "quem": "ivone",
+          "texto": "Fechado. (A Fernanda depois descobriu que pagou mais caro.)",
+          "hora": "19:05"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "tipo": "caderno",
    "nome": "Caderno",
+   "subtitulo": "anotação à mão",
+   "descricao": "Folha de caderno com furos, margem vermelha, letra de mão e marcações com rough.js (círculos, riscados). Para \"cola\" de personagem e resumo.",
    "parametros": [
     {
      "nome": "titulo",
@@ -5993,11 +6571,24 @@
      "padrao": "—",
      "nota": "via data-estilo no texto"
     }
-   ]
+   ],
+   "exemplo": {
+    "tipo": "caderno",
+    "titulo": "Cola da Fernanda",
+    "linhas": [
+     "raio = diâmetro ÷ 2",
+     "área = π · r · r",
+     "gigante: r = 22,5 → <span class=\"rr\" data-rough=\"circle\" data-cor=\"#C0392B\">≈ 1590</span>",
+     "2 médias: <span data-estilo=\"riscado\">60 cm de pizza</span> 1413",
+     "Matheus: perdeu a pizza"
+    ]
+   }
   },
   {
    "tipo": "podcast",
    "nome": "Podcast",
+   "subtitulo": "gênero falso: episódio de áudio",
+   "descricao": "Player de podcast com capa, onda, ±15 s e transcrição que acompanha a fala.",
    "parametros": [
     {
      "nome": "programa, titulo, episodio, apresentam",
@@ -6023,7 +6614,687 @@
      "padrao": "—",
      "nota": ""
     }
-   ]
+   ],
+   "exemplo": {
+    "tipo": "podcast",
+    "programa": "Papo de Gato",
+    "titulo": "A Lua está caindo?",
+    "episodio": "Ep. 12",
+    "apresentam": "Fernanda e Matheus",
+    "duracao": 40,
+    "transcricao": [
+     {
+      "em": 0,
+      "quem": "fernanda",
+      "texto": "Hoje a pergunta é do Téo: por que a Lua não cai?"
+     },
+     {
+      "em": 7,
+      "quem": "matheus",
+      "texto": "Ela cai. Eu vi no vídeo do Moore."
+     },
+     {
+      "em": 13,
+      "quem": "fernanda",
+      "texto": "Ela cai, mas anda de lado a uns 3.600 km por hora."
+     },
+     {
+      "em": 21,
+      "quem": "matheus",
+      "texto": "Então ela cai e erra."
+     },
+     {
+      "em": 27,
+      "quem": "fernanda",
+      "texto": "Isso. Cai, erra, cai, erra. Isso é uma órbita."
+     },
+     {
+      "em": 34,
+      "quem": "moore",
+      "texto": "Eu durmo em órbita do sofá."
+     }
+    ]
+   }
+  },
+  {
+   "tipo": "manual",
+   "nome": "Manual de montagem",
+   "subtitulo": "estilo kit de robótica",
+   "descricao": "Cabeçalho de manual, quadro de peças e passos numerados com desenho, aviso de atenção e \"feito\".",
+   "parametros": [
+    {
+     "nome": "marca, codigo, titulo",
+     "tipo": "texto",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "pecas",
+     "tipo": "{nome, qtd, svg|img}[]",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "passos",
+     "tipo": "{texto, svg?, atencao?}[]",
+     "padrao": "—",
+     "nota": ""
+    }
+   ],
+   "exemplo": {
+    "tipo": "manual",
+    "marca": "MOORE KIT",
+    "codigo": "M-01",
+    "titulo": "Monte um pêndulo",
+    "pecas": [
+     {
+      "nome": "Barbante 30 cm",
+      "qtd": 1,
+      "svg": [
+       "tri",
+       false
+      ]
+     },
+     {
+      "nome": "Maçã",
+      "qtd": 1,
+      "svg": [
+       "apple"
+      ]
+     }
+    ],
+    "passos": [
+     {
+      "texto": "Amarre a maçã na ponta do <b>barbante</b>.",
+      "svg": [
+       "apple"
+      ]
+     },
+     {
+      "texto": "Prenda a outra ponta num apoio alto.",
+      "atencao": "Maçã não é bola. Peça ajuda a um adulto se o apoio for alto."
+     },
+     {
+      "texto": "Solte de lado e conte as idas e vindas em 10 segundos."
+     }
+    ]
+   }
+  },
+  {
+   "tipo": "receita",
+   "nome": "Receita",
+   "subtitulo": "ingredientes e preparo",
+   "descricao": "Tempo, rendimento, ingredientes que o aluno marca e passos numerados. Bom para frações, química e proporção.",
+   "parametros": [
+    {
+     "nome": "titulo, tempo, rende, dificuldade",
+     "tipo": "texto",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "ingredientes",
+     "tipo": "{qtd, nome}[]",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "passos",
+     "tipo": "texto rico[]",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "nota",
+     "tipo": "texto rico",
+     "padrao": "—",
+     "nota": "post-it final"
+    }
+   ],
+   "exemplo": {
+    "tipo": "receita",
+    "titulo": "Massa de pizza para 2 médias",
+    "tempo": "1 h 20",
+    "rende": "2 pizzas de 30 cm",
+    "ingredientes": [
+     {
+      "qtd": "500 g",
+      "nome": "farinha"
+     },
+     {
+      "qtd": "1/2 xícara",
+      "nome": "água morna"
+     },
+     {
+      "qtd": "1 col. sopa",
+      "nome": "azeite"
+     },
+     {
+      "qtd": "10 g",
+      "nome": "fermento"
+     }
+    ],
+    "passos": [
+     "Misture a farinha com o fermento.",
+     "Acrescente a água e o azeite e amasse por 10 minutos.",
+     "Descanse a massa por <b>1 hora</b>.",
+     "Abra em círculos de 30 cm de diâmetro."
+    ],
+    "nota": "Para 1 gigante de 45 cm, precisa de 2,25 vezes a receita."
+   }
+  },
+  {
+   "tipo": "mapa",
+   "nome": "Mapa do tesouro",
+   "subtitulo": "pistas que são perguntas",
+   "descricao": "Mapa com números; cada número abre uma pista com pergunta. O último é o X.",
+   "parametros": [
+    {
+     "nome": "titulo",
+     "tipo": "texto",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "pistas",
+     "tipo": "{x %, y %, titulo?, pista, opcoes, correta, seAcertar, seErrar, tesouro?}[]",
+     "padrao": "—",
+     "nota": ""
+    }
+   ],
+   "exemplo": {
+    "tipo": "mapa",
+    "titulo": "O tesouro do Moore",
+    "pistas": [
+     {
+      "x": 20,
+      "y": 30,
+      "pista": "Quanto vale a área de um quadrado de lado 3?",
+      "opcoes": [
+       "6",
+       "9",
+       "12"
+      ],
+      "correta": 1,
+      "seAcertar": "9. Siga para o rio.",
+      "seErrar": "Lado vezes lado."
+     },
+     {
+      "x": 55,
+      "y": 55,
+      "pista": "O raio de uma pizza de 30 cm de diâmetro é...",
+      "opcoes": [
+       "15 cm",
+       "30 cm",
+       "60 cm"
+      ],
+      "correta": 0,
+      "seAcertar": "Metade do diâmetro. Quase lá.",
+      "seErrar": "Raio é a metade do diâmetro."
+     },
+     {
+      "x": 78,
+      "y": 30,
+      "tesouro": 1,
+      "pista": "Dobrou o raio: a área fica...",
+      "opcoes": [
+       "2x",
+       "4x",
+       "8x"
+      ],
+      "correta": 1,
+      "seAcertar": "4x. O tesouro era uma caixa de papelão.",
+      "seErrar": "Pense nos dois lados."
+     }
+    ]
+   }
+  },
+  {
+   "tipo": "dossie",
+   "nome": "Dossiê",
+   "subtitulo": "ficha de suspeitos",
+   "descricao": "Pasta com carimbo, fotos presas por clipe e anotações. O aluno descarta suspeitos conforme a lógica.",
+   "parametros": [
+    {
+     "nome": "titulo, caso, carimbo",
+     "tipo": "texto",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "suspeitos",
+     "tipo": "{nome, pose, dados:[rótulo, valor][], nota}[]",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "rodape",
+     "tipo": "texto rico",
+     "padrao": "—",
+     "nota": ""
+    }
+   ],
+   "exemplo": {
+    "tipo": "dossie",
+    "titulo": "Quem derrubou o copo?",
+    "caso": "Caso nº 7, apartamento 12",
+    "suspeitos": [
+     {
+      "nome": "Moore",
+      "pose": "mooDerruba",
+      "dados": [
+       [
+        "Álibi",
+        "estava dormindo (ninguém viu)"
+       ],
+       [
+        "Motivo",
+        "nenhum, só queria ver"
+       ]
+      ],
+      "nota": "Pelo no copo."
+     },
+     {
+      "nome": "Téo",
+      "pose": "teo",
+      "dados": [
+       [
+        "Álibi",
+        "estava na escola"
+       ],
+       [
+        "Motivo",
+        "nenhum"
+       ]
+      ],
+      "nota": "Tem recibo da escola."
+     }
+    ],
+    "rodape": "Descarte quem tem álibi."
+   }
+  },
+  {
+   "tipo": "verbete",
+   "nome": "Verbete de enciclopédia",
+   "subtitulo": "página de wiki inventada",
+   "descricao": "Título, caixa de informações à direita, sumário, seções e referências.",
+   "parametros": [
+    {
+     "nome": "enciclopedia, titulo",
+     "tipo": "texto",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "caixa",
+     "tipo": "[rótulo, valor][]",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "intro",
+     "tipo": "texto rico",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "secoes",
+     "tipo": "{titulo, texto}[]",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "refs",
+     "tipo": "texto rico[]",
+     "padrao": "—",
+     "nota": ""
+    }
+   ],
+   "exemplo": {
+    "tipo": "verbete",
+    "titulo": "Gato Moore",
+    "caixa": [
+     [
+      "Espécie",
+      "Felis catus"
+     ],
+     [
+      "Cor",
+      "Verde"
+     ],
+     [
+      "Habitat",
+      "Sofá"
+     ],
+     [
+      "Fome",
+      "Sempre"
+     ]
+    ],
+    "intro": "O <b>Moore</b> é um gato verde conhecido por derrubar copos para testar a gravidade.",
+    "secoes": [
+     {
+      "titulo": "Hábitos",
+      "texto": "Dorme 18 horas por dia e acorda para jantar."
+     },
+     {
+      "titulo": "Física",
+      "texto": "Tudo cai com a mesma aceleração, inclusive o copo."
+     }
+    ],
+    "refs": [
+     "Fernanda, comunicação pessoal.",
+     "Matheus, \"acho que vi\"."
+    ]
+   }
+  },
+  {
+   "tipo": "email",
+   "nome": "E-mail",
+   "subtitulo": "caixa de entrada",
+   "descricao": "Lista de e-mails de um lado e o e-mail aberto embaixo. Pode ter blocos dentro da mensagem.",
+   "parametros": [
+    {
+     "nome": "emails",
+     "tipo": "{de, assunto, previa, hora, para?, texto[], blocos?, anexo?, novo?}[]",
+     "padrao": "—",
+     "nota": ""
+    }
+   ],
+   "exemplo": {
+    "tipo": "email",
+    "emails": [
+     {
+      "de": "ivone",
+      "assunto": "Regimento, art. 7",
+      "previa": "Conforme combinado em assembleia...",
+      "hora": "09:12",
+      "novo": 1,
+      "texto": [
+       "Prezados, conforme o regimento, <b>proibido deixar caixas no hall</b>.",
+       "Atenciosamente, Ivone."
+      ]
+     },
+     {
+      "de": "geraldo",
+      "assunto": "FWD: URGENTE!!!",
+      "previa": "olha isso aqui",
+      "hora": "08:40",
+      "texto": [
+       "olha esse vídeo, tudo mentira"
+      ],
+      "anexo": "video_zap.mp4"
+     }
+    ]
+   }
+  },
+  {
+   "tipo": "terminal",
+   "nome": "Terminal",
+   "subtitulo": "computador antigo",
+   "descricao": "Tela preta com texto aparecendo letra a letra e comandos que o aluno aciona. Para computação.",
+   "parametros": [
+    {
+     "nome": "titulo",
+     "tipo": "texto",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "roteiro",
+     "tipo": "{saida}|{comando, saida}[]",
+     "padrao": "—",
+     "nota": ""
+    }
+   ],
+   "exemplo": {
+    "tipo": "terminal",
+    "titulo": "moore@lab",
+    "roteiro": [
+     {
+      "prompt": 1,
+      "saida": "Bem-vindo ao laboratório."
+     },
+     {
+      "comando": "area --raio 15",
+      "saida": "A = 3,14 x 15 x 15 = 706,5 cm2"
+     },
+     {
+      "comando": "area --raio 22.5",
+      "saida": "A = 3,14 x 22,5 x 22,5 = 1589,6 cm2"
+     },
+     {
+      "saida": "Fim."
+     }
+    ]
+   }
+  },
+  {
+   "tipo": "prova",
+   "nome": "Prova antiga",
+   "subtitulo": "folha xerocada",
+   "descricao": "Folha de prova com cabeçalho, questão, alternativas e correção em vermelho à mão.",
+   "parametros": [
+    {
+     "nome": "escola, exame, ano, aluno, turma, nota",
+     "tipo": "texto",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "questoes",
+     "tipo": "{enunciado, opcoes, svg?, nota?}[]",
+     "padrao": "—",
+     "nota": ""
+    }
+   ],
+   "exemplo": {
+    "tipo": "prova",
+    "escola": "Colégio Bom Exemplo",
+    "exame": "Prova de Matemática",
+    "ano": "1998",
+    "nota": "4,5",
+    "questoes": [
+     {
+      "enunciado": "Uma pizza tem diâmetro 30 cm. Qual a área?",
+      "opcoes": [
+       "$706{,}5\\ cm^2$",
+       "$94{,}2\\ cm^2$",
+       "$900\\ cm^2$"
+      ],
+      "nota": "usou o diâmetro! ver raio"
+     }
+    ]
+   }
+  },
+  {
+   "tipo": "bula",
+   "nome": "Bula ou manual",
+   "subtitulo": "letra pequena",
+   "descricao": "Seções fixas em letra miúda, para humor e para ensinar a ler instruções.",
+   "parametros": [
+    {
+     "nome": "nome, sub",
+     "tipo": "texto",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "secoes",
+     "tipo": "{titulo, texto}[]",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "rodape",
+     "tipo": "texto rico",
+     "padrao": "—",
+     "nota": ""
+    }
+   ],
+   "exemplo": {
+    "tipo": "bula",
+    "nome": "Gravidade 9,8",
+    "sub": "uso universal",
+    "secoes": [
+     {
+      "titulo": "Como funciona",
+      "texto": "Puxa tudo para baixo, sem exceção."
+     },
+     {
+      "titulo": "Efeitos colaterais",
+      "texto": "Maçãs no chão, copos quebrados, dor nas costas."
+     },
+     {
+      "titulo": "Contraindicações",
+      "texto": "Não use em órbita."
+     }
+    ],
+    "rodape": "Em caso de queda, procure o chão."
+   }
+  },
+  {
+   "tipo": "cardapio",
+   "nome": "Cardápio",
+   "subtitulo": "preços e combos",
+   "descricao": "Itens com preço e descrição, combos em destaque. Ótimo para porcentagem e proporção.",
+   "parametros": [
+    {
+     "nome": "casa, slogan",
+     "tipo": "texto",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "secoes",
+     "tipo": "{titulo, itens:{nome, desc?, preco, destaque?}[]}[]",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "rodape",
+     "tipo": "texto rico",
+     "padrao": "—",
+     "nota": ""
+    }
+   ],
+   "exemplo": {
+    "tipo": "cardapio",
+    "casa": "Pizzaria do Raio",
+    "slogan": "Redonda desde 1987",
+    "secoes": [
+     {
+      "titulo": "Pizzas",
+      "itens": [
+       {
+        "nome": "Média 30 cm",
+        "preco": "R$ 40",
+        "desc": "8 fatias"
+       },
+       {
+        "nome": "Gigante 45 cm",
+        "preco": "R$ 80",
+        "desc": "12 fatias",
+        "destaque": 1
+       },
+       {
+        "nome": "Duas médias",
+        "preco": "R$ 70",
+        "destaque": 1
+       }
+      ]
+     }
+    ],
+    "rodape": "Qual compensa mais?"
+   }
+  },
+  {
+   "tipo": "busca",
+   "nome": "Página de busca",
+   "subtitulo": "checar fontes",
+   "descricao": "Resultados de busca falsos. O aluno marca \"confio\" ou \"desconfio\" e vê o motivo.",
+   "parametros": [
+    {
+     "nome": "consulta, total",
+     "tipo": "texto",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "resultados",
+     "tipo": "{site, titulo, trecho, confiavel, porque}[]",
+     "padrao": "—",
+     "nota": ""
+    }
+   ],
+   "exemplo": {
+    "tipo": "busca",
+    "consulta": "a Lua cai na Terra?",
+    "resultados": [
+     {
+      "site": "museu-de-ciencias.org",
+      "titulo": "Por que a Lua não cai",
+      "trecho": "Ela cai o tempo todo, mas anda de lado.",
+      "confiavel": true,
+      "porque": "Fonte com autoria e explicação."
+     },
+     {
+      "site": "verdadeoculta.biz",
+      "titulo": "A NASA ESCONDE ISSO",
+      "trecho": "Clique antes que apaguem!!!",
+      "confiavel": false,
+      "porque": "Sem autor, tom de alarme."
+     }
+    ]
+   }
+  },
+  {
+   "tipo": "diario",
+   "nome": "Diário",
+   "subtitulo": "anotação datada",
+   "descricao": "Data no topo, letra de mão, desenho na margem. Para história da ciência.",
+   "parametros": [
+    {
+     "nome": "data, titulo",
+     "tipo": "texto",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "paragrafos",
+     "tipo": "texto rico[]",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "desenho",
+     "tipo": "svg|img",
+     "padrao": "—",
+     "nota": ""
+    },
+    {
+     "nome": "assinatura",
+     "tipo": "texto",
+     "padrao": "—",
+     "nota": ""
+    }
+   ],
+   "exemplo": {
+    "tipo": "diario",
+    "data": "12 de março",
+    "titulo": "Querido diário",
+    "paragrafos": [
+     "Hoje o Matheus descobriu que a pizza gigante tem mais pizza que duas médias.",
+     "Eu já sabia, claro."
+    ],
+    "desenho": [
+     "pizza",
+     8,
+     160
+    ],
+    "legenda": "(a gigante, desenhada de memória)",
+    "assinatura": "- Fernanda"
+   }
   }
  ],
  "formatacao": [

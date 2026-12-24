@@ -131,6 +131,16 @@ class _ConversaState extends State<ConversaDeMensagens> with TickerProviderState
     if (querSequencia && _entrada == null) {
       _entrada = AnimationController(vsync: this, duration: Duration(milliseconds: (_total * 1000).round()))..forward();
     }
+    _garantirPisca(reduzir);
+  }
+
+  @override
+  void didUpdateWidget(ConversaDeMensagens old) {
+    super.didUpdateWidget(old);
+    _garantirPisca(MediaQuery.maybeOf(context)?.disableAnimations ?? false);
+  }
+
+  void _garantirPisca(bool reduzir) {
     if (!reduzir && widget.digitando != null && _pisca == null) {
       _pisca = AnimationController(vsync: this, duration: const Duration(milliseconds: 1000))..repeat(count: 6);
     }
@@ -205,14 +215,14 @@ class _ConversaState extends State<ConversaDeMensagens> with TickerProviderState
                 for (var i = 0; i < n; i++)
                   _entra(
                     i,
-                    _Linha(
+                    LinhaDeMensagem(
                       m: widget.mensagens[i],
                       minha: widget.mensagens[i].quem != null && widget.mensagens[i].quem == widget.eu,
                       mostraNome: doGrupo,
                       fs: fs,
                     ),
                   ),
-                if (widget.digitando != null) _entra(n, _Digitando(quem: widget.digitando!, pisca: _pisca)),
+                if (widget.digitando != null) _entra(n, DigitandoNoChat(quem: widget.digitando!, pisca: _pisca)),
               ]),
             ),
           ),
@@ -222,8 +232,9 @@ class _ConversaState extends State<ConversaDeMensagens> with TickerProviderState
   }
 }
 
-class _Linha extends StatelessWidget {
-  const _Linha({required this.m, required this.minha, required this.mostraNome, required this.fs});
+/// Uma bolha do chat (usada também pela página `chat`).
+class LinhaDeMensagem extends StatelessWidget {
+  const LinhaDeMensagem({super.key, required this.m, required this.minha, required this.mostraNome, required this.fs});
   final MensagemDoChat m;
   final bool minha, mostraNome;
   final double fs;
@@ -265,8 +276,9 @@ class _Linha extends StatelessWidget {
   }
 }
 
-class _Digitando extends StatelessWidget {
-  const _Digitando({required this.quem, required this.pisca});
+/// Os três pontinhos de quem está digitando.
+class DigitandoNoChat extends StatelessWidget {
+  const DigitandoNoChat({super.key, required this.quem, required this.pisca});
   final String quem;
   final AnimationController? pisca;
 

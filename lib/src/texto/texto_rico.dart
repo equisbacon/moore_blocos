@@ -10,6 +10,7 @@ import '../tema/cores_blocos.dart';
 import '../tema/fontes.dart';
 import '../tema/tema_blocos.dart';
 import 'analisador.dart';
+import 'marca_a_mao.dart';
 
 /// Texto rico de um bloco. O estilo base vem do [DefaultTextStyle] acima
 /// (a página e os tunes põem a fonte de leitura e o alinhamento).
@@ -186,6 +187,18 @@ class _Montador {
         );
         if (termo != null) toque = _toque((p) => _abrirTermo(termo, p, textoPuro(t.filhos)));
       case 'span':
+        if (a['data-rough'] case final tipo?) {
+          final cor = a['data-cor'] == null ? null : cores.ler(a['data-cor']!);
+          return WidgetSpan(
+            alignment: PlaceholderAlignment.middle,
+            child: MarcaAMao(
+              tipo: tipo,
+              cor: cor,
+              semente: textoPuro(t.filhos).length + 3,
+              child: Text.rich(TextSpan(style: herdado, children: spans(t.filhos, herdado, toque))),
+            ),
+          );
+        }
         if (a['data-tip'] case final dica?) {
           s = TextStyle(decoration: TextDecoration.underline, decorationStyle: TextDecorationStyle.dotted, decorationColor: cores.roxoTexto, decorationThickness: 2);
           toque = _toque((p) {

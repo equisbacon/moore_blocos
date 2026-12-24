@@ -1,6 +1,6 @@
 name: moore_blocos
 description: "Blocos, páginas, perguntas e fundos das lições do Moore Learning, lidos do JSON estilo editor.js do catálogo."
-version: 0.8.0
+version: 0.9.0
 publish_to: none
 
 environment:
@@ -57,6 +57,12 @@ flutter:
     - family: EB Garamond
       fonts:
         - asset: fonts/EBGaramond-Regular.ttf
+    - family: IM Fell English SC
+      fonts:
+        - asset: fonts/IMFellEnglishSC-Regular.ttf
+    - family: Homemade Apple
+      fonts:
+        - asset: fonts/HomemadeApple-Regular.ttf
     - family: JetBrains Mono
       fonts:
         - asset: fonts/JetBrainsMono-Regular.ttf

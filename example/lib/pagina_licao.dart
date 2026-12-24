@@ -62,7 +62,7 @@ class _PaginaLicaoState extends State<PaginaLicao> {
       Expanded(
         child: Stack(children: [
           Positioned.fill(
-            child: PaginaDeConteudo(
+            child: PaginaView(
               key: ValueKey('${p.id}/$fundo'),
               pagina: p,
               controlador: controlador,

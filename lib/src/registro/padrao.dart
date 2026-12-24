@@ -39,6 +39,17 @@ import '../blocos/redes/piu.dart';
 import '../blocos/quadrinhos/personagem.dart';
 import '../blocos/quadrinhos/tirinha.dart';
 import '../blocos/texto/titulo.dart';
+import '../paginas/caderno.dart';
+import '../paginas/carta.dart';
+import '../paginas/cartas.dart';
+import '../paginas/chat_pagina.dart';
+import '../paginas/conteudo.dart';
+import '../paginas/curtos_stories.dart';
+import '../paginas/definicao.dart';
+import '../paginas/jornal.dart';
+import '../paginas/livro.dart';
+import '../paginas/podcast.dart';
+import '../paginas/social.dart';
 import 'definicao.dart';
 import 'registro.dart';
 
@@ -88,5 +99,24 @@ const blocosPadrao = <DefinicaoDeBloco>[
   DefCodigo(),
 ];
 
-/// Registro com todos os blocos prontos.
-RegistroDeBlocos registroDeBlocosPadrao() => RegistroDeBlocos()..registrarTodos(blocosPadrao);
+/// Tipos de página prontos nesta versão, na ordem do catálogo.
+const paginasPadrao = <DefinicaoDePagina>[
+  DefConteudoPagina(),
+  DefCartas(),
+  DefLivro(),
+  DefJornal(),
+  DefCarta(),
+  DefBlog(),
+  DefVideoPagina(),
+  DefCurtos(),
+  DefStories(),
+  DefFeed(),
+  DefChatPagina(),
+  DefCaderno(),
+  DefPodcast(),
+];
+
+/// Registro com todos os blocos e páginas prontos.
+RegistroDeBlocos registroDeBlocosPadrao() => RegistroDeBlocos()
+  ..registrarTodos(blocosPadrao)
+  ..registrarPaginas(paginasPadrao);

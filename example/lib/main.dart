@@ -8,12 +8,14 @@ import 'package:moore_motor/moore_motor.dart' show Sons, registroPadrao, saidaPa
 import 'iframe_web.dart';
 import 'pagina_blocos.dart';
 import 'pagina_licao.dart';
+import 'pagina_paginas.dart';
 
 /// Vitrine dos blocos das lições: o "Storybook" do moore_blocos.
 ///
 /// Cada bloco pronto aparece com os exemplos do catálogo, a tabela de
 /// parâmetros, o validador e o JSON. Chaves no topo trocam claro/escuro,
-/// rascunho/limpo e som. A aba Lição abre as páginas da pizza v2.
+/// rascunho/limpo e som. A aba Lição abre as páginas da pizza v2 e a aba
+/// Páginas mostra cada tipo de página numa moldura de celular.
 void main() => runApp(const Vitrine());
 
 class Vitrine extends StatefulWidget {
@@ -40,7 +42,7 @@ class _VitrineState extends State<Vitrine> {
     final q = Uri.base.queryParameters;
     escuro = q['tema'] == 'escuro';
     rascunho = q['rascunho'] != '0';
-    aba = q['aba'] == 'licao' ? 1 : 0;
+    aba = switch (q['aba']) { 'licao' => 1, 'paginas' => 2, _ => q['pagina'] != null ? 2 : 0 };
   }
 
   Future<void> _carregar() async {
@@ -115,12 +117,14 @@ class _VitrineState extends State<Vitrine> {
         destinations: const [
           NavigationDestination(icon: Icon(Icons.widgets_outlined), label: 'Blocos'),
           NavigationDestination(icon: Icon(Icons.menu_book_rounded), label: 'Lição'),
+          NavigationDestination(icon: Icon(Icons.smartphone_rounded), label: 'Páginas'),
         ],
       ),
       body: !carregado
           ? const Center(child: CircularProgressIndicator())
           : switch (aba) {
               1 => PaginaLicao(licao: pizza!, registro: registro),
+              2 => PaginaDePaginas(registro: registro, catalogo: catalogo!),
               _ => PaginaBlocos(registro: registro, catalogo: catalogo!),
             },
     );

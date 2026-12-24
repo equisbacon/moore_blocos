@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.9.0 - 2026-12-24
+
+Páginas especiais, parte 1: 12 dos 24 tipos de página do catálogo, além da página de conteúdo.
+
+- Base: `DefinicaoDePagina` (como `DefinicaoDeBloco`, mas para páginas), registro com `registrarPagina`, `PaginaView` (monta pelo `tipo`; tipo desconhecido vira aviso) e `PaginaSimples`. O validador agora aponta tipo de página que não existe e campo obrigatório que falta, e percorre os blocos que moram dentro de uma página (folhas do livro, posts do feed).
+- `PassosDaPagina`: a página diz ao botão avançar do app quando há passo adiante (`temMais`, `temAnterior`, `proximo`, `anterior`, `mostrarTudo`, `rotuloDoAvancar`). `ControladorDePagina` repassa. Cartas, livro, stories e curtos usam; chat e conteúdo por bloco também.
+- `cartas`: pilha de cartas para arrastar (mais de 70 px troca), com Voltar/Próxima. `livro`: folhas de papel velho que viram sobre a lombada, cabeçalho corrente, folio, capitular em versalete, nota de margem e ornamento. `jornal`: nome gótico, manchete, gravura (nova ilustração `tree`), duas colunas de texto rico com a divisão na linha do meio e classificados. `carta`: papel pautado torto, selo picotado, lacre de cera e bilhete colado. `caderno`: furos, margem, pauta e letra de mão com marcas à mão (`data-rough` circle, strike e under, que também valem em qualquer texto rico).
+- `podcast`: capa, onda de 56 barras que busca no tempo, voltar e avançar 15 s e transcrição que destaca a fala atual (tempo simulado). `chat`: conversa em que o aluno responde; as mensagens chegam com "digitando", a escolha sai como dele e a conversa segue pelo caminho escolhido.
+- `blog`, `video` (página) e `feed`: capa com o personagem, tags, autor, comentários e respostas; player com Inscrever-se, curtir, salvar e capítulos; faixa de stories e posts do Insta. `curtos`: vídeos na vertical, um por tela, que se trocam deslizando. `stories`: barras de progresso (5 s por slide), toque nas laterais, adesivo e enquete que mostra o resultado e para o avanço automático.
+- Fontes novas: IM Fell English SC (OFL) e Homemade Apple (Apache 2.0), em `fonts/OFL-livro-e-carta.txt`. `FonteBloco.livroTitulo` e `FonteBloco.carta`. `TipoDeIcone.joinha` e `chevCima`. `Paragrafo` aceita fonte, cor e tamanho da letra da capitular.
+- Reduzir movimento: nada avança sozinho (stories), as folhas viram sem animação e o chat mostra tudo até a próxima escolha.
+- Vitrine: aba Páginas, com cada tipo numa moldura de celular e os botões que o app teria. A aba Lição passa a montar pelo `PaginaView`. Faltam os 12 tipos do catálogo da rodada 3 (manual, receita, mapa, dossiê, verbete, e-mail, terminal, prova, bula, cardápio, busca, diário), que entram na 0.10.
+
 ## 0.8.0 - 2026-12-23
 
 Últimos cinco blocos do catálogo: agora são 42 de 42.

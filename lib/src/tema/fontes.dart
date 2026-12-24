@@ -55,6 +55,12 @@ class FonteBloco {
   static const jornalTitulo = FonteBloco('Playfair Display', pacote: pacoteBlocos, altura: 1.05);
   static const jornalTexto = FonteBloco('EB Garamond', pacote: pacoteBlocos, altura: 1.4);
 
+  /// Livro antigo: títulos em versalete e capitular.
+  static const livroTitulo = FonteBloco('IM Fell English SC', pacote: pacoteBlocos, altura: 1.1);
+
+  /// Carta manuscrita (a mesma letra da citação manuscrita do catálogo).
+  static const carta = FonteBloco('Homemade Apple', pacote: pacoteBlocos, altura: 1.75);
+
   /// Código: cabeçalho e linhas do bloco `codigo`.
   static const codigo = FonteBloco('JetBrains Mono', pacote: pacoteBlocos, altura: 1.55);
 

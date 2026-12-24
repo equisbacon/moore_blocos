@@ -34,11 +34,17 @@ class DefParagrafo extends DefinicaoDeBloco {
 }
 
 class Paragrafo extends StatelessWidget {
-  const Paragrafo({super.key, required this.texto, this.tamanho = 'normal', this.capitular = false});
+  const Paragrafo({super.key, required this.texto, this.tamanho = 'normal', this.capitular = false, this.fonteDaLetra, this.corDaLetra, this.escalaDaLetra = 3.4});
 
   final String texto;
   final String tamanho;
   final bool capitular;
+
+  /// Letra da capitular: fonte, cor e tamanho (em corpos). O livro antigo
+  /// usa versalete cor de tijolo.
+  final FonteBloco? fonteDaLetra;
+  final Color? corDaLetra;
+  final double escalaDaLetra;
 
   @override
   Widget build(BuildContext context) {
@@ -51,16 +57,19 @@ class Paragrafo extends StatelessWidget {
       _ => null,
     };
     if (!capitular) return TextoRico(texto, estilo: estilo);
-    return _Capitular(nos: analisarTexto(texto), estilo: base.merge(estilo));
+    return _Capitular(nos: analisarTexto(texto), estilo: base.merge(estilo), fonte: fonteDaLetra, cor: corDaLetra, escala: escalaDaLetra);
   }
 }
 
 /// Capitular: a primeira letra ocupa duas linhas, o texto contorna e
 /// depois volta para a largura toda.
 class _Capitular extends StatelessWidget {
-  const _Capitular({required this.nos, required this.estilo});
+  const _Capitular({required this.nos, required this.estilo, this.fonte, this.cor, this.escala = 3.4});
   final List<NoTexto> nos;
   final TextStyle estilo;
+  final FonteBloco? fonte;
+  final Color? cor;
+  final double escala;
 
   @override
   Widget build(BuildContext context) {
@@ -72,7 +81,7 @@ class _Capitular extends StatelessWidget {
     final cores = TemaBlocos.coresDe(context);
     final corpo = estilo.fontSize ?? 17;
     final linha = corpo * (estilo.height ?? 1.55);
-    final estiloLetra = FonteBloco.titulo.estilo(tamanho: corpo * 3.4, cor: cores.roxoTexto, peso: FontWeight.w700, altura: .8);
+    final estiloLetra = (fonte ?? FonteBloco.titulo).estilo(tamanho: corpo * escala, cor: cor ?? cores.roxoTexto, peso: fonte == null ? FontWeight.w700 : FontWeight.w400, altura: .8);
     return LayoutBuilder(builder: (context, c) {
       final tl = TextPainter(text: TextSpan(text: letra, style: estiloLetra), textDirection: TextDirection.ltr)..layout();
       final larguraLetra = tl.width + 8;

@@ -12,20 +12,55 @@ import '../tema/tema_blocos.dart';
 import 'ambiente.dart';
 import 'estado.dart';
 
-/// Comanda uma página de fora (o botão avançar do app).
-class ControladorDePagina extends ChangeNotifier {
-  _PaginaState? _p;
+/// O que uma página expõe para o botão avançar do app: passos internos
+/// (blocos escondidos, cartas, folhas de livro, stories).
+abstract interface class PassosDaPagina {
+  /// Ainda há passo adiante antes de a página acabar.
+  bool get temMais;
 
-  /// Ainda há bloco escondido (`revelar: bloco`).
-  bool get temMais => _p?._temMais ?? false;
+  /// Dá para voltar um passo (cartas, folhas, stories).
+  bool get temAnterior;
 
-  /// Revela o próximo bloco. Devolve false se já estava tudo à mostra.
-  bool proximo() => _p?._proximo() ?? false;
+  /// Avança um passo. Devolve false se já estava no fim.
+  bool proximo();
 
-  void _avisar() => notifyListeners();
+  /// Volta um passo. Devolve false se já estava no começo.
+  bool anterior();
 
   /// Mostra tudo de uma vez.
-  void mostrarTudo() => _p?._mostrarTudo();
+  void mostrarTudo();
+
+  /// Texto sugerido para o botão avançar ("Próximo cartão", "Virar a folha").
+  /// Null deixa o app usar o dele.
+  String? get rotuloDoAvancar;
+}
+
+/// Comanda uma página de fora (o botão avançar do app).
+class ControladorDePagina extends ChangeNotifier {
+  PassosDaPagina? _p;
+
+  /// A página chama ao nascer; [soltar] ao sair.
+  void ligar(PassosDaPagina p) => _p = p;
+  void soltar(PassosDaPagina p) {
+    if (_p == p) _p = null;
+  }
+
+  /// Ainda há passo escondido (bloco, carta, folha).
+  bool get temMais => _p?.temMais ?? false;
+  bool get temAnterior => _p?.temAnterior ?? false;
+
+  /// Avança um passo. Devolve false se já estava tudo à mostra.
+  bool proximo() => _p?.proximo() ?? false;
+  bool anterior() => _p?.anterior() ?? false;
+
+  /// Texto que a página sugere para o botão avançar.
+  String? get rotuloDoAvancar => _p?.rotuloDoAvancar;
+
+  /// Para as páginas avisarem que o estado mudou.
+  void avisar() => notifyListeners();
+
+  /// Mostra tudo de uma vez.
+  void mostrarTudo() => _p?.mostrarTudo();
 }
 
 /// Página de conteúdo: fundo, blocos e o jeito de revelar.
@@ -60,7 +95,7 @@ class PaginaDeConteudo extends StatefulWidget {
   State<PaginaDeConteudo> createState() => _PaginaState();
 }
 
-class _PaginaState extends State<PaginaDeConteudo> with SingleTickerProviderStateMixin {
+class _PaginaState extends State<PaginaDeConteudo> with SingleTickerProviderStateMixin implements PassosDaPagina {
   late final AnimationController _cascata = AnimationController(vsync: this);
   late int _visiveis;
   bool _iniciado = false;
@@ -71,12 +106,25 @@ class _PaginaState extends State<PaginaDeConteudo> with SingleTickerProviderStat
   bool get _porBloco => widget.pagina.revelar == 'bloco';
   bool get _temMais => _visiveis < widget.pagina.blocos.length;
 
+  @override
+  bool get temMais => _temMais;
+  @override
+  bool get temAnterior => false;
+  @override
+  String? get rotuloDoAvancar => null;
+  @override
+  bool anterior() => false;
+  @override
+  bool proximo() => _proximo();
+  @override
+  void mostrarTudo() => _mostrarTudo();
+
   EstadoDaLicao? get _estado => AmbienteDaLicao.maybeDe(context)?.estado;
 
   @override
   void initState() {
     super.initState();
-    widget.controlador?._p = this;
+    widget.controlador?.ligar(this);
     _visiveis = widget.pagina.blocos.length;
   }
 
@@ -114,14 +162,14 @@ class _PaginaState extends State<PaginaDeConteudo> with SingleTickerProviderStat
   void didUpdateWidget(PaginaDeConteudo old) {
     super.didUpdateWidget(old);
     if (old.controlador != widget.controlador) {
-      old.controlador?._p = null;
-      widget.controlador?._p = this;
+      old.controlador?.soltar(this);
+      widget.controlador?.ligar(this);
     }
   }
 
   @override
   void dispose() {
-    if (widget.controlador?._p == this) widget.controlador!._p = null;
+    widget.controlador?.soltar(this);
     _cascata.dispose();
     super.dispose();
   }
@@ -138,7 +186,7 @@ class _PaginaState extends State<PaginaDeConteudo> with SingleTickerProviderStat
     });
     a?.sons?.tocar(Efeito.adicionar);
     a?.estado.emitir(EventoDaLicao(widget.pagina.id, 'revelou', valores: {'visiveis': _visiveis}));
-    widget.controlador?._avisar();
+    widget.controlador?.avisar();
     if (!_temMais) widget.aoMostrarTudo?.call();
     return true;
   }
@@ -146,7 +194,7 @@ class _PaginaState extends State<PaginaDeConteudo> with SingleTickerProviderStat
   void _mostrarTudo() {
     if (!_temMais) return;
     setState(() => _visiveis = widget.pagina.blocos.length);
-    widget.controlador?._avisar();
+    widget.controlador?.avisar();
     widget.aoMostrarTudo?.call();
   }
 

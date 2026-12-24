@@ -1,6 +1,7 @@
 import '../modelo/bloco.dart';
 import '../modelo/licao.dart';
 import '../modelo/valores.dart';
+import '../paginas/definicao.dart';
 import 'definicao.dart';
 
 /// Registro dos tipos de bloco: `type` do JSON → [DefinicaoDeBloco].
@@ -25,6 +26,25 @@ class RegistroDeBlocos {
   }
 
   void registrarTodos(Iterable<DefinicaoDeBloco> ds) => ds.forEach(registrar);
+
+  final Map<String, DefinicaoDePagina> _paginas = {};
+  final List<DefinicaoDePagina> _ordemPaginas = [];
+
+  /// Registra um tipo de página (o último com o mesmo `tipo` vale).
+  void registrarPagina(DefinicaoDePagina d) {
+    final antiga = _paginas[d.tipo];
+    if (antiga != null) _ordemPaginas.remove(antiga);
+    _paginas[d.tipo] = d;
+    _ordemPaginas.add(d);
+  }
+
+  void registrarPaginas(Iterable<DefinicaoDePagina> ds) => ds.forEach(registrarPagina);
+
+  /// Tipo de página; null se não existe.
+  DefinicaoDePagina? pagina(String tipo) => _paginas[tipo];
+
+  /// Tipos de página na ordem em que foram registrados.
+  List<DefinicaoDePagina> get paginas => List.unmodifiable(_ordemPaginas);
 
   /// Definição do tipo (ou apelido); null se não existe.
   DefinicaoDeBloco? definicao(String tipo) => _porTipo[tipo] ?? _porTipo[_apelidos[tipo]];
@@ -63,7 +83,11 @@ class RegistroDeBlocos {
       if (!Pagina.fundos.contains(p.fundo)) Problema('$onde.fundo', 'fundo "${p.fundo}" não existe; use ${Pagina.fundos.join(' | ')}'),
       if (p.revelar != 'tudo' && p.revelar != 'bloco') Problema('$onde.revelar', 'use tudo ou bloco'),
       if (p.fundo == 'cor' && p.cor == null) Problema('$onde.cor', 'fundo cor sem a cor'),
+      if (p.tipo != 'conteudo' && pagina(p.tipo) == null) Problema('$onde.tipo', 'tipo de página "${p.tipo}" ainda não existe no pacote', grave: true),
+      if (pagina(p.tipo) case final d?) ...d.validar(p, onde),
       for (var i = 0; i < p.blocos.length; i++) ...validarBloco(p.blocos[i], '$onde[$i]'),
+      if (pagina(p.tipo) case final d?)
+        for (final (i, b) in d.blocos(p).indexed) ...validarBloco(b, '$onde.dados[$i]'),
     ];
   }
 

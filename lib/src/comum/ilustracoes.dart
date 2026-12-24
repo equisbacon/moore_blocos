@@ -7,7 +7,7 @@ import '../tema/tema_blocos.dart';
 import 'arquivos.dart';
 
 /// Nomes das ilustrações do catálogo que o pacote desenha.
-const ilustracoesDoCatalogo = ['pizza', 'slices', 'tri', 'sky', 'plane', 'apple', 'shape', 'phoneShot'];
+const ilustracoesDoCatalogo = ['pizza', 'slices', 'tri', 'sky', 'plane', 'apple', 'shape', 'phoneShot', 'tree'];
 
 Color _h(int v) => Color(0xFF000000 | v);
 
@@ -47,6 +47,8 @@ Widget? ilustracaoDoCatalogo(Object? spec, {BuildContext? contexto}) {
       return _Ilustracao(const Size(120, 120), k, (c, s, t) => _forma(c, k));
     case 'phoneShot':
       return _Ilustracao(const Size(400, 400), 'foto de pizza', (c, s, t) => _foto(c));
+    case 'tree':
+      return _Ilustracao(const Size(320, 220), 'gravura de uma macieira com um homem sentado', (c, s, t) => _gravura(c));
   }
   return null;
 }
@@ -233,6 +235,46 @@ void _maca(Canvas c) {
   c.drawPath(Path()..moveTo(40, 70)..cubicTo(42, 56, 54, 48, 64, 48), _l(const Color(0x80FFFFFF), 7, redondo: true));
   c.drawPath(Path()..moveTo(80, 46)..cubicTo(80, 32, 84, 22, 90, 16), _l(_h(0x5A3A1A), 6, redondo: true));
   c.drawPath(Path()..moveTo(88, 30)..cubicTo(102, 18, 120, 22, 124, 30)..cubicTo(112, 40, 96, 40, 88, 30)..close(), _p(_h(0x37C46D)));
+}
+
+/// Gravura em traço de uma macieira com um homem sentado (jornal de 1666).
+void _gravura(Canvas c) {
+  const papel = Color(0xFFF3EEDF), tinta = Color(0xFF1D1A14);
+  c.drawRect(const Rect.fromLTWH(0, 0, 320, 220), _p(papel));
+  final fino = _l(tinta, 1.4);
+  c.drawPath(Path()..moveTo(150, 210)..cubicTo(155, 160, 148, 130, 160, 100)..moveTo(170, 210)..cubicTo(168, 160, 178, 130, 166, 100), fino);
+  c.drawPath(
+    Path()
+      ..moveTo(90, 100)
+      ..cubicTo(60, 40, 140, 10, 170, 30)
+      ..cubicTo(200, 0, 280, 30, 250, 90)
+      ..cubicTo(280, 120, 220, 150, 190, 120)
+      ..cubicTo(160, 150, 100, 140, 90, 100)
+      ..close(),
+    fino,
+  );
+  final folhas = Path();
+  for (var i = 0; i < 22; i++) {
+    final x = 100.0 + i * 7, y = 60.0 + (i % 5) * 12;
+    folhas..moveTo(x, y)..relativeLineTo(6, -4);
+  }
+  c.drawPath(folhas, fino);
+  final chao = Path()..moveTo(10, 210)..lineTo(310, 210);
+  for (var i = 0; i < 30; i++) {
+    chao..moveTo(10.0 + i * 10, 214)..relativeLineTo(6, 4);
+  }
+  c.drawPath(chao, fino);
+  c.drawCircle(const Offset(120, 168), 8, fino);
+  c.drawPath(
+    Path()
+      ..moveTo(120, 176)..relativeLineTo(0, 22)
+      ..moveTo(110, 186)..relativeLineTo(22, 0)
+      ..moveTo(120, 198)..relativeLineTo(-10, 12)
+      ..moveTo(120, 198)..relativeLineTo(14, 8),
+    fino,
+  );
+  c.drawCircle(const Offset(128, 140), 6, _p(_h(0xC0392B)));
+  c.drawPath(Path()..moveTo(128, 132)..relativeLineTo(0, -6), _l(tinta, 1));
 }
 
 void _forma(Canvas c, String k) {

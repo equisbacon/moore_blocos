@@ -1,0 +1,8 @@
+Fontes da 0.9 (páginas livro e carta):
+
+- IM Fell English SC (Igino Marini) - IMFellEnglishSC-Regular.ttf. Licença: SIL Open Font License 1.1
+  (https://openfontlicense.org).
+- Homemade Apple (Font Diner, Inc.) - HomemadeApple-Regular.ttf. Licença: Apache License 2.0
+  (https://www.apache.org/licenses/LICENSE-2.0).
+
+Baixadas do Google Fonts; os arquivos acompanham o pacote e não são modificados.

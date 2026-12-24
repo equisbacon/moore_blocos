@@ -26,6 +26,9 @@ enum TipoDeIcone {
   chevEsq,
   chevDir,
   enquete,
+  // Páginas (0.9).
+  joinha,
+  chevCima,
 }
 
 class IconeDesenhado extends StatelessWidget {
@@ -162,6 +165,28 @@ class _PintorDeIcone extends CustomPainter {
         canvas.drawLine(Offset(w * .16, h * .24), Offset(w * .84, h * .24), traco);
         canvas.drawLine(Offset(w * .16, h * .5), Offset(w * .62, h * .5), traco);
         canvas.drawLine(Offset(w * .16, h * .76), Offset(w * .74, h * .76), traco);
+      case TipoDeIcone.chevCima:
+        canvas.drawPath(Path()..moveTo(w * .2, h * .64)..lineTo(w * .5, h * .34)..lineTo(w * .8, h * .64), traco..strokeWidth = w * .14);
+      case TipoDeIcone.joinha:
+        // Mão fechada com o polegar para cima.
+        final mao = Path()
+          ..moveTo(w * .08, h * .46)
+          ..lineTo(w * .26, h * .46)
+          ..lineTo(w * .26, h * .88)
+          ..lineTo(w * .08, h * .88)
+          ..close();
+        final dedo = Path()
+          ..moveTo(w * .26, h * .5)
+          ..lineTo(w * .4, h * .5)
+          ..cubicTo(w * .52, h * .34, w * .5, h * .2, w * .56, h * .12)
+          ..cubicTo(w * .72, h * .12, w * .74, h * .3, w * .66, h * .46)
+          ..lineTo(w * .86, h * .46)
+          ..cubicTo(w * .96, h * .46, w * .96, h * .56, w * .9, h * .64)
+          ..cubicTo(w * .94, h * .72, w * .9, h * .8, w * .84, h * .82)
+          ..cubicTo(w * .84, h * .9, w * .8, h * .92, w * .72, h * .92)
+          ..lineTo(w * .26, h * .88);
+        canvas.drawPath(mao, traco..strokeWidth = w * .09);
+        canvas.drawPath(dedo, traco..strokeWidth = w * .09);
       case TipoDeIcone.setas:
         canvas.drawPath(Path()..moveTo(w * .36, h * .26)..lineTo(w * .12, h * .5)..lineTo(w * .36, h * .74), traco);
         canvas.drawPath(Path()..moveTo(w * .64, h * .26)..lineTo(w * .88, h * .5)..lineTo(w * .64, h * .74), traco);
