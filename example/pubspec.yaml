@@ -1,0 +1,29 @@
+name: vitrine_blocos
+description: "Vitrine dos blocos das lições do Moore: cada bloco com os exemplos do catálogo, claro/escuro, rascunho e JSON."
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ^3.14.3
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.14.0
+  web: ^1.1.0
+  moore_blocos:
+    path: ../
+  moore_motor:
+    git:
+      url: https://github.com/equisbacon/moore-engine.git
+      ref: 46b8f67e1a8d07af4e90457f17845e856d1092cc
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/

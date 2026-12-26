@@ -32,7 +32,7 @@ Um bloco solto: `BlocoView(bloco: Bloco.deJson({...}))`. Tipos que ainda não ex
 
   Em `example/` o caminho é `../../moore-engine`.
 - `flutter analyze` e `flutter test`. Os testes desenham todos os exemplos do catálogo (claro, escuro, rascunho e limpo) e as páginas da lição da pizza.
-- Catálogo: `ferramentas/exportar_catalogo.js` gera `test/fixtures/catalogo.json` a partir de `catalogo/codigo/` (data.js, data2.js, pagesdata.js).
+- Catálogo: `ferramentas/exportar_catalogo.js` gera `test/fixtures/catalogo.json` a partir de `catalogo/codigo/` (data.js, data2.js, pagesdata.js, pages3.js).
 
 ## Vitrine
 
@@ -45,4 +45,4 @@ Publicada em https://testes.moore.app.br/blocos/ . Parâmetros: `?bloco=anotacao
 
 ## Roteiro
 
-0.1 fundação e 12 blocos básicos · 0.2 destaques e interação · 0.3 perguntas (19 modos) · 0.4 quadrinhos · 0.5 dados · 0.6 mídia · 0.7 gêneros falsos (Y, Insta) · 0.8 e 0.9 páginas especiais · 1.0 lição da pizza inteira.
+0.1 fundação e 12 blocos básicos · 0.2 alternante, interação simples e biografia (feito) · 0.3 perguntas (19 de 19 modos, feito) · 0.4 quadrinhos (feito) · 0.5 dados (feito) · 0.6 mídia e fórmulas (feito) · 0.7 gêneros falsos (Y, Insta, chat, notificação, manchete; feito) · 0.8 atividades e código (resolvido, dicas, html, incorporar, codigo; feito, 42 de 42 blocos) · 0.9 páginas especiais, parte 1 (cartas, livro, jornal, carta, caderno, podcast, chat, blog, vídeo, feed, curtos, stories; feito) · 0.10 páginas especiais, parte 2 (manual, receita, mapa, dossiê, verbete, e-mail, terminal, prova, bula, cardápio, busca, diário; feito, 24 de 24 tipos) · 1.0 lição da pizza inteira.

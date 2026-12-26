@@ -1,0 +1,70 @@
+name: moore_blocos
+description: "Blocos, páginas, perguntas e fundos das lições do Moore Learning, lidos do JSON estilo editor.js do catálogo."
+version: 0.10.0
+publish_to: none
+
+environment:
+  sdk: ^3.14.3
+  flutter: ">=3.50.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_math_fork: ^0.7.4
+  moore_motor:
+    git:
+      url: https://github.com/equisbacon/moore-engine.git
+      ref: 46b8f67e1a8d07af4e90457f17845e856d1092cc
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  assets:
+    - assets/personagens/hq/
+    - assets/personagens/avatares/
+  fonts:
+    - family: Josefin Sans
+      fonts:
+        - asset: fonts/JosefinSans-Regular.ttf
+        - asset: fonts/JosefinSans-Bold.ttf
+          weight: 700
+    - family: Bangers
+      fonts:
+        - asset: fonts/Bangers-Regular.ttf
+    - family: Indie Flower
+      fonts:
+        - asset: fonts/IndieFlower-Regular.ttf
+    - family: Comic Neue
+      fonts:
+        - asset: fonts/ComicNeue-Regular.ttf
+        - asset: fonts/ComicNeue-Bold.ttf
+          weight: 700
+    - family: Inter
+      fonts:
+        - asset: fonts/Inter-Regular.ttf
+        - asset: fonts/Inter-Bold.ttf
+          weight: 700
+    - family: UnifrakturMaguntia
+      fonts:
+        - asset: fonts/UnifrakturMaguntia-Book.ttf
+    - family: Playfair Display
+      fonts:
+        - asset: fonts/PlayfairDisplay-Bold.ttf
+          weight: 700
+    - family: EB Garamond
+      fonts:
+        - asset: fonts/EBGaramond-Regular.ttf
+    - family: IM Fell English SC
+      fonts:
+        - asset: fonts/IMFellEnglishSC-Regular.ttf
+    - family: Homemade Apple
+      fonts:
+        - asset: fonts/HomemadeApple-Regular.ttf
+    - family: JetBrains Mono
+      fonts:
+        - asset: fonts/JetBrainsMono-Regular.ttf
+        - asset: fonts/JetBrainsMono-Bold.ttf
+          weight: 700
