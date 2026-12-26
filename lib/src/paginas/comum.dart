@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 
 import '../blocos/quadrinhos/poses.dart';
 import '../blocos/redes/pessoas.dart';
+import '../comum/ilustracoes.dart';
 import '../modelo/bloco.dart';
 import '../tema/cores_blocos.dart';
 
@@ -79,3 +80,151 @@ Gradient gradienteCss(String? css, {required Gradient reserva}) {
   final dx = math.sin(a), dy = -math.cos(a);
   return LinearGradient(begin: Alignment(-dx, -dy), end: Alignment(dx, dy), colors: cores);
 }
+
+/// Desenho de apoio de uma página (`svg: "tri"`, `svg: ["pizza", 8, 160]`
+/// ou o id de uma imagem do app).
+Widget figuraDoCatalogo(BuildContext context, Object? spec, {String? alt}) => imagemOuIlustracao(context, spec, alt: alt);
+
+/// Caixinha de marcar das páginas de objeto (manual, receita): quadrada,
+/// com o visto desenhado. Controle, então sem traço de mão.
+class CaixaDeMarcar extends StatelessWidget {
+  const CaixaDeMarcar({super.key, required this.marcada, required this.cor, this.fundo = const Color(0xFFFFFFFF), this.tamanho = 22});
+  final bool marcada;
+  final Color cor, fundo;
+  final double tamanho;
+
+  @override
+  Widget build(BuildContext context) => AnimatedContainer(
+        duration: const Duration(milliseconds: 140),
+        width: tamanho,
+        height: tamanho,
+        decoration: BoxDecoration(
+          color: marcada ? cor : fundo,
+          borderRadius: BorderRadius.circular(5),
+          border: Border.all(color: cor, width: 2),
+        ),
+        child: marcada ? CustomPaint(painter: _Visto()) : null,
+      );
+}
+
+class _Visto extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final p = Paint()
+      ..color = const Color(0xFFFFFFFF)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.4
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+    canvas.drawPath(
+      Path()
+        ..moveTo(size.width * .22, size.height * .52)
+        ..lineTo(size.width * .43, size.height * .72)
+        ..lineTo(size.width * .78, size.height * .3),
+      p,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_Visto o) => false;
+}
+
+/// Lupa desenhada (barra de busca do verbete e da página de busca).
+class Lupa extends StatelessWidget {
+  const Lupa({super.key, required this.cor, this.tamanho = 18});
+  final Color cor;
+  final double tamanho;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(width: tamanho, height: tamanho, child: CustomPaint(painter: _PintorDaLupa(cor)));
+}
+
+class _PintorDaLupa extends CustomPainter {
+  _PintorDaLupa(this.cor);
+  final Color cor;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final p = Paint()
+      ..color = cor
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = size.width * .11
+      ..strokeCap = StrokeCap.round;
+    final r = size.width * .32;
+    canvas.drawCircle(Offset(size.width * .42, size.height * .42), r, p);
+    canvas.drawLine(Offset(size.width * .66, size.height * .66), Offset(size.width * .9, size.height * .9), p);
+  }
+
+  @override
+  bool shouldRepaint(_PintorDaLupa o) => o.cor != cor;
+}
+
+/// Disco com "!" (aviso de atenção do manual).
+class SinalDeAtencao extends StatelessWidget {
+  const SinalDeAtencao({super.key, this.cor = const Color(0xFF222222), this.tamanho = 20});
+  final Color cor;
+  final double tamanho;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+        width: tamanho,
+        height: tamanho,
+        child: CustomPaint(painter: _PintorDoAlerta(cor)),
+      );
+}
+
+class _PintorDoAlerta extends CustomPainter {
+  _PintorDoAlerta(this.cor);
+  final Color cor;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width;
+    final tri = Path()
+      ..moveTo(w / 2, w * .06)
+      ..lineTo(w * .96, w * .92)
+      ..lineTo(w * .04, w * .92)
+      ..close();
+    canvas.drawPath(tri, Paint()..color = cor..style = PaintingStyle.stroke..strokeWidth = w * .1..strokeJoin = StrokeJoin.round);
+    final p = Paint()..color = cor..style = PaintingStyle.stroke..strokeWidth = w * .1..strokeCap = StrokeCap.round;
+    canvas.drawLine(Offset(w / 2, w * .38), Offset(w / 2, w * .62), p);
+    canvas.drawCircle(Offset(w / 2, w * .76), w * .045, Paint()..color = cor);
+  }
+
+  @override
+  bool shouldRepaint(_PintorDoAlerta o) => o.cor != cor;
+}
+
+/// Relógio simples (tempo da receita).
+class RelogioDesenhado extends StatelessWidget {
+  const RelogioDesenhado({super.key, required this.cor, this.tamanho = 15});
+  final Color cor;
+  final double tamanho;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(width: tamanho, height: tamanho, child: CustomPaint(painter: _PintorDoRelogio(cor)));
+}
+
+class _PintorDoRelogio extends CustomPainter {
+  _PintorDoRelogio(this.cor);
+  final Color cor;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width;
+    final p = Paint()
+      ..color = cor
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = w * .1
+      ..strokeCap = StrokeCap.round;
+    canvas.drawCircle(Offset(w / 2, w / 2), w * .42, p);
+    canvas.drawLine(Offset(w / 2, w / 2), Offset(w / 2, w * .24), p);
+    canvas.drawLine(Offset(w / 2, w / 2), Offset(w * .7, w * .6), p);
+  }
+
+  @override
+  bool shouldRepaint(_PintorDoRelogio o) => o.cor != cor;
+}
+
+/// Alternativas "a)", "b)"... como no papel.
+String letraDaAlternativa(int i) => '${String.fromCharCode(97 + i)})';

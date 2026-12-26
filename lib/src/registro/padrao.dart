@@ -48,8 +48,13 @@ import '../paginas/curtos_stories.dart';
 import '../paginas/definicao.dart';
 import '../paginas/jornal.dart';
 import '../paginas/livro.dart';
+import '../paginas/manual.dart';
+import '../paginas/mapa_dossie.dart';
+import '../paginas/papeis.dart';
 import '../paginas/podcast.dart';
 import '../paginas/social.dart';
+import '../paginas/terminal.dart';
+import '../paginas/wiki_email.dart';
 import 'definicao.dart';
 import 'registro.dart';
 
@@ -114,6 +119,19 @@ const paginasPadrao = <DefinicaoDePagina>[
   DefChatPagina(),
   DefCaderno(),
   DefPodcast(),
+  // Rodada 3 do catálogo (0.10).
+  DefManual(),
+  DefReceita(),
+  DefMapa(),
+  DefDossie(),
+  DefVerbete(),
+  DefEmail(),
+  DefTerminal(),
+  DefProva(),
+  DefBula(),
+  DefCardapio(),
+  DefBusca(),
+  DefDiario(),
 ];
 
 /// Registro com todos os blocos e páginas prontos.

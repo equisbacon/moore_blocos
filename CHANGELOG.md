@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.10.0 - 2026-12-26
+
+Páginas especiais, parte 2: os 12 tipos da rodada 3 do catálogo. Com isso o registro tem os 24 tipos de página.
+
+- `manual`: faixa preta com marca e código, quadro de peças com desenho, passos numerados com figura, aviso de atenção amarelo e "Feito" que marca. `receita`: tempo, rendimento e dificuldade em pílulas, ingredientes que se riscam ao marcar, passos numerados e post-it final.
+- `mapa`: pergaminho em traço de mão com rio, montanhas, árvores e rosa dos ventos; cada número abre uma pista que é uma pergunta (errar mostra a dica, acertar liga o caminho até o X). O mapa não trava o avançar. `dossie`: capa com carimbo, ficha por suspeito com foto presa por clipe, anotação à caneta e "Descartar"/"Reabrir" com carimbo de descartado.
+- `verbete`: página de enciclopédia inventada com caixa de informações à direita (em cima, em tela estreita), sumário, seções e referências, sempre em fundo claro. `email`: caixa de entrada com lista e mensagem aberta (aceita blocos dentro da mensagem e anexo); abrir tira o negrito do não lido. `busca`: resultados falsos com Confio/Desconfio; o resultado fica verde ou vermelho e mostra o motivo.
+- `terminal`: tela preta com texto digitado letra a letra (18 ms) e comandos que esperam o toque. Entra no `PassosDaPagina`: o avançar pula a digitação e roda o comando ("Rodar comando"), mostrar tudo termina o roteiro. Reduzir movimento mostra tudo de uma vez.
+- `prova`: folha xerocada com nota circulada, alternativas a), b), c) e correção em vermelho. `bula`: letra miúda com seções em faixa preta. `cardapio`: fundo escuro, preços com pontilhado, combos em destaque e post-it no fim. `diario`: papel pautado com margem, letra de mão, desenho polaroid na margem e assinatura.
+- Eventos novos para a lição: `marcou` e `completou` (manual, receita), `respondeu` (mapa), `descartou` e `reabriu` (dossiê), `abriu` (e-mail), `julgou` (busca), `rodou` (terminal).
+- Apoio: `CaixaDeMarcar`, `Lupa`, `SinalDeAtencao` e `RelogioDesenhado` desenhados em código, `figuraDoCatalogo` (ilustração do catálogo ou imagem do app). Nenhuma fonte nova.
+- Vitrine: os 12 tipos entram sozinhos na aba Páginas. 138 testes.
+
 ## 0.9.0 - 2026-12-24
 
 Páginas especiais, parte 1: 12 dos 24 tipos de página do catálogo, além da página de conteúdo.

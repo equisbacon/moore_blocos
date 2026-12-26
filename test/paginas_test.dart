@@ -1,12 +1,18 @@
-import 'package:flutter/gestures.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:moore_blocos/moore_blocos.dart';
+import 'package:moore_blocos/src/paginas/comum.dart' show CaixaDeMarcar;
 
 import 'ajuda.dart';
 
-/// Os 12 tipos especiais desta versão (fora o `conteudo`).
-const _especiais = ['cartas', 'livro', 'jornal', 'carta', 'blog', 'video', 'curtos', 'stories', 'feed', 'chat', 'caderno', 'podcast'];
+/// Os 12 tipos especiais da 0.9.
+const _originais = ['cartas', 'livro', 'jornal', 'carta', 'blog', 'video', 'curtos', 'stories', 'feed', 'chat', 'caderno', 'podcast'];
+
+/// Os 12 da rodada 3 (0.10).
+const _rodada3 = ['manual', 'receita', 'mapa', 'dossie', 'verbete', 'email', 'terminal', 'prova', 'bula', 'cardapio', 'busca', 'diario'];
+
+/// Todos os tipos especiais (fora o `conteudo`).
+const _especiais = [..._originais, ..._rodada3];
 
 Map<String, Object?> _exemplo(String tipo) {
   final p = (catalogo['paginas'] as List).cast<Map>().firstWhere((p) => p['tipo'] == tipo);
@@ -25,6 +31,15 @@ Widget _tela(Widget pagina, {Size tamanho = const Size(390, 800), bool reduzir =
 Widget _pagina(Map<String, Object?> json, {ControladorDePagina? ctl, VoidCallback? fim, bool rolar = true}) =>
     PaginaView(key: UniqueKey(), pagina: Pagina.deJson(json), controlador: ctl, aoMostrarTudo: fim, rolar: rolar);
 
+Future<void> _tocar(WidgetTester t, Finder f) async {
+  await t.ensureVisible(f.first);
+  await t.pump();
+  await t.tap(f.first);
+  await t.pump(const Duration(milliseconds: 250));
+}
+
+int _marcadas(WidgetTester t) => t.widgetList<CaixaDeMarcar>(find.byType(CaixaDeMarcar)).where((c) => c.marcada).length;
+
 Future<void> _desmontar(WidgetTester t) async {
   await t.pumpWidget(const SizedBox());
   await t.pump();
@@ -33,7 +48,7 @@ Future<void> _desmontar(WidgetTester t) async {
 void main() {
   final r = registroDeBlocosPadrao();
 
-  test('o registro tem conteúdo e as 12 páginas especiais', () {
+  test('o registro tem conteúdo e as 24 páginas especiais', () {
     expect(r.paginas.map((p) => p.tipo), unorderedEquals(['conteudo', ..._especiais]));
     for (final p in r.paginas) {
       expect(p.nome, isNotEmpty, reason: p.tipo);
@@ -98,7 +113,7 @@ void main() {
   });
 
   testWidgets('sem altura limitada as páginas de tela cheia ainda desenham', (t) async {
-    for (final tipo in ['livro', 'chat', 'curtos', 'stories']) {
+    for (final tipo in ['livro', 'chat', 'curtos', 'stories', 'terminal']) {
       await t.pumpWidget(montar(_pagina(_exemplo(tipo), rolar: false), tamanho: const Size(390, 800)));
       await t.pump(const Duration(milliseconds: 300));
       semErros(t, tipo);
@@ -376,6 +391,227 @@ void main() {
       expect(find.text('Cola da Fernanda'), findsOneWidget);
       expect(find.textContaining('≈ 1590', findRichText: true), findsOneWidget);
       semErros(t, 'caderno');
+    });
+  });
+
+  group('rodada 3', () {
+    testWidgets('manual: peças, passos, atenção e Feito que marca', (t) async {
+      await t.pumpWidget(_tela(_pagina(_exemplo('manual'))));
+      await t.pump();
+      expect(find.text('MOORE KIT'), findsOneWidget);
+      expect(find.text('M-01'), findsOneWidget);
+      expect(find.text('Barbante 30 cm'), findsOneWidget);
+      expect(find.textContaining('Maçã não é bola', findRichText: true), findsOneWidget);
+      expect(find.text('Feito'), findsNWidgets(3));
+      expect(_marcadas(t), 0);
+      await _tocar(t, find.text('Feito'));
+      expect(_marcadas(t), 1);
+      await _tocar(t, find.text('Feito'));
+      expect(_marcadas(t), 0);
+      semErros(t, 'manual');
+      await _desmontar(t);
+    });
+
+    testWidgets('receita: ingredientes se marcam e o post-it aparece', (t) async {
+      await t.pumpWidget(_tela(_pagina(_exemplo('receita'))));
+      await t.pump();
+      expect(find.text('Modo de preparo'), findsOneWidget);
+      expect(find.text('1 h 20'), findsOneWidget);
+      expect(find.textContaining('Misture a farinha', findRichText: true), findsOneWidget);
+      expect(find.textContaining('2,25 vezes', findRichText: true), findsOneWidget);
+      expect(_marcadas(t), 0);
+      await _tocar(t, find.textContaining('farinha', findRichText: true));
+      expect(_marcadas(t), 1);
+      semErros(t, 'receita');
+      await _desmontar(t);
+    });
+
+    testWidgets('mapa: a pista abre, errar mostra a dica, acertar liga o caminho até o X', (t) async {
+      await t.pumpWidget(_tela(_pagina(_exemplo('mapa'))));
+      await t.pump();
+      expect(find.text('Toque nos números em ordem.'), findsOneWidget);
+      expect(find.text('X'), findsOneWidget);
+      await _tocar(t, find.text('1'));
+      expect(find.textContaining('área de um quadrado de lado 3', findRichText: true), findsOneWidget);
+      await _tocar(t, find.text('6', findRichText: true));
+      expect(find.textContaining('Lado vezes lado.', findRichText: true), findsOneWidget);
+      await _tocar(t, find.text('9', findRichText: true));
+      expect(find.textContaining('Siga para o rio', findRichText: true), findsOneWidget);
+      await _tocar(t, find.text('2'));
+      await _tocar(t, find.text('15 cm', findRichText: true));
+      await _tocar(t, find.text('X'));
+      await _tocar(t, find.text('4x', findRichText: true));
+      expect(find.text('Mapa completo!'), findsOneWidget);
+      semErros(t, 'mapa');
+      await _desmontar(t);
+    });
+
+    testWidgets('dossiê: descartar carimba e reabrir tira o carimbo', (t) async {
+      await t.pumpWidget(_tela(_pagina(_exemplo('dossie'))));
+      await t.pump();
+      expect(find.text('CONFIDENCIAL'), findsOneWidget);
+      expect(find.text('DESCARTADO'), findsNothing);
+      expect(find.text('Descartar'), findsNWidgets(2));
+      await _tocar(t, find.text('Descartar'));
+      expect(find.text('DESCARTADO'), findsOneWidget);
+      expect(find.text('Reabrir'), findsOneWidget);
+      await _tocar(t, find.text('Reabrir'));
+      expect(find.text('DESCARTADO'), findsNothing);
+      semErros(t, 'dossie');
+      await _desmontar(t);
+    });
+
+    testWidgets('verbete: caixa de informações, sumário, seções e referências', (t) async {
+      await t.pumpWidget(_tela(_pagina(_exemplo('verbete'))));
+      await t.pump();
+      expect(find.text('Moorepédia'), findsOneWidget);
+      expect(find.text('Gato Moore', findRichText: true), findsNWidgets(2));
+      expect(find.text('Conteúdo'), findsOneWidget);
+      expect(find.text('1 Hábitos'), findsOneWidget);
+      expect(find.text('Física'), findsOneWidget);
+      expect(find.text('Referências'), findsOneWidget);
+      expect(find.text('Felis catus', findRichText: true), findsOneWidget);
+      semErros(t, 'verbete');
+    });
+
+    testWidgets('verbete em tela estreita põe a caixa em cima', (t) async {
+      await t.pumpWidget(_tela(_pagina(_exemplo('verbete')), tamanho: const Size(300, 700)));
+      await t.pump();
+      expect(find.text('Felis catus', findRichText: true), findsOneWidget);
+      semErros(t, 'verbete estreito');
+    });
+
+    testWidgets('e-mail: abrir outro e-mail troca a mensagem', (t) async {
+      await t.pumpWidget(_tela(_pagina(_exemplo('email'))));
+      await t.pump();
+      expect(find.textContaining('proibido deixar caixas no hall', findRichText: true), findsOneWidget);
+      expect(find.textContaining('olha esse vídeo', findRichText: true), findsNothing);
+      await _tocar(t, find.text('FWD: URGENTE!!!'));
+      expect(find.textContaining('olha esse vídeo', findRichText: true), findsOneWidget);
+      expect(find.text('video_zap.mp4'), findsOneWidget);
+      expect(find.textContaining('proibido deixar caixas no hall', findRichText: true), findsNothing);
+      semErros(t, 'email');
+      await _desmontar(t);
+    });
+
+    group('terminal', () {
+      testWidgets('digita a saída, espera o comando e termina com o cursor', (t) async {
+        var fim = 0;
+        await t.pumpWidget(_tela(_pagina(_exemplo('terminal'), fim: () => fim++)));
+        await t.pump();
+        await t.pump(const Duration(milliseconds: 100));
+        expect(find.textContaining('Bem'), findsOneWidget);
+        expect(find.textContaining('Bem-vindo ao laboratório.'), findsNothing);
+        await t.pump(const Duration(milliseconds: 800));
+        expect(find.textContaining('Bem-vindo ao laboratório.'), findsOneWidget);
+        expect(find.text('area --raio 15'), findsOneWidget);
+        expect(fim, 0);
+        await _tocar(t, find.text('area --raio 15'));
+        await t.pump(const Duration(milliseconds: 1200));
+        expect(find.textContaining('A = 3,14 x 15 x 15 = 706,5 cm2'), findsOneWidget);
+        expect(find.text('area --raio 22.5'), findsOneWidget);
+        await _tocar(t, find.text('area --raio 22.5'));
+        await t.pump(const Duration(milliseconds: 1500));
+        expect(find.textContaining('1589,6 cm2'), findsOneWidget);
+        expect(find.textContaining('Fim.'), findsOneWidget);
+        expect(fim, 1);
+        semErros(t, 'terminal');
+        await _desmontar(t);
+      });
+
+      testWidgets('o avançar pula a digitação e roda o comando; mostrar tudo termina', (t) async {
+        final ctl = ControladorDePagina();
+        var fim = 0;
+        await t.pumpWidget(_tela(_pagina(_exemplo('terminal'), ctl: ctl, fim: () => fim++)));
+        await t.pump();
+        await t.pump(const Duration(milliseconds: 60));
+        expect(ctl.temMais, isTrue);
+        expect(ctl.proximo(), isTrue);
+        await t.pump();
+        expect(find.textContaining('Bem-vindo ao laboratório.'), findsOneWidget);
+        expect(ctl.rotuloDoAvancar, 'Rodar comando');
+        expect(ctl.proximo(), isTrue);
+        await t.pump(const Duration(milliseconds: 100));
+        expect(find.textContaining('area --raio 15'), findsOneWidget);
+        ctl.mostrarTudo();
+        await t.pump();
+        await t.pump();
+        expect(find.textContaining('1589,6 cm2'), findsOneWidget);
+        expect(find.textContaining('Fim.'), findsOneWidget);
+        expect(ctl.temMais, isFalse);
+        expect(ctl.proximo(), isFalse);
+        expect(fim, 1);
+        await _desmontar(t);
+      });
+
+      testWidgets('reduzir movimento mostra o roteiro inteiro de uma vez', (t) async {
+        var fim = 0;
+        await t.pumpWidget(_tela(_pagina(_exemplo('terminal'), fim: () => fim++), reduzir: true));
+        await t.pump();
+        expect(find.textContaining('706,5 cm2'), findsOneWidget);
+        expect(find.textContaining('Fim.'), findsOneWidget);
+        expect(fim, 1);
+        await _desmontar(t);
+      });
+    });
+
+    testWidgets('prova: cabeçalho, nota circulada, alternativas e correção', (t) async {
+      await t.pumpWidget(_tela(_pagina(_exemplo('prova'))));
+      await t.pump();
+      expect(find.text('Colégio Bom Exemplo'), findsOneWidget);
+      expect(find.text('Prova de Matemática · 1998'), findsOneWidget);
+      expect(find.text('4,5'), findsOneWidget);
+      expect(find.text('a)'), findsOneWidget);
+      expect(find.text('c)'), findsOneWidget);
+      expect(find.textContaining('usou o diâmetro', findRichText: true), findsOneWidget);
+      semErros(t, 'prova');
+    });
+
+    testWidgets('bula: títulos em caixa alta e rodapé', (t) async {
+      await t.pumpWidget(_tela(_pagina(_exemplo('bula'))));
+      await t.pump();
+      expect(find.text('Gravidade 9,8'), findsOneWidget);
+      expect(find.text('COMO FUNCIONA'), findsOneWidget);
+      expect(find.text('EFEITOS COLATERAIS'), findsOneWidget);
+      expect(find.textContaining('procure o chão', findRichText: true), findsOneWidget);
+      semErros(t, 'bula');
+    });
+
+    testWidgets('cardápio: preços, destaques e post-it', (t) async {
+      await t.pumpWidget(_tela(_pagina(_exemplo('cardapio'))));
+      await t.pump();
+      expect(find.text('Pizzaria do Raio'), findsOneWidget);
+      expect(find.text('PIZZAS'), findsOneWidget);
+      expect(find.text('R\$ 40'), findsOneWidget);
+      expect(find.text('R\$ 80'), findsOneWidget);
+      expect(find.text('R\$ 70'), findsOneWidget);
+      expect(find.textContaining('Qual compensa mais?', findRichText: true), findsOneWidget);
+      semErros(t, 'cardapio');
+    });
+
+    testWidgets('busca: confiar numa fonte boa acerta, confiar numa fonte ruim erra', (t) async {
+      await t.pumpWidget(_tela(_pagina(_exemplo('busca'))));
+      await t.pump();
+      expect(find.text('a Lua cai na Terra?'), findsOneWidget);
+      expect(find.text('Confio'), findsNWidgets(2));
+      await _tocar(t, find.text('Confio').first);
+      expect(find.textContaining('Isso.', findRichText: true), findsOneWidget);
+      expect(find.textContaining('Fonte com autoria', findRichText: true), findsOneWidget);
+      await _tocar(t, find.text('Confio').last);
+      expect(find.textContaining('Não.', findRichText: true), findsOneWidget);
+      expect(find.textContaining('Sem autor', findRichText: true), findsOneWidget);
+      semErros(t, 'busca');
+      await _desmontar(t);
+    });
+
+    testWidgets('diário: data, texto, desenho com legenda e assinatura', (t) async {
+      await t.pumpWidget(_tela(_pagina(_exemplo('diario'))));
+      await t.pump();
+      expect(find.text('12 de março'), findsOneWidget);
+      expect(find.text('Querido diário', findRichText: true), findsOneWidget);
+      expect(find.textContaining('(a gigante, desenhada de memória)', findRichText: true), findsOneWidget);
+      expect(find.text('- Fernanda', findRichText: true), findsOneWidget);
+      semErros(t, 'diario');
     });
   });
 }

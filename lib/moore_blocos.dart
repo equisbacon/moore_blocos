@@ -21,8 +21,13 @@ export 'src/paginas/curtos_stories.dart' show DefCurtos, DefStories, PaginaDeCur
 export 'src/paginas/definicao.dart';
 export 'src/paginas/jornal.dart' show ColunasDeJornal, DefJornal;
 export 'src/paginas/livro.dart' show DefLivro, PaginaDeLivro, paletaDoPapelVelho;
+export 'src/paginas/manual.dart' show DefManual, DefReceita;
+export 'src/paginas/mapa_dossie.dart' show DefDossie, DefMapa;
+export 'src/paginas/papeis.dart' show DefBula, DefCardapio, DefDiario, DefProva;
 export 'src/paginas/podcast.dart' show DefPodcast, FalaDoPodcast, PaginaDePodcast;
 export 'src/paginas/social.dart' show DefBlog, DefFeed, DefVideoPagina;
+export 'src/paginas/terminal.dart' show DefTerminal, PaginaDeTerminal;
+export 'src/paginas/wiki_email.dart' show DefBusca, DefEmail, DefVerbete;
 export 'src/blocos/destaques/anotacao.dart';
 export 'src/blocos/destaques/biografia.dart';
 export 'src/blocos/destaques/citacao.dart';
